@@ -82,6 +82,15 @@ mapping from package objects to these equations.
 | Bayesian models | [Change of variables, measurement error and the three-product simplex](Bayes.md) | [Numerical Jacobians and Stan source checks](../ci/check-bayes-math.R) |
 | Financial models | [Solvency and liquidity pooling](Finance.md) | [Debt integration and pooling](../ci/check-finance-math.R) |
 
+[Additional R checks](../ci/check-extra-math.R) accompany these proofs.
+
+| Area | Proof scope and assumptions |
+| --- | --- |
+| [Nested Logit](Ioverse/Nested.lean) and [demand systems](Ioverse/Systems.lean) | [Conditional share responses, diversion, calibration, AIDS restrictions and linear demand](Systems.md) |
+| [Merger screens and ownership](Ioverse/Screens.lean) | [Price pressure, cost reductions, asymmetric control and changes in concentration](Screens.md) |
+| [Trade policy and indices](Ioverse/QuotaIndex.lean) | [Matched quota conditions and fixed-basket accounting](QuotaIndex.md) |
+| [Bayesian decisions and bank pricing](Ioverse/Decisions.lean) | [Centered quality, decision losses and interior rate conditions](Decisions.md) |
+
 Run each R script from the repository root using `Rscript --vanilla` with the
 packages installed. The [Stackelberg check](../ci/check-stackelberg.R) tests the
 price response for one, two, four and seven followers, including binding plants.

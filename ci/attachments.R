@@ -1,27 +1,51 @@
 # Each permutation starts with a clean search path and unloaded namespaces.
 args <- commandArgs(TRUE)
-packages <- c("antitrust","coordination","trade","vertical")
-if (length(args) < 4L) {
+core <- c("antitrust","coordination","trade","vertical")
+full <- "--all" %in% args
+packages <- if (full) c(core, "financial", "antitrustBayes", "competitiontoolbox") else core
+order <- args[args %in% packages]
+if (!length(order)) {
   orders <- function(x) if (!length(x)) list(character()) else
     do.call(c, lapply(x, function(p) lapply(orders(setdiff(x,p)), function(o) c(p,o))))
   script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
-  for (order in orders(packages)) {
+  # Cyclic rotations request every package first and last, and every pair
+  # in both orders. The dedicated core job still runs all 24 permutations.
+  cases <- if (full) lapply(seq_along(packages), function(i)
+    rep(packages, 2L)[i + seq_along(packages) - 1L]) else orders(core)
+  for (order in cases) {
     status <- system2(file.path(R.home("bin"), "Rscript"),
       c("--vanilla", shQuote(script), order, args))
     if (status != 0L) stop("Attachment failure: ", paste(order, collapse = ", "))
   }
   quit(status = 0L)
 }
-for (p in args[1:4]) suppressPackageStartupMessages(library(p, character.only = TRUE))
+stopifnot(length(order) == length(packages), setequal(order, packages))
+for (p in order) suppressPackageStartupMessages(library(p, character.only = TRUE))
 # Legacy plain constructors still follow the search path.
-which_calibrate <- tail(intersect(args[1:4], c("antitrust","trade","vertical")), 1L)
+# financial Depends on antitrust, which may be attached implicitly.
+attached <- sub("^package:", "", search())
+which_calibrate <- intersect(attached, c("antitrust","trade","vertical"))[1L]
 stopifnot(identical(calibrate, getExportedValue(which_calibrate, "calibrate")))
 if (!"--baseline" %in% args) {
   for (p in c("trade","vertical")) for (fn in c("counterfactual","combine_counterfactuals","tariff_rate"))
     stopifnot(identical(getExportedValue(p,fn), getExportedValue("antitrust",fn)))
   stopifnot(tariff_rate(.25) == .2)
-  for (p in packages) for (fn in c("calibrate_model", "specify_model"))
+  for (p in intersect(packages, c(core, "financial"))) for (fn in c("calibrate_model", "specify_model"))
     stopifnot(identical(getExportedValue(p, fn), getExportedValue("antitrust", fn)))
+
+  if (full) {
+    for (fn in c("model_spec", "supportedModels")) {
+      providers <- Filter(function(p) fn %in% getNamespaceExports(p),
+                          intersect(attached, packages))
+      stopifnot(identical(get(fn), getExportedValue(providers[1L], fn)))
+    }
+    for (p in packages)
+      stopifnot(identical(getExportedValue(p, "compare"), antitrust::compare))
+    stopifnot(identical(financial::model_spec("debt")$family, "debt"),
+              all(c("debt", "bank") %in% financial::supportedModels()$family),
+              is.function(antitrustBayes::bayes_specify),
+              is.function(competitiontoolbox::ct_shiny))
+  }
 
   s <- c(.15, .2)
   m <- 1 / (1 - s)
@@ -56,7 +80,7 @@ if (!"--baseline" %in% args) {
   for (spec in list(role, linked))
     stopifnot(inherits(try(specify_model(spec), silent = TRUE), "try-error"))
 }
-for (fn in c("simulate","simulate_steps","calcPrices","checkEquilibrium",
+for (fn in c(if (full) "comparison_data", "simulate","simulate_steps","calcPrices","checkEquilibrium",
              "validate_counterfactual","respecify","add_step")) {
   g <- getGeneric(fn, where = asNamespace("antitrust"))
   stopifnot(is(g,"genericFunction"))
@@ -79,4 +103,8 @@ d <- checkEquilibrium(path)
 stopifnot(length(path@steps)==2L,
           all(c("pre", "step_1", "step_2") %in% d$stage[d$check == "stationarity"]),
           all(d$status[d$check == "stationarity"] == "pass"))
-cat(paste(args[1:4], collapse=" "), "calibrate:", which_calibrate, "\n")
+if (full) {
+  price_change <- compare(y, outcomes = "price")$pct
+  stopifnot(length(price_change) == 1L, is.finite(price_change))
+}
+cat(paste(order, collapse=" "), "calibrate:", which_calibrate, "\n")

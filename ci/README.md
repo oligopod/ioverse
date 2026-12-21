@@ -10,6 +10,14 @@ Run `Rscript --vanilla ci/attachments.R` against the candidates. Use
 `--baseline` only when testing older packages with distinct proposal wrappers.
 It skips the new re-export checks. Each attachment order runs in a new process.
 
+The core check covers all 24 permutations of antitrust, coordination, trade
+and vertical. With all seven packages installed, also run
+`Rscript --vanilla ci/attachments.R --all`. The Linux ordinary-use job runs
+these seven rotations. Each package is requested first and last once and
+each pair in both orders. Since financial depends on antitrust, R can attach
+antitrust before its explicit turn. The check uses the resulting search path
+for masked names and verifies shared comparison functions across packages.
+
 The standalone economics run requires model-specific checks at every expected
 stage, tests default and explicit promotion routes, and compares selected
 leadership and PCAIDS results to numerical benchmarks. The standard tariff

@@ -1,7 +1,13 @@
 # ioverse
 
-Install the seven oligopod R packages and check that they work together.
-This repository provides shared development tools. Each package can be installed separately.
+The seven ioverse R packages support structural counterfactual analysis in
+industrial organization. Install them individually or together.
+
+The [oligopod organization](https://github.com/oligopod) hosts this shared
+installer and the cross-package checks. Its [R-universe](https://oligopod.r-universe.dev/packages)
+distributes the packages built from the individual source repositories under
+[luciu5](https://github.com/luciu5). Open package-specific issues in those
+repositories.
 
 ## Install from R-universe
 
@@ -55,6 +61,15 @@ under CC0.
 
 ## Verification
 
-- [Economic checks](ci/README.md) cover four modeling packages and all 24 attachment orders.
+- [Economic checks](ci/README.md) cover all 24 attachment orders of the
+  four core packages and seven rotations of the complete suite.
 - [Coordinated releases](ci/release/README.md) explains how to test revision selection and prepare a manifest.
 - [Lean proofs](lean/README.md) document the assumptions behind selected algebraic results. R installation does not require Lean.
+
+## Preparing a CRAN release
+
+Keep development versions and GitHub dependency pins during development.
+For each release candidate, choose a release version, remove `Remotes` from
+the submission source and check that required package versions are available
+through CRAN. Submit dependencies first. Build and check the source tarball
+with `R CMD check --as-cran` in a clean library before submission.
