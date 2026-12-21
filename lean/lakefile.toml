@@ -1,0 +1,6 @@
+name = "ioverse"
+version = "0.1.0"
+defaultTargets = ["Ioverse"]
+
+[[lean_lib]]
+name = "Ioverse"

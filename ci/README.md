@@ -26,3 +26,15 @@ The verify-dependency action checks the source revision, declared version constr
 loaded version and requested exports. Supply paths from the workspace root and the
 full resolved commit SHA. Install the source into an isolated library first.
 Version equality alone cannot establish the origin of a prebuilt binary.
+
+Run each of these with `Rscript --vanilla` in a fresh process after installing the packages.
+
+| Script | Independent check |
+| --- | --- |
+| check-comparison.R | Merger followed by a subsidy and tariff, product profits, receipts and scenario levels |
+| check-bank.R | Separate loan and deposit volumes and rate indices |
+| check-bayes.R | Paired changes and successful draw counts using supplied parameters |
+| check-stackelberg.R | Price response with one, two, four and seven followers and a binding plant |
+
+Run `Rscript --vanilla tests/test-boundaries.R ..` from the repository root to
+check package dependency direction, private API calls and GUI placement.

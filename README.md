@@ -52,3 +52,9 @@ builds review artifacts on demand. Model-specific tests stay in their own reposi
 The installer and checks originated in
 [competitiontoolbox](https://github.com/luciu5/competitiontoolbox/tree/2c394cbdaf851fa5109e489004dffebe08b75c11)
 under CC0.
+
+## Verification
+
+- [Economic checks](ci/README.md) cover four modeling packages and all 24 attachment orders.
+- [Coordinated releases](ci/release/README.md) explains how to test revision selection and prepare a manifest.
+- [Lean proofs](lean/README.md) document the assumptions behind selected algebraic results. R installation does not require Lean.

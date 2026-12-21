@@ -7,7 +7,7 @@
   coordination = list(ref = "main", version = "0.1.1.9001", deps = "antitrust", cran = character()),
   trade = list(ref = "master", version = "0.9.1.9001", deps = c("antitrust", "coordination"), cran = character()),
   vertical = list(ref = "main", version = "0.3.1.9001", deps = "antitrust", cran = c(MASS = "0")),
-  financial = list(ref = "main", version = "0.2.0.9001", deps = "antitrust", cran = c(cubature = "0", dplyr = "0")),
+  financial = list(ref = "main", version = "0.2.0.9002", deps = "antitrust", cran = c(cubature = "0", dplyr = "0")),
   antitrustBayes = list(ref = "main", version = "0.3.0.9003", deps = c("antitrust", "coordination"),
     cran = c(cmdstanr = "0.9.0", bridgesampling = "1.1.0", digest = "0", posterior = "0", loo = "2.5.0")),
   competitiontoolbox = list(ref = "master", version = "0.9.1.9001", deps = c("antitrust", "trade", "vertical"),

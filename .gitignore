@@ -1,1 +1,5 @@
 .scratch/
+
+__pycache__/
+/artifacts/
+/candidate.json
