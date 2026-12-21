@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tools_sha:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -15,48 +20,58 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ fromJSON(inputs.tools_sha && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest","macos-latest"]') }}
     defaults:
       run:
         working-directory: ioverse
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: oligopod/ioverse
+          ref: ${{ inputs.tools_sha || github.sha }}
+          persist-credentials: false
           path: ioverse
       - uses: actions/checkout@v4
         with:
           repository: luciu5/competitiontoolbox
-          ref: master
+          ref: ${{ github.repository == 'luciu5/competitiontoolbox' && github.sha || 'master' }}
+          persist-credentials: false
           path: competitiontoolbox
       - uses: actions/checkout@v4
         with:
           repository: luciu5/antitrust
-          ref: master
+          ref: ${{ github.repository == 'luciu5/antitrust' && github.sha || 'master' }}
+          persist-credentials: false
           path: antitrust
       - uses: actions/checkout@v4
         with:
           repository: luciu5/coordination
-          ref: main
+          ref: ${{ github.repository == 'luciu5/coordination' && github.sha || 'main' }}
+          persist-credentials: false
           path: coordination
       - uses: actions/checkout@v4
         with:
           repository: luciu5/trade
-          ref: master
+          ref: ${{ github.repository == 'luciu5/trade' && github.sha || 'master' }}
+          persist-credentials: false
           path: trade
       - uses: actions/checkout@v4
         with:
           repository: luciu5/vertical
-          ref: main
+          ref: ${{ github.repository == 'luciu5/vertical' && github.sha || 'main' }}
+          persist-credentials: false
           path: vertical
       - uses: actions/checkout@v4
         with:
           repository: luciu5/financial
-          ref: main
+          ref: ${{ github.repository == 'luciu5/financial' && github.sha || 'main' }}
+          persist-credentials: false
           path: financial
       - uses: actions/checkout@v4
         with:
           repository: luciu5/antitrustBayes
-          ref: main
+          ref: ${{ github.repository == 'luciu5/antitrustBayes' && github.sha || 'main' }}
+          persist-credentials: false
           path: antitrustBayes
       - uses: r-lib/actions/setup-r@v2
         with:
@@ -69,6 +84,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libuv1-dev
       - uses: r-lib/actions/setup-pandoc@v2
+      - name: Derive candidate requirements from the checked out sources
+        if: inputs.tools_sha != ''
+        run: Rscript --vanilla tools/update-requirements.R ..
       - name: Test dependency verification
         run: Rscript --vanilla tests/test-verifier.R
       - name: Check installer dependency and no-downgrade behavior
