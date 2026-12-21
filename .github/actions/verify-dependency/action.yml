@@ -1,0 +1,29 @@
+name: Verify R dependency
+description: Verify installed R dependency against a checkout and the consuming DESCRIPTION
+inputs:
+  package:
+    description: Dependency name
+    required: true
+  description:
+    description: Path to the consuming DESCRIPTION from the workspace root
+    default: DESCRIPTION
+  source:
+    description: Git checkout of dependency
+    required: true
+  sha:
+    description: Expected full revision resolved by caller
+    required: true
+  exports:
+    description: Comma-separated exports
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DEP_PACKAGE: ${{ inputs.package }}
+        DEP_DCF: ${{ inputs.description }}
+        DEP_DIR: ${{ inputs.source }}
+        DEP_SHA: ${{ inputs.sha }}
+        DEP_EXPORTS: ${{ inputs.exports }}
+      run: Rscript --vanilla "$GITHUB_ACTION_PATH/verify.R" "$DEP_PACKAGE" "$DEP_DCF" "$DEP_DIR" "$DEP_SHA" "$DEP_EXPORTS"

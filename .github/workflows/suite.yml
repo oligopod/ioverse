@@ -1,0 +1,54 @@
+name: Modern package integration
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      antitrust_sha:
+        type: string
+        required: true
+  schedule:
+    - cron: '43 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/ioverse
+          ref: ${{ github.repository == 'oligopod/ioverse' && github.sha || 'main' }}
+          path: ioverse
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: luciu5/antitrust
+          ref: ${{ inputs.antitrust_sha || 'master' }}
+          path: antitrust
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: antitrust
+          dependencies: '"hard"'
+          extra-packages: any::MASS
+      - name: Check economic behavior and attachment order
+        shell: bash
+        run: |
+          set -eu
+          export R_LIBS="$RUNNER_TEMP/suite"
+          mkdir -p "$R_LIBS"
+          git -C antitrust rev-parse HEAD
+          R CMD INSTALL -l "$R_LIBS" antitrust
+          for repo in coordination trade vertical; do
+            ref=main
+            if [ "$repo" = trade ]; then ref=master; fi
+            dest="$RUNNER_TEMP/$repo"
+            git clone --depth 1 -b "$ref" "https://github.com/luciu5/$repo.git" "$dest"
+            git -C "$dest" rev-parse HEAD
+            R CMD INSTALL -l "$R_LIBS" "$dest"
+          done
+          Rscript --vanilla ioverse/ci/economics.R
+          Rscript --vanilla ioverse/ci/attachments.R
