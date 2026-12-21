@@ -40,6 +40,7 @@ Run each of these with `Rscript --vanilla` in a fresh process after installing t
 | Script | Independent check |
 | --- | --- |
 | check-comparison.R | Merger followed by a subsidy and tariff, product profits, receipts and scenario levels |
+| check-permutations.R | Tariff, entry, merger, exit, quality and cost orderings, fixed-draw Bayesian parity, invalid histories and ownership matrix dimensions |
 | check-bank.R | Separate loan and deposit volumes and rate indices |
 | check-bayes.R | Paired changes and successful draw counts using supplied parameters |
 | check-stackelberg.R | Price response with one, two, four and seven followers and a binding plant |

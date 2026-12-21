@@ -113,6 +113,9 @@ jobs:
         run: Rscript --vanilla ci/attachments.R --all
       - name: Run documented ordinary features without CmdStan or a Git working directory
         run: Rscript --vanilla .ci/smoke_ioverse.R ..
+      - name: Check counterfactual permutations without sampling
+        if: runner.os == 'Linux'
+        run: Rscript --vanilla ci/check-permutations.R
       - name: Check policy, bank, Bayesian and Stackelberg comparisons
         shell: bash
         run: |
