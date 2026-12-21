@@ -1,3 +1,9 @@
 import Ioverse.Finite
 import Ioverse.Stackelberg
 import Ioverse.Pricing
+import Ioverse.Demand
+import Ioverse.Auction
+import Ioverse.Vertical
+import Ioverse.Bayes
+import Ioverse.Coordination
+import Ioverse.Finance

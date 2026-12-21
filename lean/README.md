@@ -72,3 +72,17 @@ stationary leader choice within the same regime, for $k=b/(n+1)$.
 These proofs check the stated equations. Independent R tests remain necessary
 for dispatch, calibration, economic inputs, numerical convergence and the
 mapping from package objects to these equations.
+
+## Additional derivations and R checks
+
+| Area | Proof scope and assumptions | Independent checks |
+| --- | --- | --- |
+| Multiproduct Logit and CES, second-score auctions and vertical bargaining | [Demand, diversion, score gaps and bargaining](Demand.md) | [Solved margins, diversion and transfers](../ci/check-demand-math.R) |
+| Coordination | [Grim Trigger thresholds, leadership and core-fringe conditions](Coordination.md) | [Discounted payoffs and incentives](../ci/check-coordination-math.R) |
+| Bayesian models | [Change of variables, measurement error and the three-product simplex](Bayes.md) | [Numerical Jacobians and Stan source checks](../ci/check-bayes-math.R) |
+| Financial models | [Solvency and liquidity pooling](Finance.md) | [Debt integration and pooling](../ci/check-finance-math.R) |
+
+Run each R script from the repository root using `Rscript --vanilla` with the
+packages installed. The [Stackelberg check](../ci/check-stackelberg.R) tests the
+price response for one, two, four and seven followers, including binding plants.
+Run the mathematical checks separately from estimation and sampling.

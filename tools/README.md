@@ -61,3 +61,18 @@ without starting a browser/server. The ordinary-use workflow runs this in
 clean Windows, macOS and Linux libraries. Full inference and release-source
 certification remain separate; adding the workflow does not claim those
 hosted jobs have already passed.
+
+## Updating the installer
+
+From the ioverse repository root, run
+`Rscript --vanilla tools/update-requirements.R ..` with the seven package
+checkouts as siblings. The generator updates the self-contained installer
+from their DESCRIPTION files. It uses the current development versions for
+installation, includes required external dependencies and leaves suggested
+packages optional. Use `--check` after the directory argument to compare
+without writing. Development branches remain explicit in the installer.
+
+Each package calls the shared workflow on pushes to its maintained branch.
+It checks out the triggering commit, derives requirements from the seven
+checkouts and runs the Linux integration checks. When changing the pinned
+workflow, update its reference and tools_sha together in the package callers.

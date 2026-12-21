@@ -26,3 +26,12 @@ stays with the revision that produced it.
 
 These tools originated in [antitrust](https://github.com/luciu5/antitrust/tree/c0da3f45d3a547e4f7639f31311682fe6b0fbba2/ai/package_audit)
 under CC0. The former static template is replaced by make_template.py.
+
+## Verify publication
+
+Update expected.csv with the seven versions and full commit IDs at each
+coordinated release. Run `python3 ci/release/check_distribution.py` with curl
+on PATH to compare the public R-universe index and each source archive's
+DESCRIPTION against those IDs. Supply a new directory as an optional argument
+to keep the verified archives for installation. A pending build or a newer
+revision also fails this exact snapshot check.

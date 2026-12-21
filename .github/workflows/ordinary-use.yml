@@ -114,6 +114,6 @@ jobs:
         shell: bash
         run: |
           set -eu
-          for check in comparison bank bayes stackelberg; do
+          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math bayes-math; do
             Rscript --vanilla "ci/check-$check.R"
           done
