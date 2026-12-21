@@ -173,14 +173,19 @@ def push_one(repo: Path, item: dict) -> None:
     item["status"] = "pushed"
 
 
-def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def plan_parser(description: str) -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--manifest", type=Path, default=WORKSPACE / "artifacts/coordinated_release_manifest.json")
     p.add_argument("--handoff", type=Path, default=WORKSPACE / "artifacts/coordinated_release_handoff.json")
     p.add_argument("--validation", type=Path, default=WORKSPACE / "artifacts/coordinated_release_validation.json")
     p.add_argument("--previous-manifest", type=Path, help="allow only reviewed fast-forward updates from these exact previous SHAs")
     p.add_argument("--repositories-root", type=Path, default=WORKSPACE.parent)
     p.add_argument("--transport", choices=("https", "ssh"), default="https")
+    return p
+
+
+def parser() -> argparse.ArgumentParser:
+    p = plan_parser(__doc__)
     modes = p.add_mutually_exclusive_group()
     modes.add_argument("--check-remote", action="store_true", help="read-only preflight against GitHub")
     modes.add_argument("--push", action="store_true", help="push the exact seven remote release branches")
