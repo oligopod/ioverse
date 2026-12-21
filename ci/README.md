@@ -40,9 +40,9 @@ Run each of these with `Rscript --vanilla` in a fresh process after installing t
 | Script | Independent check |
 | --- | --- |
 | check-comparison.R | Merger followed by a subsidy and tariff, product profits, receipts and scenario levels |
-| check-permutations.R | Tariff, entry, merger, exit, quality and cost orderings, fixed-draw Bayesian parity, invalid histories and ownership matrix dimensions |
+| check-permutations.R | Tariff, entry, merger, exit, quality and cost orderings, stage-by-stage Logit and CES parity with fixed Bayesian draws and joint shocks, invalid histories and ownership matrix dimensions |
 | check-bank.R | Separate loan and deposit volumes and rate indices |
-| check-bayes.R | Paired changes and successful draw counts using supplied parameters |
+| check-bayes.R | Logit and CES draw counts, paired price changes and cumulative comparisons after a merger and cost change |
 | check-stackelberg.R | Price response with one, two, four and seven followers and a binding plant |
 
 Run `Rscript --vanilla tests/test-boundaries.R ..` from the repository root to

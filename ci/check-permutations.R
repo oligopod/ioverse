@@ -22,7 +22,6 @@ cost <- p - 1 / (1 - share)
 fit <- specify("logit", "bertrand", labels = labels, prices = p, ownerPre = labels,
     parameters = list(alpha = -1, meanval = value), insideSize = 80,
     priceOutside = 1, output = TRUE, baseline = "observed")
-game <- trade::as_trade_fit(fit)
 events <- list(E = list(entry = entrant("D", meanval = value[1], cost = 1.2, priceStart = 2)),
                M = list(ownership = c(B = "A")), X = list(exit = "C"),
                Q = list(quality = c(A = .08)), K = list(costs = c(B = -.04)))
@@ -56,51 +55,82 @@ check_stage <- function(result, done) {
     stopifnot(max(abs(gradient)) < 1e-6)
     log1p(sum(u))
 }
-for (shock in c("Q", "K")) {
-    keys <- c("E", "M", "X", "T", shock)
-    actions <- c(events, list(T = policy(TRUE)))
-    joint <- do.call(counterfactual, do.call(c, unname(actions[keys])))
-    target <- trade::tariff_accounts(simulate(game, joint))
-    for (order in orders(keys)) {
-        actions$T <- policy(match("E", order) < match("T", order))
-        path <- simulate(game, proposal(order, actions))
-        inclusive <- log(1 / .2)
-        for (j in seq_along(order)) {
-            step <- result_at(path, j)
-            next_value <- check_stage(step, order[seq_len(j)])
-            same(CV(step), 100 * (inclusive - next_value), 1e-5)
-            inclusive <- next_value
+check_tariffs <- function(core, actions_base, demand) {
+    game <- trade::as_trade_fit(core)
+    for (shock in c("Q", "K")) {
+        keys <- c("E", "M", "X", "T", shock)
+        actions <- c(actions_base, list(T = policy(TRUE)))
+        joint <- do.call(counterfactual, do.call(c, unname(actions[keys])))
+        target <- trade::tariff_accounts(simulate(game, joint))
+        for (order in orders(keys)) {
+            actions$T <- policy(match("E", order) < match("T", order))
+            path <- simulate(game, proposal(order, actions))
+            if (demand == "logit") {
+                inclusive <- log(1 / .2)
+                for (j in seq_along(order)) {
+                    step <- result_at(path, j)
+                    next_value <- check_stage(step, order[seq_len(j)])
+                    same(CV(step), 100 * (inclusive - next_value), 1e-5)
+                    inclusive <- next_value
+                }
+            }
+            actual <- trade::tariff_accounts(final_result(path))
+            stopifnot(identical(actual$product, target$product))
+            same(actual$price, target$price)
+            same(actual$physical_cost, target$physical_cost)
+            same(actual$government_revenue, target$government_revenue)
+            # CES converts expenditure to units, amplifying small solver differences.
+            same(actual$q, target$q, if (demand == "ces") 1e-5 else 1e-6)
         }
-        actual <- trade::tariff_accounts(final_result(path))
-        same(actual$price, target$price)
-        same(actual$q, target$q)
+        message("120 ", demand, " tariff paths passed with ", if (shock == "Q") "quality" else "costs")
     }
-    message("120 tariff paths passed with ", if (shock == "Q") "quality" else "costs")
 }
+check_tariffs(fit, events, "logit")
 
 # With one fixed draw the Bayesian adapter should reproduce every solved
 # stage, including the labels and inactive-product mask. No estimation.
-market <- antitrustBayes::bayes_market(p, 100 * share, (p - cost) / p, labels,
-    outside_price = 1, market_side = "output", insideSize = 80, labels = labels)
-params <- antitrustBayes::bayes_params(alpha = 1, s0 = .2, supply_model = 1L)
-bayes <- antitrustBayes::bayes_specify(params, market)
-for (order in orders(names(events))) {
-    cf <- proposal(order, events)
-    direct <- simulate(fit, cf)
-    draws <- simulate(bayes, cf, mc.cores = 1L)
-    stopifnot(draws@n_valid == 1L)
-    for (j in seq_along(order)) {
-        x <- result_at(direct, j)
-        y <- result_at(draws@sims[[1]][[1]], j)
-        for (get_value in list(calcPrices, calcShares)) {
-            a <- get_value(x, FALSE)
-            b <- get_value(y, FALSE)
-            stopifnot(identical(names(a), names(b)))
-            same(a, b)
+check_draw <- function(core, params, margins, actions) {
+    market <- antitrustBayes::bayes_market(p, 100 * share, margins, labels,
+        outside_price = 1, market_side = "output", insideSize = 80, labels = labels)
+    bayes <- antitrustBayes::bayes_specify(params, market)
+    joint <- do.call(counterfactual, do.call(c, unname(actions)))
+    target <- simulate(core, joint)
+    for (order in orders(names(actions))) {
+        cf <- proposal(order, actions)
+        direct <- simulate(core, cf)
+        draws <- simulate(bayes, cf, mc.cores = 1L)
+        stopifnot(draws@n_valid == 1L)
+        for (j in seq_along(order)) {
+            x <- result_at(direct, j)
+            y <- result_at(draws@sims[[1]][[1]], j)
+            for (get_value in list(calcPrices, calcShares, calcQuantities)) {
+                a <- get_value(x, FALSE)
+                b <- get_value(y, FALSE)
+                stopifnot(identical(names(a), names(b)))
+                same(a, b)
+                if (j == length(order)) same(a, get_value(target, FALSE))
+            }
         }
     }
+    message("120 fixed-parameter Bayesian ", params$demand_model, " paths passed")
 }
-message("120 fixed-parameter Bayesian paths passed")
+check_draw(fit, antitrustBayes::bayes_params(alpha = 1, s0 = .2, supply_model = 1L),
+           (p - cost) / p, events)
+
+# Bayes takes physical quantities. The CES core takes expenditure, including
+# the outside good at price one when computing revenue shares and margins.
+gamma <- 4
+revenue <- p * share
+inside <- sum(revenue)
+ces_value <- share / .2 * p^gamma
+ces <- specify("ces", "bertrand", labels = labels, prices = p, ownerPre = labels,
+    parameters = list(gamma = gamma, meanval = ces_value, alpha = .2 / inside),
+    insideSize = 100 * inside, priceOutside = 1, output = TRUE, baseline = "observed")
+ces_events <- events
+ces_events$E <- list(entry = entrant("D", meanval = ces_value[1], cost = 1.2, priceStart = 2))
+check_tariffs(ces, ces_events, "ces")
+check_draw(ces, antitrustBayes::bayes_params(gamma = gamma, s0 = .2, supply_model = 1L),
+           1 / (gamma - (gamma - 1) * revenue / (inside + .2)), ces_events)
 
 # Every operation targets D. It must enter first and exit last. The two
 # conflicting transfers make this a test of order, not just commutativity.
