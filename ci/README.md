@@ -91,3 +91,27 @@ within each run, then join runs by `unit` and `draw`. Check that both runs
 have the same keys and product labels before comparing prices. The
 [regression test](check-bayes.R) reverses one ordering and checks that the
 exited product C has a missing price and entrant D has a finite price.
+
+## Package workflow timings
+
+Run `python3 ci/action_timings.py --package vertical --limit 20 > /tmp/vertical-runs.csv`
+with an authenticated GitHub CLI. Omit `--package vertical` to include all seven
+packages. This reads existing runs without starting jobs or changing Pages.
+
+The limit applies to completed default-branch push runs per package before
+filtering for R tests and package documentation. Each row shows the latest
+attempt. For first attempts, elapsed seconds include queueing. Reruns use the
+attempt start and omit work from earlier attempts. For a revision pushed
+once, sum job seconds for that package and revision only if all rows are
+first attempts and the sample includes every matching run. A skipped or
+missing step has a blank duration. Check the result and deployment columns
+before comparing successful runs.
+
+The vertical documentation build uses Ubuntu 24.04 for the pilot. Compare its setup and
+build durations with the earlier ubuntu-latest runs. Review cache restores in
+the linked logs and compare cold and warm runs separately. Check the installed
+R release, Pandoc, system dependencies, package version requirements and the
+three rendered guides before considering wider use. Compare typical and slow
+runs, failures, cancellations and time to publication. Keep the pilot confined
+to vertical until the timings support expansion. To revert the pilot, restore
+`ubuntu-latest` on its build job and keep the 25-minute build timeout.
