@@ -1,5 +1,11 @@
 # Coordinated releases
 
+Use this process for breaking changes that span repositories. Routine fixes
+use the minimum versions in DESCRIPTION and the published package index.
+They do not require a candidate branch, changes to sibling repositories or
+an update to expected.csv. That file records a release snapshot. Run
+check_distribution.py against a matching snapshot when certifying a release.
+
 Keep sibling checkouts of ioverse and the seven packages under one directory.
 Run these commands from the ioverse root with Python 3.11+, PyYAML, Git, Bash and R.
 The tests use temporary repositories. The workflow check executes local selector
@@ -30,8 +36,7 @@ under CC0. The former static template is replaced by make_template.py.
 ## Publish to oligopod R-universe
 
 R-universe tracks the seven default branches. Use staged promotion for
-coordinated updates, including development releases that raise a dependency
-minimum. Pushing all default branches directly bypasses these checks.
+breaking changes requiring a coordinated release. Pushing all default branches directly bypasses these checks.
 
 First run the reviewed candidate push above with `--push`. It only creates
 or updates `release/...` branches. Use the same manifest, handoff, validation

@@ -38,16 +38,16 @@ repository root. For release tooling, run
   Reserve Stan compilation, sampling and expensive recovery experiments
   for explicitly requested work or designated extended runs.
 
-### Coordinated publication
+### Routine checks and breaking releases
 
-- For changes spanning dependent packages, prepare reviewed candidates
-  without merging directly into branches tracked by R-universe. Follow the
-  [staged publication procedure](https://github.com/oligopod/ioverse/blob/main/ci/release/README.md).
-  Review the final candidate SHAs before promotion. Candidate uploads use
-  `push_coordinated_release.py --push`. Default-branch promotion uses
-  `publish_universe.py --check-remote` followed by `--publish` in ioverse.
-- Let each stage verify upstream versions, commit IDs and platform checks.
-  Stop on failure and resume with the same reviewed inputs. Do not bypass
-  these checks with simultaneous default-branch pushes. Verify published
-  archives against the release manifest. Defer GitHub Releases until CRAN
-  publication.
+- Run focused tests locally. Use the Linux fast suite for ordinary changes
+  and R-universe for platform coverage. Keep extended tests weekly or
+  manual. Maintain existing Lean proofs without expanding their scope.
+- Use dependency version floors in DESCRIPTION. Avoid routine pin updates
+  or commits in unaffected repositories. Check the published version and
+  source revision of each changed package.
+- Reserve exact release inputs, staged publication and archive snapshots
+  for breaking changes that require coordinated updates. Follow the
+  [release procedure](https://github.com/oligopod/ioverse/blob/main/ci/release/README.md)
+  and verify each upstream stage before promoting dependents. Defer GitHub
+  Releases until CRAN publication.

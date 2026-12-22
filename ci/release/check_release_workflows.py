@@ -239,7 +239,7 @@ def check_core(root: Path) -> None:
 
 
 def selector_pins(root: Path, names: tuple[str, ...]) -> tuple[Path, dict[str, str]]:
-    if root.name == "competitiontoolbox":
+    if root.name == "competitiontoolbox" and not (root / "ci/release-dependencies.json").exists():
         source, pins = Path("DESCRIPTION"), description_remotes(root)
     elif root.name == "coordination":
         source = Path(".github/antitrust-release-sha")
@@ -344,8 +344,6 @@ def smoke_selector(sources_root: Path, package: str) -> str:
     workflow, job, selector, names = SELECTORS[package]
     automatic, manual = selector_scripts(root, workflow, job, selector, names)
     source, pins = selector_pins(root, names)
-    if package == "competitiontoolbox" and not shutil.which("Rscript"):
-        fail("Rscript is required to exercise the toolbox DESCRIPTION parser")
 
     with tempfile.TemporaryDirectory(prefix="release-selector-") as temp_name:
         temp = Path(temp_name)

@@ -2,23 +2,10 @@ name: Ordinary installation and examples
 
 on:
   push:
-    paths-ignore:
-      - "*.md"
-      - assets/**
-      - ci/release/expected.csv
-      - CODEOWNERS
-      - .github/CODEOWNERS
-      - .github/ISSUE_TEMPLATE/**
-      - .github/PULL_REQUEST_TEMPLATE.md
+    branches: [main]
+    paths: ['tools/**', 'tests/**', 'ci/**', '.github/**', '.ci/**']
   pull_request:
-    paths-ignore:
-      - "*.md"
-      - assets/**
-      - ci/release/expected.csv
-      - CODEOWNERS
-      - .github/CODEOWNERS
-      - .github/ISSUE_TEMPLATE/**
-      - .github/PULL_REQUEST_TEMPLATE.md
+    paths: ['tools/**', 'tests/**', 'ci/**', '.github/**', '.ci/**']
   schedule:
     - cron: '17 5 * * 0'
   workflow_dispatch:
@@ -37,21 +24,21 @@ permissions:
   contents: read
 
 jobs:
+  quick:
+    if: github.repository == 'oligopod/ioverse' && (github.event_name == 'push' || github.event_name == 'pull_request')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+      - name: Check installer and dependency verification
+        run: |
+          Rscript --vanilla tests/test-verifier.R
+          Rscript --vanilla tests/test-install-ioverse.R
   ordinary-use:
-    name: ${{ matrix.os }} / R release
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: >-
-          ${{ fromJSON((github.event_name == 'schedule' ||
-              github.event_name == 'workflow_dispatch' ||
-              startsWith(github.ref, 'refs/heads/release/') ||
-              startsWith(github.head_ref, 'release/') ||
-              startsWith(github.base_ref, 'release/') ||
-              startsWith(github.ref, 'refs/tags/')) &&
-              '["ubuntu-latest","windows-latest","macos-latest"]' ||
-              '["ubuntu-latest","windows-latest"]') }}
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ioverse
@@ -109,7 +96,6 @@ jobs:
           r-version: release
           use-public-rspm: true
       - name: Install Linux source dependency for fs
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           sudo apt-get update
@@ -127,7 +113,6 @@ jobs:
       - name: Check package boundaries and GUI placement
         run: Rscript --vanilla tests/test-boundaries.R ..
       - name: Test coordinated release tooling
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           python3 -m pip install PyYAML
@@ -140,12 +125,10 @@ jobs:
           source("tools/install_ioverse.R")
           install_ioverse(source_root = normalizePath(".."), lib = Sys.getenv("R_LIBS_USER"))
       - name: Check attachment order across all seven packages
-        if: runner.os == 'Linux'
         run: Rscript --vanilla ci/attachments.R --all
       - name: Run documented ordinary features without CmdStan or a Git working directory
         run: Rscript --vanilla .ci/smoke_ioverse.R ..
       - name: Check counterfactual permutations without sampling
-        if: runner.os == 'Linux'
         run: Rscript --vanilla ci/check-permutations.R
       - name: Check policy, bank, Bayesian and Stackelberg comparisons
         shell: bash

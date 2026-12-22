@@ -85,15 +85,16 @@ and options for machines without Pandoc. The original functions
 ### Run the checks
 
 Run `Rscript --vanilla tests/test-install-ioverse.R` from the repository root.
-The ordinary-use workflow installs all packages from sibling checkouts in a
-clean library on Linux and Windows on substantive pushes. Administrative-only
-changes such as edits to AGENTS.md skip integration. The Sunday run, manual
-runs and ioverse release branches and tags also include macOS.
+Routine changes run one Linux R-release job. Package jobs use the published
+dependencies that satisfy each DESCRIPTION and run the fast tests. The hub
+checks its installer and dependency verifier. R-universe covers Windows,
+macOS, Linux and WebAssembly. The Sunday and manual integration runs install
+all seven packages from sibling checkouts on Linux.
 
-Before promoting a coordinated release, push all seven reviewed candidate
-branches. In **Actions → Ordinary installation and examples → Run workflow**,
-enter the release ID without the `release/` prefix. Confirm all three platforms
-pass for those candidates before promotion. A blank ID checks default branches.
+Use [coordinated publication](ci/release/README.md) for breaking changes.
+For a candidate integration run, enter the release ID without the
+`release/` prefix in **Actions → Ordinary installation and examples**.
+A blank ID checks the default branches.
 
 The workflow runs installed-package examples
 and constructs the Shiny app. The [documentation workflow](https://github.com/oligopod/ioverse/blob/main/.ci/DOCUMENTATION.md)
