@@ -2,7 +2,7 @@
 
 [Install from R-universe](#install-from-r-universe) · [Use the development installer](#install-development-versions) · [Check the models](#how-we-check-the-models)
 
-<img align="right" width="310" src="assets/standard-oil.jpg" alt="Standard Oil as an octopus reaching across industries and government buildings">
+<img class="standard-oil" align="right" width="310" src="assets/standard-oil.jpg" alt="Standard Oil as an octopus reaching across industries and government buildings">
 
 **Oligopod** brings together seven R packages for counterfactual analysis in industrial organization. Together they form the **ioverse**.
 
@@ -96,7 +96,7 @@ enter the release ID without the `release/` prefix. Confirm all three platforms
 pass for those candidates before promotion. A blank ID checks default branches.
 
 The workflow runs installed-package examples
-and constructs the Shiny app. The [documentation workflow](.ci/DOCUMENTATION.md)
+and constructs the Shiny app. The [documentation workflow](https://github.com/oligopod/ioverse/blob/main/.ci/DOCUMENTATION.md)
 builds review artifacts on demand. Model-specific tests stay in their own repositories.
 
 The installer and checks originated in

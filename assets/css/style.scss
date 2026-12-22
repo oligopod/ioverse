@@ -1,0 +1,13 @@
+---
+---
+
+@import "jekyll-theme-primer";
+
+@media (max-width: 640px) {
+  .markdown-body img.standard-oil[align="right"] {
+    display: block;
+    float: none;
+    margin: 0 auto;
+    padding-left: 0;
+  }
+}
