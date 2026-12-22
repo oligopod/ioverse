@@ -11,3 +11,22 @@
     padding-left: 0;
   }
 }
+
+/* Keep the four case columns visible on narrow screens. */
+@media (max-width: 640px) {
+  .markdown-body #merger-case-studies ~ table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.875rem;
+
+    th, td {
+      padding: 0.4rem 0.25rem;
+      overflow-wrap: anywhere;
+      vertical-align: top;
+    }
+    th:first-child { width: 30%; }
+    th:nth-child(2) { width: 26%; }
+    th:nth-child(3) { width: 15%; }
+  }
+}
