@@ -12,21 +12,38 @@
   }
 }
 
-/* Keep the four case columns visible on narrow screens. */
-@media (max-width: 640px) {
-  .markdown-body #merger-case-studies ~ table {
-    display: table;
+.markdown-body #merger-case-studies ~ table {
+  th { padding: 0; }
+  th button {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    min-height: 44px;
+    padding: 0.5rem;
+    text-align: left;
     width: 100%;
-    table-layout: fixed;
-    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  th button:hover, th button:focus-visible { background: #eaf3ff; }
+  th button:focus-visible { outline: 2px solid #0366d6; outline-offset: -3px; }
+  th button::after { content: " ↕"; color: #586069; }
+  th[aria-sort="ascending"] button::after { content: " ↑"; color: #0366d6; }
+  th[aria-sort="descending"] button::after { content: " ↓"; color: #0366d6; }
 
-    th, td {
-      padding: 0.4rem 0.25rem;
-      overflow-wrap: anywhere;
-      vertical-align: top;
+  @media (max-width: 640px) {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    td { padding: 0.4rem; vertical-align: top; }
+    td:first-child, td:nth-child(2) { min-width: 7rem; }
+    td:nth-child(3) { min-width: 6rem; }
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      background-color: #fff;
+      box-shadow: 1px 0 #d0d7de;
     }
-    th:first-child { width: 30%; }
-    th:nth-child(2) { width: 26%; }
-    th:nth-child(3) { width: 15%; }
   }
 }
