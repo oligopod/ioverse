@@ -6,7 +6,10 @@ title: Merger case studies
 
 [Oligopod home](./) · [Install the packages](./#install-from-r-universe)
 
-Select a target for data, sources and an R example. Select any column heading to sort.
+The ioverse packages bundle empirical and textbook merger datasets across
+industries including banking, airlines, groceries, energy, agriculture, and
+supply chains. Select a target for data, sources, and an R example, or select
+any column heading to sort.
 
 | Target | Acquirer | Industry | Agency | Year | Package |
 |:---|:---|:---|:---|:---|:---|

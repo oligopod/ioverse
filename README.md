@@ -80,41 +80,16 @@ and options for machines without Pandoc. The original functions
 
 [Cross-package tests](ci/README.md) check that packages work together. We also vary the order of counterfactuals and check intermediate outcomes so a correct final price cannot hide a missed policy change.
 
-[Lean proofs](lean/README.md) verify selected economic identities in exact arithmetic. Numerical tests check their implementation in R. These proofs do not establish convergence of every equilibrium solver.
+[Lean proofs](lean/README.md) verify selected economic identities in exact arithmetic. Numerical tests check their implementation in R. These proofs do not establish convergence of every equilibrium solver. Running the R packages does not require Lean.
 
-### Run the checks
+### Further reading and maintainer workflows
 
-Run `Rscript --vanilla tests/test-install-ioverse.R` from the repository root.
-Routine changes run one Linux R-release job. Package jobs use the published
-dependencies that satisfy each DESCRIPTION and run the fast tests. The hub
-checks its installer and dependency verifier. R-universe covers Windows,
-macOS, Linux and WebAssembly. The Sunday and manual integration runs install
-all seven packages from sibling checkouts on Linux.
-
-Use [coordinated publication](ci/release/README.md) for breaking changes.
-For a candidate integration run, enter the release ID without the
-`release/` prefix in **Actions → Ordinary installation and examples**.
-A blank ID checks the default branches.
-
-The workflow runs installed-package examples
-and constructs the Shiny app. The [documentation workflow](https://github.com/oligopod/ioverse/blob/main/.ci/DOCUMENTATION.md)
-builds review artifacts on demand. Model-specific tests stay in their own repositories.
+- [Economic checks, CI workflows, and CRAN release steps](ci/README.md) cover
+  running local checks, the 24 core attachment orders, seven full-suite
+  rotations, scheduled integration jobs, and CRAN release preparation.
+- [Coordinated releases](ci/release/README.md) explain how to test revision selection and prepare a manifest for breaking changes.
+- [Documentation review builds](.ci/DOCUMENTATION.md) explain how to render local review artifacts on demand.
 
 The installer and checks originated in
 [competitiontoolbox](https://github.com/luciu5/competitiontoolbox/tree/2c394cbdaf851fa5109e489004dffebe08b75c11)
 under CC0.
-
-### Further reading
-
-- [Economic checks](ci/README.md) cover all 24 attachment orders of the
-  four core packages and seven rotations of the complete suite.
-- [Coordinated releases](ci/release/README.md) explain how to test revision selection and prepare a manifest.
-- Running the R packages does not require Lean.
-
-## Preparing a CRAN release
-
-Keep development versions and GitHub dependency pins during development.
-For each release candidate, choose a release version, remove `Remotes` from
-the submission source and check that required package versions are available
-through CRAN. Submit dependencies first. Build and check the source tarball
-with `R CMD check --as-cran` in a clean library before submission.

@@ -115,3 +115,28 @@ three rendered guides before considering wider use. Compare typical and slow
 runs, failures, cancellations and time to publication. Keep the pilot confined
 to vertical until the timings support expansion. To revert the pilot, restore
 `ubuntu-latest` on its build job and keep the 25-minute build timeout.
+
+## Running hub checks and CI schedules
+
+Run `Rscript --vanilla tests/test-install-ioverse.R` from the repository root.
+Routine changes run one Linux R-release job. Package jobs use the published
+dependencies that satisfy each `DESCRIPTION` and run the fast tests. The hub
+checks its installer and dependency verifier. R-universe covers Windows,
+macOS, Linux, and WebAssembly. The Sunday and manual integration runs install
+all seven packages from sibling checkouts on Linux.
+
+Use [coordinated publication](release/README.md) for breaking changes.
+For a candidate integration run, enter the release ID without the
+`release/` prefix in **Actions → Ordinary installation and examples**;
+a blank ID checks the default branches. The workflow runs installed-package
+examples and constructs the Shiny app. The
+[documentation workflow](../.ci/DOCUMENTATION.md) builds review artifacts on
+demand. Model-specific tests stay in their own repositories.
+
+## Preparing a CRAN release
+
+Keep development versions and GitHub dependency pins during development.
+For each release candidate, choose a release version, remove `Remotes` from
+the submission source, and check that required package versions are available
+through CRAN. Submit dependencies first. Build and check the source tarball
+with `R CMD check --as-cran` in a clean library before submission.
