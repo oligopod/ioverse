@@ -32,6 +32,28 @@ VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)*$")
 DESCRIPTION_DEPENDENCY_FIELDS = ("Depends", "Imports", "LinkingTo", "Suggests")
 
 
+# Hard dependencies plus the trade integration tested by antitrustBayes.
+REQUIRES = {
+    "antitrust": (),
+    "coordination": ("antitrust",),
+    "vertical": ("antitrust",),
+    "financial": ("antitrust",),
+    "trade": ("antitrust", "coordination"),
+    "competitiontoolbox": ("antitrust", "vertical", "trade"),
+    "antitrustBayes": ("antitrust", "coordination", "trade"),
+}
+
+
+def dependency_closure(selected):
+    needed = set(selected)
+    pending = list(selected)
+    while pending:
+        name = pending.pop()
+        pending.extend(set(REQUIRES[name]) - needed)
+        needed.update(REQUIRES[name])
+    return needed
+
+
 class ManifestError(Exception):
     """Raised for an invalid manifest or candidate tree."""
 
@@ -187,6 +209,7 @@ def validate_candidate(
     candidate: dict[str, Any],
     all_candidates: dict[str, Any],
     repositories_root: Path,
+    only=(),
 ) -> None:
     repository = repositories_root / package
     if not repository.is_dir():
@@ -198,6 +221,8 @@ def validate_candidate(
 
     description_raw = git(repository, "show", f"{expected_sha}:DESCRIPTION")
     description = parse_dcf(description_raw, f"{package}@{expected_sha}:DESCRIPTION")
+    if description.get("Package") != package:
+        raise ManifestError(f"{package}: wrong package at the reviewed SHA")
     actual_version = description.get("Version")
     if actual_version != candidate["version"]:
         raise ManifestError(
@@ -229,15 +254,36 @@ def validate_candidate(
             f"{package}@{expected_sha} Remotes entries differ: "
             f"DESCRIPTION={sorted(actual_remotes)}, manifest={sorted(expected_remotes)}"
         )
-    for dependency, ref in actual_remotes.items():
-        expected_dependency_sha = all_candidates[dependency]["sha"]
-        if ref != expected_dependency_sha:
-            raise ManifestError(
-                f"{package}@{expected_sha} Remote {dependency} pins {ref}; "
-                f"manifest candidate is {expected_dependency_sha}"
-            )
 
     ci_path = "ci/release-dependencies.json"
+    prerequisites = dependency_closure([package]) - {package}
+
+    def check_pin(dependency, ref, source):
+        if not isinstance(ref, str) or not SHA_RE.fullmatch(ref):
+            raise ManifestError(f"{package}: invalid {source} pin for {dependency}")
+        expected = all_candidates[dependency]["sha"]
+        if ref == expected:
+            return
+        # An independent release can retain a historical certification
+        # baseline for a compatible dependency that is already deployed.
+        if only and dependency not in only:
+            # Some test matrices also pin unrelated packages (e.g. vertical
+            # tests with trade). Keep those exact test inputs independent.
+            if (source == ci_path and dependency not in prerequisites
+                    and dependency not in actual_minimums and dependency not in actual_remotes):
+                return
+            # competitiontoolbox pins coordination through trade. The
+            # intermediate package's minimum is verified in the same plan.
+            transitive = dependency not in REQUIRES[package] and any(
+                dependency in all_candidates[p].get("minimums", {}) for p in prerequisites)
+            if dependency in prerequisites and (dependency in actual_minimums or transitive):
+                git(repositories_root / dependency, "merge-base", "--is-ancestor", ref, expected)
+                return
+        raise ManifestError(f"{package}: {source} does not match the frozen {dependency} SHA")
+
+    for dependency, ref in actual_remotes.items():
+        check_pin(dependency, ref, "Remotes")
+
     tracked_paths = set(git(repository, "ls-tree", "-r", "--name-only", expected_sha).splitlines())
     if ci_path in tracked_paths:
         try:
@@ -249,8 +295,7 @@ def validate_candidate(
         for dependency, ref in ci_pins.items():
             if dependency not in PACKAGE_NAMES or dependency == package:
                 raise ManifestError(f"{package} {ci_path} has an invalid dependency: {dependency}")
-            if ref != all_candidates[dependency]["sha"]:
-                raise ManifestError(f"{package} {ci_path} does not match the frozen {dependency} SHA")
+            check_pin(dependency, ref, ci_path)
 
 
 def validate_manifest_not_in_core_commit(
@@ -281,13 +326,16 @@ def main() -> int:
         default=Path(__file__).resolve().parents[3],
         help="directory containing the seven local Git repositories (default: package workspace parent)",
     )
+    parser.add_argument("--only", nargs="+", choices=PACKAGE_NAMES)
     args = parser.parse_args()
     try:
         manifest = load_manifest(args.manifest)
         repositories_root = args.repositories_root.resolve()
         packages = manifest["packages"]
+        scope = dependency_closure(args.only or PACKAGE_NAMES)
         for name in PACKAGE_NAMES:
-            validate_candidate(name, packages[name], packages, repositories_root)
+            if name in scope:
+                validate_candidate(name, packages[name], packages, repositories_root, args.only)
         validate_manifest_not_in_core_commit(
             args.manifest,
             repositories_root / "antitrust",
@@ -296,8 +344,10 @@ def main() -> int:
     except ManifestError as error:
         print(f"release manifest check failed: {error}", file=sys.stderr)
         return 1
-    print(f"release manifest {manifest['release_id']} is valid")
+    print(f"Validated release scope for {manifest['release_id']}")
     for name in PACKAGE_NAMES:
+        if name not in scope:
+            continue
         candidate = manifest["packages"][name]
         print(f"{name} {candidate['version']} {candidate['sha']}")
     return 0

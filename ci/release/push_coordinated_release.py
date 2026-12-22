@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Push the seven frozen release candidates without changing main/master.
+"""Push selected frozen release candidates without changing main/master.
 
 Default: validate locally and print the plan (no network).
 --check-remote: also check GitHub, without pushing.
---push: preflight all seven remotes, then create the exact candidate branches.
+--push: preflight all selected remotes, then create the exact candidate branches.
 
 Only manifest commits are uploaded. Uncommitted files are left untouched.
 Existing remote candidate branches must already equal the selected SHA, unless
@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from check_release_manifest import ManifestError, PACKAGE_NAMES, load_manifest
+from check_release_manifest import ManifestError, PACKAGE_NAMES, dependency_closure, load_manifest
 
 
 WORKSPACE = Path(__file__).resolve().parents[2]
@@ -80,29 +80,44 @@ def local_plan(args: argparse.Namespace) -> list[dict]:
         raise PushError("Manifest, handoff and validation release IDs differ.")
     proposals = handoff.get("proposals", [])
     checks = validation.get("verification", [])
-    if len(proposals) != len(ORDER) or {p["package"] for p in proposals} != set(ORDER):
-        raise PushError("Handoff must contain exactly one proposal for each of the seven packages.")
-    if len(checks) != len(ORDER) or {r["package"] for r in checks} != set(ORDER):
-        raise PushError("Validation must cover exactly the seven packages.")
+    selected = set(args.only or ORDER)
+    scope = dependency_closure(selected)
+    for rows, label in ((proposals, "handoff"), (checks, "validation")):
+        names = {row["package"] for row in rows}
+        if len(rows) != len(names) or not selected <= names <= set(ORDER):
+            raise PushError(f"Invalid or missing selected packages in {label}.")
     proposals = {p["package"]: p for p in proposals}
     checks = {r["package"]: r for r in checks}
-    if handoff.get("publication_order") != list(ORDER):
+    order = handoff.get("publication_order")
+    if order != [n for n in ORDER if n in proposals]:
         raise PushError("Handoff publication order differs from the supported dependency order.")
     # Run the existing source/version/dependency checker in a clean Git env.
     checker = Path(__file__).with_name("check_release_manifest.py")
     result = subprocess.run(
-        [sys.executable, str(checker), str(args.manifest), "--repositories-root", str(args.repositories_root)],
+        [sys.executable, str(checker), str(args.manifest), "--repositories-root", str(args.repositories_root),
+         *(["--only", *args.only] if args.only else [])],
         env=git_env(), capture_output=True, text=True, check=False,
     )
     if result.returncode:
         raise PushError("Local manifest/source validation failed. Run check_release_manifest.py for details.")
     plan = []
     for name in ORDER:
-        candidate, proposal, check = manifest["packages"][name], proposals[name], checks[name]
+        if name not in scope:
+            continue
+        candidate = manifest["packages"][name]
         sha = candidate["sha"]
         branch = f"release/{release_id}"
         ref = f"refs/heads/{branch}"
         expected_target = "master" if name in ("antitrust", "trade", "competitiontoolbox") else "main"
+        if name not in selected:
+            # The publisher verifies these exact heads and builds before
+            # promotion. No release branch or new check report is needed.
+            plan.append(dict(package=name, repository=candidate["repository"],
+                             version=candidate["version"], sha=sha, ref=ref,
+                             target_ref=f"refs/heads/{expected_target}", target_sha=sha,
+                             url=remote_url(candidate["repository"], args.transport)))
+            continue
+        proposal, check = proposals[name], checks[name]
         if (proposal.get("repository") != candidate["repository"] or
             proposal.get("candidate_sha") != sha or proposal.get("version") != candidate["version"] or
             proposal.get("local_candidate_ref") != ref or
@@ -175,6 +190,7 @@ def push_one(repo: Path, item: dict) -> None:
 
 def plan_parser(description: str) -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--only", nargs="+", choices=ORDER, help="Select independent package updates")
     p.add_argument("--manifest", type=Path, default=WORKSPACE / "artifacts/coordinated_release_manifest.json")
     p.add_argument("--handoff", type=Path, default=WORKSPACE / "artifacts/coordinated_release_handoff.json")
     p.add_argument("--validation", type=Path, default=WORKSPACE / "artifacts/coordinated_release_validation.json")
@@ -188,7 +204,7 @@ def parser() -> argparse.ArgumentParser:
     p = plan_parser(__doc__)
     modes = p.add_mutually_exclusive_group()
     modes.add_argument("--check-remote", action="store_true", help="read-only preflight against GitHub")
-    modes.add_argument("--push", action="store_true", help="push the exact seven remote release branches")
+    modes.add_argument("--push", action="store_true", help="push the selected remote release branches")
     p.add_argument("--report", type=Path, help="push result JSON (default: timestamped file in release evidence)")
     return p
 
@@ -209,14 +225,14 @@ def main(argv: list[str] | None = None) -> int:
             with report.open("x") as output:
                 json.dump({"status": "preflight-started"}, output)
             report_created = True
-        plan = local_plan(args)
+        plan = [item for item in local_plan(args) if not args.only or item["package"] in args.only]
         print("Only frozen manifest commits are selected; working-tree edits are untouched.", flush=True)
         for item in plan:
             print(f"{item['package']} {item['version']}: {item['sha']} -> {item['repository']} {item['ref']}", flush=True)
         if not (args.check_remote or args.push):
             print("Local plan verified. Use --check-remote for read-only GitHub checks, or --push to upload.")
             return 0
-        # No uploads until all seven remote destinations pass preflight.
+        # No uploads until all selected remote destinations pass preflight.
         for item in plan:
             preflight_remote(args.repositories_root / item["package"], item)
             print(f"Remote preflight: {item['package']} {item['status']}", flush=True)
@@ -231,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 push_one(args.repositories_root / item["package"], item)
                 print(f"Verified push: {item['package']} {item['sha']}", flush=True)
-            print("All seven remote release branches match the manifest. Main/master were not updated.")
+            print("Selected remote release branches match the manifest. Main/master were not updated.")
         completed = True
         return 0
     except (PushError, ManifestError, OSError, ValueError, KeyError, TypeError) as caught:

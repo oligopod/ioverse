@@ -110,6 +110,7 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual(self.invoke("--publish", "--only", "financial"), 1)
         self.assertEqual(self.promoted(), set())
         self.assertEqual(self.invoke("--publish", "--only", "antitrust"), 0)
+        self.git.git(self.git.local / "antitrust", "update-ref", "-d", self.git.ref)
         self.assertEqual(self.invoke("--publish", "--only", "financial"), 0)
         self.assertEqual(self.promoted(), {"antitrust", "financial"})
         self.assertEqual(len(self.syncs), 2)

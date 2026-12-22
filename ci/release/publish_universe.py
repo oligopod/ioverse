@@ -10,18 +10,9 @@ import time
 
 import push_coordinated_release as release
 from check_distribution import ROOT
+from check_release_manifest import REQUIRES, dependency_closure
 from push_coordinated_release import PushError
 
-# Hard dependencies plus the trade integration tested by antitrustBayes.
-REQUIRES = {
-    "antitrust": (),
-    "coordination": ("antitrust",),
-    "vertical": ("antitrust",),
-    "financial": ("antitrust",),
-    "trade": ("antitrust", "coordination"),
-    "competitiontoolbox": ("antitrust", "vertical", "trade"),
-    "antitrustBayes": ("antitrust", "coordination", "trade"),
-}
 REQUIRED = {"source", "linux-release", "windows-release", "macos-release"}
 
 
@@ -62,12 +53,7 @@ def ready(item, record):
 def stages(plan, only):
     items = {i["package"]: i for i in plan}
     selected = set(only or [n for n, i in items.items() if i["target_sha"] != i["sha"]])
-    needed = set(selected)
-    pending = list(selected)
-    while pending:
-        name = pending.pop()
-        pending.extend(set(REQUIRES[name]) - needed)
-        needed.update(REQUIRES[name])
+    needed = dependency_closure(selected)
     done = set()
     while needed:
         batch = [n for n in REQUIRES if n in needed and done.issuperset(REQUIRES[n])]
@@ -151,7 +137,6 @@ def main(argv=None):
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check-remote", action="store_true")
     modes.add_argument("--publish", action="store_true", help="fast-forward main/master in stages")
-    parser.add_argument("--only", nargs="+", choices=release.ORDER)
     parser.add_argument("--timeout", type=int, default=3600, help="seconds per stage")
     parser.add_argument("--poll", type=int, default=60, help="seconds between checks")
     args = parser.parse_args(argv)

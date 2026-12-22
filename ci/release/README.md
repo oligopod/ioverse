@@ -60,10 +60,39 @@ Linux, Windows and macOS release checks, and completion of all other listed
 checks. OK and NOTE pass. A failed check blocks promotion even if the overall
 upload succeeded.
 
-For an independent update append `--only financial` to the commands above.
-Only selected branches can advance. Required ancestors must already match
-their reviewed commits unless explicitly selected. Unrelated builds do not
-block this mode. All seven local candidates still undergo manifest validation.
+## Independent updates
+
+Use the full process for coordinated releases. For a compatible change to
+one package, including financial or antitrustBayes, keep the seven-entry
+manifest and update just the affected entries. Check out the selected
+packages and their prerequisites with enough history to verify ancestry.
+The handoff and validation files may contain only the selected packages,
+in the usual order. Only those packages need new release branches and
+check reports. The release_workflows.py dispatcher is for the full cohort.
+
+For example, to release financial with antitrust already published, run
+these commands from ioverse after preparing the review files.
+
+```sh
+python3 -B ci/release/push_coordinated_release.py --only financial --check-remote
+python3 -B ci/release/push_coordinated_release.py --only financial --push
+python3 -B ci/release/publish_universe.py --only financial --check-remote
+python3 -B ci/release/publish_universe.py --only financial --publish
+```
+
+The publisher verifies the exact reviewed prerequisite heads and live
+builds before advancing a dependent. A pin to an earlier commit of an
+unselected prerequisite can stay in place if it is an ancestor of the
+reviewed commit and the reviewed version meets the declared minimum.
+For transitive dependencies the intermediate package supplies the minimum.
+Unrelated CI-only pins remain fixed inputs to the package tests.
+Pins to selected packages and all pins in full releases must match exactly.
+Update the corresponding rows in expected.csv after independent updates.
+
+Package checks cover ordinary edits. Changes to NAMESPACE or matching
+generic, registry and class files trigger integration. Dispatch integration
+manually for behavioral API changes outside those paths. The hub also
+runs weekly across Linux, Windows and macOS.
 
 Polling defaults to 60 seconds with a one-hour limit per stage. Adjust
 `--poll` and `--timeout` in seconds. On failure or interruption, check the

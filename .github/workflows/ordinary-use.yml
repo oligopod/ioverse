@@ -3,14 +3,18 @@ name: Ordinary installation and examples
 on:
   push:
     paths-ignore:
-      - AGENTS.md
+      - "*.md"
+      - assets/**
+      - ci/release/expected.csv
       - CODEOWNERS
       - .github/CODEOWNERS
       - .github/ISSUE_TEMPLATE/**
       - .github/PULL_REQUEST_TEMPLATE.md
   pull_request:
     paths-ignore:
-      - AGENTS.md
+      - "*.md"
+      - assets/**
+      - ci/release/expected.csv
       - CODEOWNERS
       - .github/CODEOWNERS
       - .github/ISSUE_TEMPLATE/**

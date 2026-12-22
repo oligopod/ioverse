@@ -11,6 +11,7 @@ Select a target for data, sources and an R example. Select any column heading to
 | Target | Acquirer | Industry | Year | Package |
 |:---|:---|:---|:---|:---|
 | [Viterra](https://luciu5.github.io/antitrust/reference/canola.html) | Bunge | Canola crushing | 2025 | antitrust |
+| [Mattress Firm](https://luciu5.github.io/vertical/reference/tempurSealy.html) | Tempur Sealy | Mattresses | 2025 | vertical |
 | [Spirit](https://luciu5.github.io/antitrust/reference/jetBlueSpirit.html) | JetBlue | Airlines | 2024 | antitrust |
 | [Albertsons](https://luciu5.github.io/antitrust/reference/krogerAlbertsons.html) | Kroger | Groceries | 2024 | antitrust |
 | [JUUL](https://luciu5.github.io/antitrust/reference/altriaJuul.html) | Altria | E-cigarettes | 2023 | antitrust |

@@ -102,6 +102,78 @@ class ReleasePushTests(unittest.TestCase):
             self.assertEqual((repo / ".git/index").read_bytes(), index)
             self.assertEqual((repo / "payload").read_bytes(), payload)
 
+    def test_selected_upload_needs_only_selected_evidence_and_prerequisite_sources(self):
+        (self.local / "trade").rename(self.root / "unused")
+        self.git(self.local / "antitrust", "update-ref", "-d", self.ref)
+        self.handoff["publication_order"] = ["financial"]
+        for doc, key, name in [(self.handoff, "proposals", "handoff"),
+                               (self.validation, "verification", "validation")]:
+            doc[key] = [r for r in doc[key] if r["package"] == "financial"]
+            self.paths[name].write_text(json.dumps(doc))
+        self.assertEqual(self.invoke("--push", "--only", "financial"), 0)
+        for name in release.ORDER:
+            self.assertEqual(self.ref in self.remote_branches(name), name == "financial")
+        self.assertEqual(self.invoke("--push", report="full.json"), 1)
+        self.validation["verification"] = []
+        self.paths["validation"].write_text(json.dumps(self.validation))
+        self.assertEqual(self.invoke("--only", "financial"), 1)
+
+    def test_independent_pins_require_compatible_ancestry(self):
+        from check_release_manifest import ManifestError, validate_candidate
+        packages = self.manifest["packages"]
+        repo = self.local / "financial"
+        upstream = self.local / "antitrust"
+        prior = self.git(upstream, "rev-parse", "HEAD^")
+        def candidate(pin, floor="1.0.0"):
+            (repo / "DESCRIPTION").write_text(
+                f"Package: financial\nVersion: 1.0.0\nImports: antitrust (>= {floor})\n"
+                f"Remotes: luciu5/antitrust@{pin}\n")
+            self.git(repo, "commit", "-qm", "pin", "--", "DESCRIPTION")
+            return dict(packages["financial"], sha=self.git(repo, "rev-parse", "HEAD"),
+                        minimums={"antitrust": floor}, remotes=["antitrust"])
+
+        compatible = candidate(prior)
+        validate_candidate("financial", compatible, packages, self.local, ["financial"])
+        for scope in ([], ["financial", "antitrust"]):
+            with self.assertRaises(ManifestError):
+                validate_candidate("financial", compatible, packages, self.local, scope)
+        future = self.git(upstream, "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "future")
+        for invalid in (candidate(future), candidate(prior, "1.1.0")):
+            with self.assertRaises(ManifestError):
+                validate_candidate("financial", invalid, packages, self.local, ["financial"])
+
+    def test_ci_only_pins_do_not_require_unrelated_releases(self):
+        from check_release_manifest import ManifestError, validate_candidate
+        packages = self.manifest["packages"]
+        repo = self.local / "vertical"
+        (repo / "ci").mkdir()
+        pins = repo / "ci/release-dependencies.json"
+        pins.write_text(json.dumps({"trade": self.git(self.local / "trade", "rev-parse", "HEAD^")}))
+        self.git(repo, "add", "ci")
+        self.git(repo, "commit", "-qm", "test inputs", "--", "ci")
+        candidate = dict(packages["vertical"], sha=self.git(repo, "rev-parse", "HEAD"))
+        (self.local / "trade").rename(self.root / "unused")
+        validate_candidate("vertical", candidate, packages, self.local, ["vertical"])
+        for scope in ([], ["vertical", "trade"]):
+            with self.assertRaises(ManifestError):
+                validate_candidate("vertical", candidate, packages, self.local, scope)
+
+    def test_transitive_pin_needs_an_intermediate_minimum(self):
+        from check_release_manifest import ManifestError, validate_candidate
+        packages = self.manifest["packages"]
+        repo = self.local / "competitiontoolbox"
+        prior = self.git(self.local / "coordination", "rev-parse", "HEAD^")
+        with (repo / "DESCRIPTION").open("a") as output:
+            output.write(f"Remotes: luciu5/coordination@{prior}\n")
+        self.git(repo, "commit", "-qm", "indirect dependency", "--", "DESCRIPTION")
+        candidate = dict(packages["competitiontoolbox"], sha=self.git(repo, "rev-parse", "HEAD"),
+                         remotes=["coordination"])
+        args = ("competitiontoolbox", candidate, packages, self.local, ["competitiontoolbox"])
+        with self.assertRaises(ManifestError):
+            validate_candidate(*args)
+        packages["trade"]["minimums"]["coordination"] = "1.0.0"
+        validate_candidate(*args)
+
     def test_default_plan_is_offline_and_remote_check_does_not_upload(self):
         """Prevent accidental network access/uploads from plan and read-only modes."""
         before = {name: self.remote_branches(name) for name in release.ORDER}
