@@ -1,6 +1,6 @@
 # ioverse
 
-[Install from R-universe](#install-from-r-universe) · [Use the development installer](#install-development-versions) · [Check the models](#how-we-check-the-models)
+[Explore case studies](case-studies.md) · [Install from R-universe](#install-from-r-universe) · [Use the development installer](#install-development-versions) · [Check the models](#how-we-check-the-models)
 
 <img class="standard-oil" align="right" width="310" src="assets/standard-oil.jpg" alt="Standard Oil as an octopus reaching across industries and government buildings">
 
