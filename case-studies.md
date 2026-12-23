@@ -42,4 +42,8 @@ any column heading to sort.
 
 Agency identifies the lead antitrust authority. Canada’s Competition Bureau reviewed Bunge–Viterra, and the Canadian government approved it with conditions. Year refers to the final decision or order unless marked otherwise.
 
+## Tariff case study
+
+The [2018 U.S. steel and aluminum tariffs](https://luciu5.github.io/trade/reference/section232.html) example compares domestic prices and covered import quantities with estimates from the U.S. International Trade Commission.
+
 <script src="./assets/case-studies.js"></script>
