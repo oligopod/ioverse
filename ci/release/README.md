@@ -27,10 +27,10 @@ The default directory for a new coordinated handoff is `ioverse/artifacts/`.
 Use `--help` on push_coordinated_release.py and release_workflows.py for explicit
 manifest, handoff, validation, and repository paths. The push tool defaults to
 a local dry run. The automated tests never publish candidate branches.
-Historical [antitrust evidence](https://github.com/luciu5/antitrust/tree/c0da3f45d3a547e4f7639f31311682fe6b0fbba2/artifacts)
+Historical [antitrust evidence](https://github.com/oligopod/antitrust/tree/c0da3f45d3a547e4f7639f31311682fe6b0fbba2/artifacts)
 stays with the revision that produced it.
 
-These tools originated in [antitrust](https://github.com/luciu5/antitrust/tree/c0da3f45d3a547e4f7639f31311682fe6b0fbba2/ai/package_audit)
+These tools originated in [antitrust](https://github.com/oligopod/antitrust/tree/c0da3f45d3a547e4f7639f31311682fe6b0fbba2/ai/package_audit)
 under CC0. The former static template is replaced by make_template.py.
 
 ## Publish to oligopod R-universe

@@ -1,4 +1,5 @@
-Run both scripts with Rscript from any directory, with all four modern packages
+Run `ci/economics.R` and `ci/attachments.R` with Rscript from any directory, with
+`antitrust`, `coordination`, `trade` and `vertical`
 installed in dependency order in a fresh library on R_LIBS. Keep this suite
 outside the CRAN tests so the base package has no expansion dependencies.
 
@@ -24,10 +25,10 @@ leadership and PCAIDS results to numerical benchmarks. The standard tariff
 route reports effective costs. The accounting route reports physical costs.
 Only the latter is the default for the Logit Bertrand fixture.
 
-The economics and attachment scripts came from [antitrust](https://github.com/luciu5/antitrust/tree/63a9861/ci).
+The economics and attachment scripts came from [antitrust](https://github.com/oligopod/antitrust/tree/63a9861/ci).
 Run [check-trade.R](check-trade.R) from the directory containing vertical.Rcheck
 after checking vertical with trade available. It originated in
-[vertical](https://github.com/luciu5/vertical/tree/7b09c27/ci).
+[vertical](https://github.com/oligopod/vertical/tree/7b09c27/ci).
 Each retains its original package license.
 
 The verify-dependency action checks the source revision, declared version constraint,

@@ -28,3 +28,18 @@ stopifnot(
   policy$down$shadow_value[1] > 0,
   all(antitrust::checkEquilibrium(result)$status == "pass")
 )
+
+# Physical volumes and expenditures imply different shares at unequal
+# prices. With outside spending of 20%, the CES own elasticity is -3 + 2s.
+spending <- c(.2, .3, .3)
+tariff_market <- trade::bertrand_tariff("ces", prices = c(2, 1, 3),
+  quantities = c(1, 3, 1), margins = 1 / (3 - 2 * spending),
+  owner = 1:3, tariffPost = c(.05, 0, 0))
+# Diagnostics normalize over inside products. Also check absolute shares so
+# the wrong outside spending cannot disappear in that normalization.
+fitted_spending <- antitrust::calcShares(tariff_market, preMerger = TRUE, revenue = TRUE)
+stopifnot(
+  length(fitted_spending) == length(spending),
+  max(abs(fitted_spending - spending)) < 1e-6,
+  max(abs(trade::calcDiagnostics(tariff_market)[, "Shares"])) < 1e-6
+)

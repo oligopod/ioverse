@@ -76,3 +76,7 @@ Each package calls the shared workflow on pushes to its maintained branch.
 It checks out the triggering commit, derives requirements from the seven
 checkouts and runs the Linux integration checks. When changing the pinned
 workflow, update its reference and tools_sha together in the package callers.
+
+## Field studies
+
+See [blinded submission and replay checks](field-review.md) for the offline R review workflow.

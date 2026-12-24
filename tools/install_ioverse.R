@@ -2,15 +2,15 @@
 # CmdStan itself, compilers, Git checkouts and research environments are not
 # prerequisites for the supplied-state/deterministic examples.
 .iovrse_packages <- list(
-  antitrust = list(ref = "master", version = "1.0.1.9017", deps = character(),
+  antitrust = list(ref = "master", version = "1.0.1.9018", deps = character(),
     cran = c(Rdpack = "0", BB = "0", numDeriv = "0", nleqslv = "0", SQUAREM = "0")),
   coordination = list(ref = "main", version = "0.1.1.9005", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", numDeriv = "0")),
   trade = list(ref = "master", version = "0.9.1.9006", deps = c("antitrust", "coordination"),
     cran = c(Rdpack = "0")),
-  vertical = list(ref = "main", version = "0.3.1.9004", deps = "antitrust",
+  vertical = list(ref = "main", version = "0.3.1.9008", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", MASS = "0", nleqslv = "0")),
-  financial = list(ref = "main", version = "0.2.0.9006", deps = "antitrust",
+  financial = list(ref = "main", version = "0.2.0.9007", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", nloptr = "0", cubature = "0", numDeriv = "0", dplyr = "1.0.0")),
   antitrustBayes = list(ref = "main", version = "0.3.0.9005", deps = c("antitrust", "coordination"),
     cran = c(Rdpack = "0", cmdstanr = "0.9.0", bridgesampling = "1.1.0", digest = "0", posterior = "0", loo = "2.5.0")),
@@ -332,6 +332,6 @@ install_iovrse <- function(packages = names(.iovrse_packages), lib = NULL,
   invisible(result)
 }
 
-# Retain the original public names for scripts written before the move.
+# Export the ioverse spelling alongside the original iovrse names.
 install_ioverse <- install_iovrse
 ioverse_install_plan <- iovrse_install_plan

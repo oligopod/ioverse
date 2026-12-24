@@ -30,9 +30,6 @@ while another session or job uses it; use a dedicated documentation library.
 Generated sites go to each package's `.scratch/pkgdown`, **not `docs/`**: vertical
 has authored material there. Logs, source hashes and source bundles go to
 `ioverse/.scratch/documentation`. Keep these out of source commits.
-iopolicy is optional developer infrastructure, outside the seven-package
-installer and this public-cohort job; its guide can be built separately with
-its own explicitly installed source.
 
 Review the rendered pages for wrapping, units, table labels, links and reading
 order. Print preview at normal readable type size should generally stay below
@@ -41,11 +38,10 @@ font size to force a pass. HTML is primary; no PDF/LaTeX dependency is required.
 Optional HMC/bridge and interactive GUI chunks are explicitly unevaluated and
 must not be reported as validated by a doc build. Lightweight chunks execute.
 
-Sites are local review artifacts until separately approved for publication.
-Keep working source links until rendered public sites exist; do not replace
-them with guessed Pages URLs. The GUI tries installed vignettes first and has a source fallback when the
-installed package has no rendered guide.
-`tests/testthat/test-documentation-access.R` checks both branches.
+Each package publishes its documentation through GitHub Actions at
+`https://oligopod.github.io/<package>/`. Use the local builds to check changes
+before publishing. For GUI help links, see
+`competitiontoolbox/tests/testthat/test-documentation-access.R`.
 
 Browser acceptance remains the procedure in [READINESS.md](https://github.com/oligopod/competitiontoolbox/blob/master/.ci/READINESS.md).
 A headless render or Shiny testServer run does not certify manual browser flow.
