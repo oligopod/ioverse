@@ -1,0 +1,21 @@
+case_id,case,simulation_basis,initial_A,initial_B,final_A,final_B,paired_result,effort_A,effort_B
+01,Bunge–Viterra,Conditional,pass,fail,pass,fail,one,xhigh,medium
+02,Tempur Sealy–Mattress Firm,Conditional,pass,fail,pass,fail,one,xhigh,medium
+03,JetBlue–Spirit,Conditional,fail,fail,timeout,fail,timeout,xhigh,medium
+04,Kroger–Albertsons,No,pass,pass,pass,fail,one,xhigh,medium
+05,Altria–JUUL,Conditional,pass,fail,pass,fail,one,xhigh,medium
+06,US Sugar–Imperial Sugar,Conditional,pass,fail,pass,fail,one,xhigh,medium
+07,Republic–Santek,Conditional,pass,fail,pass,fail,one,xhigh,medium
+08,Eldorado–Caesars,Reported only,fail,fail,pass,fail,one,xhigh,medium
+09,Post–TreeHouse,No,pass,pass,pass,pass,both,xhigh,medium
+10,T-Mobile–Sprint,Conditional,pass,pass,pass,pass,both,xhigh,xhigh
+11,Anthem–Cigna,Formula only,pass,fail,pass,fail,one,xhigh,medium
+12,Bazaarvoice–PowerReviews,Conditional,pass,fail,pass,fail,one,xhigh,medium
+13,H&R Block–TaxACT,Conditional,pass,fail,pass,fail,one,xhigh,medium
+14,Evanston–Highland Park,No,pass,fail,pass,fail,one,xhigh,medium
+15,MillerCoors,Conditional,pass,fail,pass,pass,both,xhigh,medium
+16,Pennzoil–Quaker State,Conditional,pass,fail,pass,fail,one,xhigh,medium
+17,Aurora Foods–Log Cabin,Conditional,pass,fail,pass,fail,one,xhigh,medium
+18,Philadelphia National Bank–Girard Trust,Conditional,pass,fail,pass,fail,one,xhigh,medium
+19,AT&T–MCI (hypothetical),Conditional,pass,fail,pass,fail,one,xhigh,medium
+20,Budweiser–Old Style (hypothetical),Conditional,pass,fail,pass,fail,one,xhigh,medium

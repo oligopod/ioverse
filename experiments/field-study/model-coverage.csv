@@ -1,0 +1,21 @@
+model,candidate_rows,case_ids,rows
+"Logit, Bertrand",32,03 05 08 10 12 16 17 18 19 20,2 11 30 34 60 61 71 74 77 78 79 83 87 90 93 104 110 120 123 152 156 158 161 165 173 175 177 180 230 233 234 235
+"Logit, Cournot",16,03 05 08 10 16 17 18 19,3 62 63 73 84 88 89 91 94 105 121 124 154 159 162 166
+"Logit, monopolistic competition",4,03 08 18 20,4 13 70 72
+"CES, Bertrand",10,05 08 10 12 20,12 31 35 64 65 122 125 163 178 181
+"CES, Cournot",3,08 10,66 67 164
+"BLP, Bertrand",4,18,75 80 81 226
+"Logit, second-score auction",9,06 12,32 33 36 37 38 41 236 248 249
+"CES, second-score auction",2,06,39 42
+"Logit, retail Bertrand and upstream bargaining",10,02 07,20 21 25 26 131 132 137 138 205 206
+"Nested Logit, retail Bertrand and upstream bargaining",8,02 07,23 24 28 29 133 134 139 140
+"Nested Logit, Bertrand",1,17,112
+"PCAIDS, Bertrand",13,13 16 17,98 101 102 103 107 108 109 151 155 219 220 221 224
+"Linear inverse demand, Cournot",6,01,113 115 116 118 119 245
+"Log inverse demand, Cournot",1,01,114
+"Linear inverse demand, Stackelberg",1,01,117
+"Linear, Bertrand",3,16 19,85 153 157
+"Logit, price leadership",3,15,16 182 186
+"BLP, price leadership",1,15,17
+"Logit, ordinary Bertrand comparison in leadership case",3,15,18 19 187
+"Beer demand sensitivity, collapsed reviewer label",1,20,15

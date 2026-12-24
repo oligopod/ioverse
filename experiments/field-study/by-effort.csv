@@ -1,0 +1,4 @@
+effort,n,initial_pass,final_pass,timeout,final_core,ever_pass,median_minutes_to_first_defensible,median_total_minutes
+all,40,21,22,1,28,23,6.26,5.28
+xhigh,21,19,20,1,20,20,6.37,9.75
+medium,19,2,2,0,8,3,0.57,0.86

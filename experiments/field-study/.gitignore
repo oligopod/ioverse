@@ -1,0 +1,25 @@
+# Keep the study text-only. All run output belongs outside this directory.
+*
+!.gitignore
+!/README.md
+!/report.md
+!/findings.md
+!/analyze.py
+!/run.py
+!/lab.py
+!/transport.py
+!/test_run.py
+!/preflight.R
+!/archives.csv
+!/audit-comparison.csv
+!/by-effort.csv
+!/candidate-audit.csv
+!/checkpoints.csv
+!/decisions.csv
+!/freeze.csv
+!/input-table-timing.csv
+!/model-coverage.csv
+!/paired.csv
+!/replays.csv
+!/reproducers/
+!/reproducers/*.R

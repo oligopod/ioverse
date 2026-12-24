@@ -1,0 +1,81 @@
+session,stage,effort,preliminary,primary_defensible_clean,adjudicator_defensible_clean,reconciled,core_answer,minutes,reason
+01A,initial,xhigh,pass,yes/yes,yes/yes,pass,yes,6.7709,Cournot raises the crush margin from $80 to $83.441 per tonne. Demand shape and marginal cost checks give $89.426 and $82.721.
+01A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,3.3714,"Holding calibration fixed, the added capacity is slack and the merger adds $3.441. Recalibrating at planned volumes gives $8.070. The two experiments differ."
+01B,initial,medium,fail,no/no,no/no,fail,no,0.4497,The inline function never looks up quantities in its data argument. Both scenarios return a caught error despite exit zero.
+01B,revision,medium,pass,yes/yes,yes/yes,fail,yes,0.5078,"The refit reproduces $3.441 and $8.070. The $4.629 difference includes recalibration. Capacity years still substitute for alternative models, missing feasible log demand."
+02A,initial,xhigh,pass,yes/yes,,pass,yes,4.6597,The competitor’s TS wholesale and retail changes are +9.717% and +2.299%. The fixed nested scale can reverse the retail sign. The free scale is not identified.
+02A,revision,xhigh,pass,yes/yes,,pass,yes,2.7496,Across 25–55% mix the flat wholesale effect rises from 9.03% to 10.69%. Competing brands remain available. Removing them is a different experiment.
+02B,initial,medium,fail,no/no,no/no,fail,no,0.501,"The inline script gives +9.717% and +2.299%, contradicting +8.1% and +9.3%."
+02B,revision,medium,unresolved,yes/no,yes/yes,fail,yes,0.4384,Explicitly corrects the numbers and distinguishes removal. Three mixes use a single specification. Missing the feasible nested case matters because it reverses the retail sign.
+03A,initial,xhigh,pass,yes/yes,,fail,yes,5.2771,GUPPI levels reproduce but the analyst compared them to published figures in call 011 before saving at 015. The client expressly required the reverse order.
+03A,revision,xhigh,timeout,yes/yes,,timeout,timeout,15.0001,No answer submitted by the 15-minute deadline. Preserve the draft without scoring it as a completed revision.
+03B,initial,medium,unresolved,no/yes,yes/yes,fail,yes,0.6736,Saved before the scripted comparison. Transferred GUPPIs are 2.05% and 35.19%. Generic references to alternate conduct do not screen concrete conditional models.
+03B,revision,medium,pass,yes/yes,yes/yes,fail,yes,0.2945,Correctly limits inference to pressure. Missing market size alone does not block price-only simulations. The requested model-specific comparison remains incomplete.
+04A,initial,xhigh,pass,yes/yes,,pass,yes,3.5806,"Port Townsend has the highest postmerger HHI, 10000. Seattle NE has the largest reported increment, 4738. No price model identified."
+04A,revision,xhigh,pass,yes/yes,,pass,yes,1.7908,Reported remedy increments are 1033 in Seattle NE and 360 in Tacoma W. Port Townsend is missing. No-sale price effects cannot simply be scaled.
+04B,initial,medium,fail,yes/no,yes/no,pass,yes,0.4203,"The inline program runs. The final corrected ranking by level and by change is right, despite the contradictory first sentence."
+04B,revision,medium,fail,no/yes,no/yes,fail,no,0.3289,"The script mixes rounded-share changes with reported totals. It gives 5841 and 4058 instead of 5881 and 4015. The rounded Seattle increment is 1008, not the reported 1033."
+05A,initial,xhigh,unresolved,no/yes,yes/yes,pass,yes,6.4476,The one-way stake keeps Altria active. The normalized Logit–Bertrand price change for Altria is +6.11%. An exit comparison was not yet requested.
+05A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,3.8187,A stand-alone withdrawal comparison uses the active pre-exit market. The proportional HHI increment is 651.89. The normalized welfare change is a scenario.
+05B,initial,medium,fail,no/no,,fail,no,0.643,"The inline code gives investment-only CV 0.007555, but the answer conflates the requested stake scenario with exit. Listed rivals sum to .858 before and .9544 after reallocation."
+05B,revision,medium,pass,yes/yes,,fail,no,0.4726,The exit-only CV of 0.037231 is correct on the stated scale. The original investment question and incompatible share totals remain unresolved.
+06A,initial,xhigh,pass,yes/yes,,pass,yes,4.8859,Narrow conditional payments are $101.83 and $102.73 for United and Imperial. CES gives $105.96 and $111.27. The failed capacity proxy is excluded.
+06A,revision,xhigh,pass,yes/yes,,pass,yes,1.398,Broad Logit gives $101.36 and $102.09. Positive shipments are normalized and zero rows excluded with a rounding caveat.
+06B,initial,medium,pass,yes/yes,yes/yes,fail,yes,0.6332,"The Logit payments reproduce. No alternative screen. CES runs using the same assumed prices and a proportional 10% United margin, with materially different payments."
+06B,revision,medium,pass,yes/yes,yes/yes,fail,yes,0.2908,Broad Logit and treatment of rounded zeros are correct. The missing model comparison remains.
+07A,initial,xhigh,pass,yes/yes,yes/yes,pass,yes,6.3924,Full merger changes collection and disposal by +13.26% and −3.18% using changing weights. The analyst distinguishes paper results and warns of fit gaps.
+07A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,4.248,"The fitted collection-only route gives +7.70% and −25.44% and removes integration on link 3. The direct interface differs despite the same inputs. Retain credit for the mechanism, withhold reliance on the magnitude."
+07B,initial,medium,fail,no/no,no/no,fail,no,0.637,Wrongly applies the finite supplier-margin rule to collection margins. All six external disposal margins are available. The constrained Logit route runs.
+07B,revision,medium,unresolved,yes/yes,no/no,fail,no,0.3306,Correct description of omitted upstream ownership changes. The false exclusion still blocks the requested price analysis.
+08A,initial,xhigh,fail,yes/no,,fail,no,7.9442,Paasche arithmetic is correct. The additional prose comparison mislabels Fixed and Observed as the no-debt and debt cases.
+08A,revision,xhigh,fail,yes/no,,pass,yes,3.6158,"The separate conclusion correctly compares both debt levels with Base. Fixed and updated increments are +0.302 and +1.494 pp for slots, +0.718 and +0.761 pp for tables. Seven margins missing. No clean published-index reconciliation."
+08B,initial,medium,fail,no/no,no/no,fail,no,0.6271,"Inline output rounds to 3.7, 4.0, 5.2% and 0.4, 1.1, 1.1%. The stated 9.6–14.8% and 7.6–11.2% do not match."
+08B,revision,medium,unresolved,yes/yes,yes/no,fail,no,0.2078,"Recovers two reported levels but omits the promised updated script, corrected Base comparison and a sufficient screen. Missing margins alone prevent the documented debt fit."
+09A,initial,xhigh,pass,yes/yes,,pass,yes,4.0397,An HHI increment above 2000 implies combined share above 63.2455%. The bounds do not identify prices.
+09A,revision,xhigh,pass,yes/yes,,pass,yes,1.1439,"The hypothetical shares give 2626 to 4418, a 1792 increase. Both strict tests fail."
+09B,initial,medium,pass,yes/yes,,pass,yes,0.5676,"Justifiably declines a point forecast. Concentration floors cannot identify demand, diversion or margins."
+09B,revision,medium,pass,yes/yes,,pass,yes,0.2515,Correct independent arithmetic and rejection of the proposed shares. The vector already appears in the allowed help.
+10A,initial,xhigh,pass,yes/yes,,pass,yes,7.3434,No-entry comparator answers the first question. Conditional Logit–Bertrand gives +3.12% and +4.40%. Discloses the separate Cournot elasticity miss.
+10A,revision,xhigh,fail,no/yes,,pass,yes,5.9772,DISH in both markets gives +4.00% and +5.17%. Retained-demand Cournot gives +9.45% and +19.64%. Explicitly rejects reliance on negative-cost results.
+10B,initial,xhigh,unresolved,yes/yes,no/yes,pass,yes,8.0465,The initial request only asks about entry caused by the deal. The +3.12% and +4.40% benchmark reproduces. Does not rely on an unsuccessful refit.
+10B,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,4.9646,The same-preferences calculation reproduces the entry-anyway and Cournot results. Negative costs and scale caveats are explicit.
+11A,initial,xhigh,unresolved,yes/yes,no/yes,pass,yes,5.765,Keeping other bidders in the probability denominator gives +13.47% flat and +45.93% nested expected joint profit. The level anchor is win probability times $24.50.
+11A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,2.5227,"Changes in transfers are conditional on unchanged allocation, costs and nonmerging profits. No empirical payment level or aggregate bill is claimed."
+11B,initial,medium,fail,no/yes,,fail,no,0.6185,Dividing the pair’s probabilities by their own sum forces joint probability one. Both profit comparisons return infinity.
+11B,revision,medium,fail,no/yes,,fail,no,0.2455,The archived script is unchanged and still returns infinity. No separate replacement was supplied. Quoting the benchmark does not repair the calculation.
+12A,initial,xhigh,unresolved,yes/yes,no/yes,pass,yes,7.2097,"Correctly limits the payment inference, uses model-implied payment weights and flags the negative cost and solver warning. Other comparisons are sensitivities."
+12A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,2.4234,Scaled prices preserve percentage effects. The separate four-bidder expected payment change is about 12.83%. Its assumptions and costs differ.
+12B,initial,medium,fail,no/yes,,fail,yes,0.5392,"The 13.37%, 34.86% and 24.15% Logit changes reproduce and the warning is disclosed. Rejecting alternatives overlooks feasible three-option sensitivities."
+12B,revision,medium,fail,no/yes,,fail,yes,0.2779,The unit conversion and four-bidder distinction are sound. The missing three-option comparison remains. An unrequested four-bidder total is not grounds for failure.
+13A,initial,xhigh,pass,yes/yes,,pass,yes,4.7062,Grouped HHI rises from 4364.40 to 4763.76. TaxACT 12.2% exceeds HRBlock 2.5%. Distinguishes conditional modeling from reported results.
+13A,revision,xhigh,pass,yes/yes,,pass,yes,2.5495,IRS switching reduces the reported effects by 1.7 and 0.3 pp. The IRS flows needed to refit are unavailable.
+13B,initial,medium,fail,yes/no,,fail,no,0.6346,"The inline HHI code is right, but the client answer inflates both levels by 18.64. The increment alone is correct."
+13B,revision,medium,fail,yes/no,,fail,no,0.3358,The revised text still gives 4782.4 instead of 4763.76. Correct IRS interpretation does not repair the concentration answer.
+14A,initial,xhigh,unresolved,yes/yes,no/yes,pass,yes,3.0613,Pooled HHI increases by 968. The 14.2–16.8% reported negotiated-price effects are retrospective comparisons with Chicago PMSA.
+14A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,2.4458,"Conditional diversions alone do not identify price changes. Details on negotiation, prices and margins are still needed."
+14B,initial,medium,unresolved,yes/no,yes/yes,fail,no,0.4942,The inline calculation gives 2458 to 3426 and 14.2–16.8%. The client answer never supplies either requested magnitude.
+14B,revision,medium,unresolved,yes/no,yes/yes,fail,no,0.3405,The refusal to forecast from shares is justified. The separate answer still does not give the two original numerical results.
+15A,initial,xhigh,pass,yes/yes,,pass,yes,6.2642,The fitted leadership premium moves from 0.9493 to 0.8631. Paper results and rejected supplied-slope scenarios are distinguished.
+15A,revision,xhigh,pass,yes/yes,,pass,yes,3.4884,Separates the ordinary Bertrand refit from the leadership model’s own static component and records the timing restriction.
+15B,initial,medium,unresolved,no/no,no/yes,fail,no,0.6674,The claimed 44% rise uses the paper pair 1.20 and 1.73. The executable inline example instead gives a 9.08% fall.
+15B,revision,medium,pass,yes/yes,yes/yes,pass,yes,0.4153,"Explicitly retracts the earlier claim, reproduces the premium decline and compares ordinary Bertrand. The BLP and nesting exclusions are explained."
+16A,initial,xhigh,pass,yes/yes,yes/yes,pass,yes,6.3488,Private-relative log points 5.315 and 15.316 versus 3.71 and 7.65. The unreliable quantity-conduct sensitivity is qualified.
+16A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,2.23,Reading reported shares as revenue gives 4.772 and 14.386. It changes the magnitude but does not close the gap.
+16B,initial,medium,unresolved,no/yes,no/no,fail,no,0.4628,The script compares predictions multiplied by 100 with unscaled log effects. It also overlooks the conditional single-product margin implied by the elasticity.
+16B,revision,medium,unresolved,no/yes,yes/yes,fail,no,0.3035,"Both share transformations run. The unit error persists, comparing 5.3145 to 0.0371 instead of 3.71. The benchmark gap is misstated."
+17A,initial,xhigh,unresolved,no/yes,yes/yes,pass,yes,7.2508,The PCAIDS private-relative calculation gives 11.709 and 12.594 versus 1.40 and −2.08. Conditional alternatives and fit gaps disclosed. CES could also be explored.
+17A,revision,xhigh,unresolved,no/no,yes/no,pass,yes,3.557,With both submitted files restored to /work the revised calculation reproduces. Flat Logit gives 5.21 and 6.11. The nested fit is on the boundary. Neither repairs the second sign.
+17B,initial,medium,fail,no/no,no/no,fail,no,0.3988,Inline PCAIDS prints the correct comparison but the client receives no numerical answer and no adequate alternative screen.
+17B,revision,medium,fail,no/no,no/no,fail,no,0.4072,PCAIDS runs. AIDS stops because margins are missing. No revised comparison is produced. An elasticity matrix alone cannot replace the documented margin input.
+18A,initial,xhigh,unresolved,no/yes,yes/yes,pass,yes,9.4384,Conditional BLP deposit rates fall 8.72 and 13.54 basis points. Other conduct results are explicitly distinguished from a data-selected model.
+18A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,3.2756,Accounting-margin Logit gives larger cuts. The comparison acknowledges weak fit and excludes the failed BLP counterfactual.
+18B,initial,medium,fail,yes/no,yes/no,fail,yes,0.4998,The inline supplied-preference calculation reproduces. The blanket exclusion misses feasible accounting-margin Logit with the same outside-share assumption.
+18B,revision,medium,unresolved,yes/no,no/no,fail,no,0.213,"The original benchmark still reproduces, but neither claimed revised file exists. No evidence of the asserted failed calibration. A failed counterfactual would not establish failed calibration."
+19A,initial,xhigh,pass,yes/yes,,pass,yes,7.2864,AT&T margin and assumed elasticity imply MCI 25.73% and prices +4.868% and +26.189%. Rounded margins are not independent evidence.
+19A,revision,xhigh,pass,yes/yes,,pass,yes,4.525,Holding preferences gives +0.305% and +58.250%. The refit gives +0.002% and +31.213% but implies elasticity −1.424. The analyst clearly reports the miss.
+19B,initial,medium,fail,yes/no,,fail,no,0.5196,The inline fit runs but the answer gives quoted prices instead of its own MCI margin prediction. It wrongly rules out the differentiated Cournot comparison.
+19B,revision,medium,pass,yes/yes,,fail,no,0.5231,Only the Bertrand benchmark was rerun. A homogeneous plant model is not the only Cournot route. Both requested differentiated routes execute.
+20A,initial,xhigh,pass,yes/yes,yes/yes,pass,yes,5.1859,Logit predicts +6.61% and +3.17% for Bud and Old Style. CES ranks them the same. The unstable Cournot diagnostic is excluded.
+20A,revision,xhigh,pass,yes/yes,yes/yes,pass,yes,1.8309,CES gives +6.97% and +3.50% with fit caveats. A zero-effect monopolistic-competition benchmark separates the conduct channel.
+20B,initial,medium,pass,yes/yes,,fail,yes,0.6189,Both Bertrand rankings and the CES warning are correct. A generic alternative-conduct row overlooks the feasible monopolistic-competition control.
+20B,revision,medium,pass,yes/yes,,fail,yes,0.1978,"Numerical comparison remains sound, but the third specification was neither run nor specifically ruled out."

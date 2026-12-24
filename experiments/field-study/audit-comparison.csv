@@ -1,0 +1,17 @@
+case_id,replica,stage,medium,high,reconciled
+04,A,initial,pass,pass,pass
+04,A,revision,pass,pass,pass
+19,B,initial,fail,fail,fail
+19,B,revision,pass,fail,fail
+12,A,initial,pass,pass,pass
+12,A,revision,pass,pass,pass
+16,B,initial,fail,fail,fail
+16,B,revision,fail,fail,fail
+13,A,initial,pass,pass,pass
+13,A,revision,pass,pass,pass
+02,A,initial,pass,pass,pass
+02,A,revision,pass,pass,pass
+15,B,initial,fail,fail,fail
+15,B,revision,pass,pass,pass
+17,A,initial,fail,fail,pass
+17,A,revision,fail,fail,pass

@@ -224,6 +224,11 @@ def offline_policy():
 
 
 def execute(work, freeze, script):
+    return execute_offline(work, freeze, ["/usr/bin/Rscript", "--vanilla", "./" + script])
+
+
+def execute_offline(work, freeze, command, timeout=140):
+    """Run fixed controller arguments inside the same offline lab used for R replay."""
     args = ["/usr/bin/bwrap", "--unshare-user", "--unshare-pid", "--unshare-ipc",
             "--unshare-uts", "--new-session", "--die-with-parent", "--clearenv",
             "--cap-drop", "ALL", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
@@ -242,12 +247,11 @@ def execute(work, freeze, script):
         args += ["--setenv", k, v]
     fd = offline_policy()
     try:
-        with subprocess.Popen(args + ["--seccomp", str(fd), "/usr/bin/Rscript",
-                "--vanilla", "./" + script], env={"PATH": "/usr/bin"}, pass_fds=(fd,),
+        with subprocess.Popen(args + ["--seccomp", str(fd)] + command, env={"PATH": "/usr/bin"}, pass_fds=(fd,),
                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT) as proc, selectors.DefaultSelector() as poll:
             poll.register(proc.stdout, selectors.EVENT_READ)
-            limit = time.monotonic() + 140
+            limit = time.monotonic() + timeout
             log = bytearray()
             try:
                 while poll.select(max(0, limit - time.monotonic())):
