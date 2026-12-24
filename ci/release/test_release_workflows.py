@@ -32,7 +32,7 @@ class WorkflowTests(unittest.TestCase):
                 event="push", display_title=item["run_name"], workflow_id=push.ORDER.index(name) + 100,
                 head_branch=item["ref"].removeprefix("refs/heads/"),
                 path=".github/workflows/" + item["workflow"] + "@" + item["ref"].removeprefix("refs/heads/"),
-                html_url=f"https://github.com/luciu5/{name}/actions/runs/1", status="completed", conclusion="success", run_attempt=1))
+                html_url=f"https://github.com/oligopod/{name}/actions/runs/1", status="completed", conclusion="success", run_attempt=1))
 
     def api(self, path, payload=None):
         name = path.split("/")[2]

@@ -8,8 +8,8 @@ on the specified demand, information and conduct assumptions.
 ## Multiproduct Bertrand
 
 [Demand.lean](Ioverse/Demand.lean) follows
-[ElastMethods.R](https://github.com/luciu5/antitrust/blob/master/R/ElastMethods.R)
-and [MarginsMethods.R](https://github.com/luciu5/antitrust/blob/master/R/MarginsMethods.R).
+[ElastMethods.R](https://github.com/oligopod/antitrust/blob/master/R/ElastMethods.R)
+and [MarginsMethods.R](https://github.com/oligopod/antitrust/blob/master/R/MarginsMethods.R).
 For a normalized weight, `share_response` starts from the level and product-rule
 identities for weight = share × denominator. If only product j's weight changes,
 at proportional rate k, it obtains $ds_i=k s_i(1_{i=j}-s_j)$.
@@ -37,7 +37,7 @@ price existence, uniqueness, curvature and heterogeneous retention open.
 ## Second-score auctions
 
 [Auction.lean](Ioverse/Auction.lean) covers the flat, uniform-retention cases in
-[calcMargins](https://github.com/luciu5/antitrust/blob/master/R/MarginsMethods.R).
+[calcMargins](https://github.com/oligopod/antitrust/blob/master/R/MarginsMethods.R).
 Removal of weight f from a denominator t raises the share of a remaining
 alternative by its diversion fraction times $F=f/t$. The fractions sum to one
 when the remaining list includes every surviving option, including any outside

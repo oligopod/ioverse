@@ -134,10 +134,10 @@ def parse_remotes(description: dict[str, str], package: str) -> dict[str, str]:
     value = description.get("Remotes", "")
     remotes: dict[str, str] = {}
     for entry in filter(None, (part.strip() for part in value.split(","))):
-        match = re.fullmatch(r"luciu5/([A-Za-z][A-Za-z0-9.]*)@([^\s,]+)", entry)
+        match = re.fullmatch(r"oligopod/([A-Za-z][A-Za-z0-9.]*)@([^\s,]+)", entry)
         if not match:
             raise ManifestError(
-                f"{package} DESCRIPTION Remote must use luciu5/<package>@<full SHA>: {entry!r}"
+                f"{package} DESCRIPTION Remote must use oligopod/<package>@<full SHA>: {entry!r}"
             )
         dependency, ref = match.groups()
         if dependency in remotes:
@@ -174,8 +174,8 @@ def load_manifest(path: Path) -> dict[str, Any]:
         candidate = packages[name]
         if not isinstance(candidate, dict):
             raise ManifestError(f"packages.{name} must be an object")
-        if candidate.get("repository") != f"luciu5/{name}":
-            raise ManifestError(f"packages.{name}.repository must equal 'luciu5/{name}'")
+        if candidate.get("repository") != f"oligopod/{name}":
+            raise ManifestError(f"packages.{name}.repository must equal 'oligopod/{name}'")
         if not isinstance(candidate.get("version"), str):
             raise ManifestError(f"packages.{name}.version must be a string")
         version_tuple(candidate["version"], f"packages.{name}.version")

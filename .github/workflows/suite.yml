@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/antitrust
+          repository: oligopod/antitrust
           ref: ${{ inputs.antitrust_sha || 'master' }}
           path: antitrust
           persist-credentials: false
@@ -46,9 +46,7 @@ jobs:
             ref=main
             if [ "$repo" = trade ]; then ref=master; fi
             dest="$RUNNER_TEMP/$repo"
-            owner=luciu5
-            if [ "$repo" = vertical ]; then owner=oligopod; fi
-            git clone --depth 1 -b "$ref" "https://github.com/$owner/$repo.git" "$dest"
+            git clone --depth 1 -b "$ref" "https://github.com/oligopod/$repo.git" "$dest"
             git -C "$dest" rev-parse HEAD
             R CMD INSTALL -l "$R_LIBS" "$dest"
           done

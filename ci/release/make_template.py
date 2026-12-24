@@ -13,7 +13,7 @@ def template(root, release_id):
         d = parse_dcf(path.read_text(encoding="utf-8"), str(path))
         if d["Package"] != name:
             raise ValueError(f"Unexpected package in {path}")
-        packages[name] = dict(repository=f"luciu5/{name}", version=d["Version"], sha="PENDING",
+        packages[name] = dict(repository=f"oligopod/{name}", version=d["Version"], sha="PENDING",
                               minimums=parse_package_minima(d, name), remotes=list(parse_remotes(d, name)))
     return dict(schema_version=1, release_id=release_id, packages=packages)
 

@@ -52,26 +52,26 @@ jobs:
           path: ioverse
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/competitiontoolbox
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/competitiontoolbox' && github.sha || 'master' }}
+          repository: oligopod/competitiontoolbox
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/competitiontoolbox' && github.sha || 'master' }}
           persist-credentials: false
           path: competitiontoolbox
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/antitrust
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/antitrust' && github.sha || 'master' }}
+          repository: oligopod/antitrust
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
           persist-credentials: false
           path: antitrust
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/coordination
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/coordination' && github.sha || 'main' }}
+          repository: oligopod/coordination
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/coordination' && github.sha || 'main' }}
           persist-credentials: false
           path: coordination
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/trade
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/trade' && github.sha || 'master' }}
+          repository: oligopod/trade
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/trade' && github.sha || 'master' }}
           persist-credentials: false
           path: trade
       - uses: actions/checkout@v4
@@ -82,14 +82,14 @@ jobs:
           path: vertical
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/financial
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/financial' && github.sha || 'main' }}
+          repository: oligopod/financial
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
           persist-credentials: false
           path: financial
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/antitrustBayes
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/antitrustBayes' && github.sha || 'main' }}
+          repository: oligopod/antitrustBayes
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrustBayes' && github.sha || 'main' }}
           persist-credentials: false
           path: antitrustBayes
       - name: Verify the triggering package revision

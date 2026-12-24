@@ -19,7 +19,7 @@ indices count repeatedly. Economic sign interpretations assume real-valued input
 ## Stackelberg quantity competition
 
 [Stackelberg.lean](Ioverse/Stackelberg.lean) checks the algebra behind
-[the plant solver](https://github.com/luciu5/antitrust/blob/master/R/QuantitySolver.R).
+[the plant solver](https://github.com/oligopod/antitrust/blob/master/R/QuantitySolver.R).
 For a unit change in one leader decision, let x denote the vector of free
 follower responses, J the Jacobian of follower stationarity equations, A the
 active capacity matrix, and b and h the corresponding direct changes in the
@@ -42,7 +42,7 @@ cannot change output. Two goods can move in opposite directions.
 firm-specific marginal costs, and independent single-product Cournot followers.
 Summing their first-order conditions gives $\Delta P=-b\Delta L/(n+1)$
 when $n+1$ is nonzero. With two followers and $b=1$ the slope is $-1/3$,
-as in the [plant tests](https://github.com/luciu5/antitrust/blob/master/tests/testthat/test-plant-solver.R).
+as in the [plant tests](https://github.com/oligopod/antitrust/blob/master/tests/testthat/test-plant-solver.R).
 `leader_deviation` gives the exact profit change $-k(\Delta L)^2$ from a
 stationary leader choice within the same regime, for $k=b/(n+1)$.
 

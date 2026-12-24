@@ -15,7 +15,7 @@ BRANCHES = {
 
 
 def api(package, path):
-    endpoint = f"repos/luciu5/{package}/actions/{path}"
+    endpoint = f"repos/oligopod/{package}/actions/{path}"
     return json.loads(subprocess.check_output(
         ["gh", "api", "--hostname", "github.com", "--method", "GET", endpoint],
         timeout=60,

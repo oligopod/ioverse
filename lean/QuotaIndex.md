@@ -2,7 +2,7 @@
 
 [QuotaIndex.lean](Ioverse/QuotaIndex.lean) covers single-product importers
 and fixed baskets. The [R checks](../ci/check-extra-math.R) solve the beer
-market in [the quota guide](https://github.com/luciu5/trade/blob/master/vignettes/quotas.Rmd).
+market in [the quota guide](https://github.com/oligopod/trade/blob/master/vignettes/quotas.Rmd).
 
 ## The value of one more unit
 

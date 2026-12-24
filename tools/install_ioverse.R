@@ -129,7 +129,7 @@ iovrse_install_plan <- function(packages = names(.iovrse_packages), lib = .libPa
   data.frame(Package = order, Required = minimum, Installed = installed,
     Action = ifelse(keep, "keep", "install"),
     Library = ifelse(keep, vapply(resolved, `[[`, character(1), "library"), lib),
-    Repository = paste0(ifelse(order == "vertical", "oligopod/", "luciu5/"), order),
+    Repository = paste0("oligopod/", order),
     Ref = vapply(.iovrse_packages[order], `[[`, character(1), "ref"), row.names = NULL)
 }
 
@@ -141,7 +141,7 @@ iovrse_install_plan <- function(packages = names(.iovrse_packages), lib = .libPa
 .iovrse_install_remote <- function(package, ref, lib, quiet, build_vignettes) {
   # Dependencies are resolved above. Never let a sibling's older Remotes SHA
   # replace a newer, already verified cohort package.
-  remotes::install_github(paste0(if (package == "vertical") "oligopod/" else "luciu5/", package), ref = ref, lib = lib,
+  remotes::install_github(paste0("oligopod/", package), ref = ref, lib = lib,
     dependencies = FALSE, force = TRUE, upgrade = "never", build_vignettes = build_vignettes,
     build_manual = FALSE, quiet = quiet)
 }

@@ -203,7 +203,7 @@ local({
   recorded <- NULL
   original$record_remote <- function(...) {recorded <<- list(...);'recorded'}
   stopifnot(identical(adapter('trade','master',target,TRUE,TRUE),'recorded'),
-    identical(recorded[[1L]],'luciu5/trade'), identical(recorded$ref,'master'),
+    identical(recorded[[1L]],'oligopod/trade'), identical(recorded$ref,'master'),
     identical(recorded$lib,target),identical(recorded$dependencies,FALSE),
     identical(recorded$upgrade,'never'),identical(recorded$build_vignettes,TRUE),
     identical(recorded$build_manual,FALSE),identical(recorded$quiet,TRUE))

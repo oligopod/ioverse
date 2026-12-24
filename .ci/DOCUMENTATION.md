@@ -47,5 +47,5 @@ them with guessed Pages URLs. The GUI tries installed vignettes first and has a 
 installed package has no rendered guide.
 `tests/testthat/test-documentation-access.R` checks both branches.
 
-Browser acceptance remains the procedure in [READINESS.md](https://github.com/luciu5/competitiontoolbox/blob/master/.ci/READINESS.md).
+Browser acceptance remains the procedure in [READINESS.md](https://github.com/oligopod/competitiontoolbox/blob/master/.ci/READINESS.md).
 A headless render or Shiny testServer run does not certify manual browser flow.

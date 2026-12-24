@@ -203,7 +203,7 @@ def description_remotes(package_root: Path) -> dict[str, str]:
     entries = parse_dcf(package_root / "DESCRIPTION").get("Remotes", "").split(",")
     result = {}
     for entry in filter(None, (item.strip() for item in entries)):
-        match = re.fullmatch(r"luciu5/([^/@]+)@([0-9a-fA-F]{40})", entry)
+        match = re.fullmatch(r"oligopod/([^/@]+)@([0-9a-fA-F]{40})", entry)
         if not match or match.group(1) in result:
             fail(f"{package_root.name}: malformed or duplicate full-SHA Remote {entry!r}")
         result[match.group(1)] = match.group(2).lower()

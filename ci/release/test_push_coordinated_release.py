@@ -66,8 +66,8 @@ class ReleasePushTests(unittest.TestCase):
             (repo / "payload").write_text("unrelated unstaged work\n")
             self.original[name] = (self.git(repo, "rev-parse", "HEAD"),
                                    (repo / ".git/index").read_bytes(), (repo / "payload").read_bytes())
-            self.manifest["packages"][name] = dict(repository=f"luciu5/{name}", version="1.0.0", sha=sha, minimums={}, remotes=[])
-            self.handoff["proposals"].append(dict(package=name, repository=f"luciu5/{name}", version="1.0.0",
+            self.manifest["packages"][name] = dict(repository=f"oligopod/{name}", version="1.0.0", sha=sha, minimums={}, remotes=[])
+            self.handoff["proposals"].append(dict(package=name, repository=f"oligopod/{name}", version="1.0.0",
                 candidate_sha=sha, local_candidate_ref=self.ref,
                 proposed_remote_candidate_branch="release/coordinated-2026-11-01",
                 proposed_target_branch=target, observed_target_sha=base))
@@ -127,7 +127,7 @@ class ReleasePushTests(unittest.TestCase):
         def candidate(pin, floor="1.0.0"):
             (repo / "DESCRIPTION").write_text(
                 f"Package: financial\nVersion: 1.0.0\nImports: antitrust (>= {floor})\n"
-                f"Remotes: luciu5/antitrust@{pin}\n")
+                f"Remotes: oligopod/antitrust@{pin}\n")
             self.git(repo, "commit", "-qm", "pin", "--", "DESCRIPTION")
             return dict(packages["financial"], sha=self.git(repo, "rev-parse", "HEAD"),
                         minimums={"antitrust": floor}, remotes=["antitrust"])
@@ -164,7 +164,7 @@ class ReleasePushTests(unittest.TestCase):
         repo = self.local / "competitiontoolbox"
         prior = self.git(self.local / "coordination", "rev-parse", "HEAD^")
         with (repo / "DESCRIPTION").open("a") as output:
-            output.write(f"Remotes: luciu5/coordination@{prior}\n")
+            output.write(f"Remotes: oligopod/coordination@{prior}\n")
         self.git(repo, "commit", "-qm", "indirect dependency", "--", "DESCRIPTION")
         candidate = dict(packages["competitiontoolbox"], sha=self.git(repo, "rev-parse", "HEAD"),
                          remotes=["coordination"])

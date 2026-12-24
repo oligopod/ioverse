@@ -22,13 +22,13 @@ Start with an observed market, change one assumption at a time, and compare pric
 
 | Package | Research question | Worked example |
 | --- | --- | --- |
-| [antitrust](https://luciu5.github.io/antitrust/) | How do entry, exit, repositioning or cost changes affect a horizontal merger? | [Compare market scenarios](https://luciu5.github.io/antitrust/articles/Workflow.html) |
-| [coordination](https://luciu5.github.io/coordination/) | Does a merger make coordinated pricing easier to sustain? | [Price leadership and coordination](https://luciu5.github.io/coordination/articles/coordination.html) |
-| [trade](https://luciu5.github.io/trade/) | How do tariffs, quotas and subsidies change prices and trade flows? | [Who pays a tariff?](https://luciu5.github.io/trade/articles/Reference.html) |
+| [antitrust](https://oligopod.github.io/antitrust/) | How do entry, exit, repositioning or cost changes affect a horizontal merger? | [Compare market scenarios](https://oligopod.github.io/antitrust/articles/Workflow.html) |
+| [coordination](https://oligopod.github.io/coordination/) | Does a merger make coordinated pricing easier to sustain? | [Price leadership and coordination](https://oligopod.github.io/coordination/articles/coordination.html) |
+| [trade](https://oligopod.github.io/trade/) | How do tariffs, quotas and subsidies change prices and trade flows? | [Who pays a tariff?](https://oligopod.github.io/trade/articles/Reference.html) |
 | [vertical](https://oligopod.github.io/vertical/) | How does a divestiture upstream or downstream change a merger’s effects? | [A linked supply chain](https://oligopod.github.io/vertical/articles/linked-supply-chain-merger.html) |
-| [financial](https://luciu5.github.io/financial/) | How does pooling liquidity change firms’ exposure to default? | [Debt and default risk](https://luciu5.github.io/financial/articles/debt-default-merger.html) |
-| [antitrustBayes](https://luciu5.github.io/antitrustBayes/) | How sensitive are merger predictions to uncertainty about demand and conduct? | [Simulate a bank merger](https://luciu5.github.io/antitrustBayes/articles/pnb-merger.html) |
-| [competitiontoolbox](https://luciu5.github.io/competitiontoolbox/) | How can I explore a merger or trade policy interactively and reproduce it in R? | [From the app to R code](https://luciu5.github.io/competitiontoolbox/articles/gui-to-r-merger.html) |
+| [financial](https://oligopod.github.io/financial/) | How does pooling liquidity change firms’ exposure to default? | [Debt and default risk](https://oligopod.github.io/financial/articles/debt-default-merger.html) |
+| [antitrustBayes](https://oligopod.github.io/antitrustBayes/) | How sensitive are merger predictions to uncertainty about demand and conduct? | [Simulate a bank merger](https://oligopod.github.io/antitrustBayes/articles/pnb-merger.html) |
+| [competitiontoolbox](https://oligopod.github.io/competitiontoolbox/) | How can I explore a merger or trade policy interactively and reproduce it in R? | [From the app to R code](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html) |
 
 **Try a combined analysis.** Fit a market in `antitrust`, then use `trade` to compare a tariff alone, a merger alone and both together. Comparing the combined outcome with the merger alone isolates the tariff’s effect after consolidation.
 
@@ -91,5 +91,5 @@ and options for machines without Pandoc. The original functions
 - [Documentation review builds](.ci/DOCUMENTATION.md) explain how to render local review artifacts on demand.
 
 The installer and checks originated in
-[competitiontoolbox](https://github.com/luciu5/competitiontoolbox/tree/2c394cbdaf851fa5109e489004dffebe08b75c11)
+[competitiontoolbox](https://github.com/oligopod/competitiontoolbox/tree/2c394cbdaf851fa5109e489004dffebe08b75c11)
 under CC0.

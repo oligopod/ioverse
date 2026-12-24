@@ -6,7 +6,7 @@ continuous examples using independent numerical integration.
 
 ## How debt changes measured shares
 
-In [DebtEquilibrium.R](https://github.com/luciu5/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/DebtEquilibrium.R),
+In [DebtEquilibrium.R](https://github.com/oligopod/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/DebtEquilibrium.R),
 `.debt_survival_moments()` computes the two moments used by `calcShares()`.
 With positive conditional profit $p$, debt $d$, and outside share $u$,
 `solvent_cutoff` proves that $d \le p(1-u)$ exactly when $u \le 1-d/p$.
@@ -31,7 +31,7 @@ Beta moments at the fitted prices.
 
 ## When pooling saves money
 
-In [BankRateGame.R](https://github.com/luciu5/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/BankRateGame.R),
+In [BankRateGame.R](https://github.com/oligopod/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/BankRateGame.R),
 `treasury_scores()` applies a quadratic penalty to positive funding gaps.
 For gaps $x,y$, positive assets $a,b$, and $z_+=\max(z,0)$,
 `pooling_decomposition` and `pooling_bound` establish
@@ -55,7 +55,7 @@ A switch from separate Beta quadrature to a pooled Normal approximation
 can change the distribution used for the comparison. The argument does
 not cover such switches, endogenous repricing, or unequal curvatures.
 The R check uses `calc_portfolio_liquidity()` from
-[BankRisk.R](https://github.com/luciu5/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/BankRisk.R)
+[BankRisk.R](https://github.com/oligopod/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/BankRisk.R)
 with common county shocks, tests proportional replication, and gives a
 counterexample with unequal asset-weighted curvatures.
 

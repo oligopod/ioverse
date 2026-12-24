@@ -10,7 +10,7 @@ different share bases or likelihood modes.
 
 ## Total scale and variance fraction
 
-All four [current Stan kernels](https://github.com/luciu5/antitrustBayes/tree/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/inst/stan)
+All four [current Stan kernels](https://github.com/oligopod/antitrustBayes/tree/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/inst/stan)
 use the same total/fraction branch. Write $s$ for the share shock SD before independent
 measurement error, $q$ for the economic quality SD, $T>0$ for total scale, and
 $f=\operatorname{logit}^{-1}(y)$ for the share variance fraction.
@@ -37,9 +37,9 @@ $q/2$ in unconstrained coordinates. Adding it manually would count it twice.
 
 ## Relative shares and observed margins
 
-[Data preparation](https://github.com/luciu5/antitrustBayes/blob/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/R/helpers.R)
+[Data preparation](https://github.com/oligopod/antitrustBayes/blob/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/R/helpers.R)
 logs normalized inside shares and inverse margins.
-[The contrast basis](https://github.com/luciu5/antitrustBayes/blob/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/R/relative_shares.R)
+[The contrast basis](https://github.com/oligopod/antitrustBayes/blob/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/R/relative_shares.R)
 eliminates common log levels by `bayes_contrast_invariance`. For three products,
 write $z=1-x-y$. The two coordinates are
 $A(\log x-\log y)$ and $B(\log x+\log y-2\log z)$.
@@ -58,7 +58,7 @@ correlation $r$, the Stan kernels use $s^2=d^2+e^2$ and observed
 correlation $c=rd/s$. `bayes_measurement_conditioning` gives residual
 variance $d^2(1-r^2)+e^2$ and conditional shift $rd$ times the standardized
 margin residual. These match the conditioning order in
-[latent demand recovery](https://github.com/luciu5/antitrustBayes/blob/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/R/latent_quality_simulation.R).
+[latent demand recovery](https://github.com/oligopod/antitrustBayes/blob/8a6d8d9f7ba728eb8fe279c274e4270beae6d969/R/latent_quality_simulation.R).
 `bayes_conditional_jacobian` proves that subtracting the conditional mean preserves
 area. `bayes_gaussian_factor` checks both the covariance determinant and quadratic
 form needed for the Gaussian factorization before projection.
