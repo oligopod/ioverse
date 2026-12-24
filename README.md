@@ -32,11 +32,10 @@ Start with an observed market, change one assumption at a time, and compare pric
 
 **Try a combined analysis.** Fit a market in `antitrust`, then use `trade` to compare a tariff alone, a merger alone and both together. Comparing the combined outcome with the merger alone isolates the tariff’s effect after consolidation.
 
-The [oligopod organization](https://github.com/oligopod) hosts this shared
-installer and the cross-package checks. Its [R-universe](https://oligopod.r-universe.dev/packages)
-distributes the packages built from the individual source repositories under
-[luciu5](https://github.com/luciu5). Open package-specific issues in those
-repositories.
+[Oligopod](https://github.com/oligopod) hosts all seven source repositories.
+[R-universe](https://oligopod.r-universe.dev/packages) builds and distributes the packages.
+Report bugs in the affected package's repository. For problems involving several
+packages or the installer, open an [ioverse issue](https://github.com/oligopod/ioverse/issues).
 
 ## Install from R-universe
 

@@ -58,8 +58,10 @@ any column heading to sort.
 | [Cigna](https://oligopod.github.io/antitrust/reference/anthemCigna.html) | Anthem | Health insurance | DOJ | 2017 | antitrust |
 | [PowerReviews](https://oligopod.github.io/antitrust/reference/procurement.html) | Bazaarvoice | Online product reviews | DOJ | 2014 | antitrust |
 | [TaxACT](https://oligopod.github.io/antitrust/reference/taxSoftware.html) | H&R Block | Tax preparation software | DOJ | 2011 | antitrust |
+| [Anheuser-Busch](https://oligopod.github.io/antitrust/reference/inBev.html) | InBev | Beer | DOJ | 2009 | antitrust |
 | [Highland Park](https://oligopod.github.io/antitrust/reference/evanston.html) | Evanston Northwestern | Hospitals | FTC | 2008 | antitrust |
 | [Molson Coors](https://oligopod.github.io/coordination/reference/millerCoors.html)² | SABMiller | Beer | DOJ | 2008 | coordination |
+| [Triton (North Rochelle)](https://oligopod.github.io/antitrust/reference/archCoal.html) | Arch Coal | Coal | FTC | 2005 | antitrust |
 | [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) | Pennzoil | Motor oil | — | 1998¹ | antitrust |
 | [Log Cabin](https://oligopod.github.io/antitrust/reference/pancakeSyrup.html) | Aurora Foods | Pancake syrup | — | 1997¹ | antitrust |
 | [Girard Trust](https://oligopod.github.io/antitrust/reference/pnb.html) | Philadelphia National Bank | Banking | DOJ | 1963 | antitrust, [antitrustBayes](https://oligopod.github.io/antitrustBayes/articles/pnb-merger.html) |
@@ -71,6 +73,8 @@ any column heading to sort.
 ¹ Only the closing year is available. No public enforcement action was identified.
 
 ² SABMiller and Molson Coors formed a joint venture. DOJ closed its investigation without challenging the deal.
+
+The InBev year records the final judgment after the 2008 settlement. The Arch Coal year records the FTC closing letter after the 2004 injunction ruling.
 
 Agency identifies the lead antitrust authority. Canada’s Competition Bureau reviewed Bunge–Viterra, and the Canadian government approved it with conditions. Year refers to the final decision or order unless marked otherwise.
 
