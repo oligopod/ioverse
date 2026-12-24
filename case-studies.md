@@ -11,6 +11,38 @@ industries including banking, airlines, groceries, energy, agriculture, and
 supply chains. Select a target for data, sources, and an R example, or select
 any column heading to sort.
 
+## Before comparing estimates
+
+1. Write down the ownership change, products available at each date, baseline,
+   outcome, units and weighting rule. Keep unchanged firms in market totals.
+   For an auction, removing unsuccessful alternatives from the denominator
+   can force a portfolio's win probability to one and make profit infinite.
+2. Screen each plausible demand and conduct combination using the model's
+   documented inputs. Distinguish missing data from a failed calibration,
+   and calibration from a failed counterfactual. Explain exclusions and
+   report a useful bound when the available information supports only a bound.
+3. Label assumptions and independent evidence. A single-product Bertrand
+   margin inferred from an own elasticity is a conditional input. Reusing that
+   elasticity to check the fitted margin gives no independent validation.
+   In linked markets check negotiated supplier margins separately from
+   observed retail margins. A bargaining weight at its bound is admissible.
+   Inspect the fitted margins and gains from agreement as well.
+4. Hold demand fixed with a supported `respecify()` transition when comparing
+   conduct alone. A fresh `calibrate()` estimates demand again. Check both
+   specifications against the original targets and flag negative costs,
+   convergence warnings and sensitivity to the reference product in markets
+   without an outside good.
+5. Generate the client table from named, finite results. Separate published
+   values, calculations from rounded data and fitted estimates. Compare the
+   same scenarios using common units. A proportional change `d` is
+   `100 * d` percent or `100 * log1p(d)` log points. For relative log prices
+   subtract the reference product's log change before multiplying by 100.
+   Distinguish currency changes from percentages, win probabilities from
+   expenditure shares, and payments conditional on winning from expected
+   transfers. Verify a key comparison independently.
+
+## Cases
+
 | Target | Acquirer | Industry | Agency | Year | Package |
 |:---|:---|:---|:---|:---|:---|
 | [Viterra](https://oligopod.github.io/antitrust/reference/canola.html) | Bunge | Canola crushing | Competition Bureau (Canada) | 2025 | antitrust |
