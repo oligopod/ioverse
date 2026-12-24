@@ -76,8 +76,8 @@ jobs:
           path: trade
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/vertical
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/vertical' && github.sha || 'main' }}
+          repository: oligopod/vertical
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/vertical' && github.sha || 'main' }}
           persist-credentials: false
           path: vertical
       - uses: actions/checkout@v4
@@ -92,6 +92,15 @@ jobs:
           ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'luciu5/antitrustBayes' && github.sha || 'main' }}
           persist-credentials: false
           path: antitrustBayes
+      - name: Verify the triggering package revision
+        if: inputs.tools_sha != '' && github.repository != 'oligopod/ioverse'
+        shell: bash
+        run: |
+          set -eu
+          package="${GITHUB_REPOSITORY#*/}"
+          actual="$(git -C "../$package" rev-parse HEAD)"
+          echo "$package checked out $actual (expected $GITHUB_SHA)"
+          test "$actual" = "$GITHUB_SHA"
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: release

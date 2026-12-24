@@ -2,20 +2,20 @@
 # CmdStan itself, compilers, Git checkouts and research environments are not
 # prerequisites for the supplied-state/deterministic examples.
 .iovrse_packages <- list(
-  antitrust = list(ref = "master", version = "1.0.1.9009", deps = character(),
-    cran = c(BB = "0", numDeriv = "0", nleqslv = "0", SQUAREM = "0")),
-  coordination = list(ref = "main", version = "0.1.1.9002", deps = "antitrust",
-    cran = c(BB = "0", nleqslv = "0", numDeriv = "0")),
-  trade = list(ref = "master", version = "0.9.1.9005", deps = c("antitrust", "coordination"),
-    cran = character()),
-  vertical = list(ref = "main", version = "0.3.1.9002", deps = "antitrust",
-    cran = c(BB = "0", MASS = "0", nleqslv = "0")),
-  financial = list(ref = "main", version = "0.2.0.9003", deps = "antitrust",
-    cran = c(BB = "0", nleqslv = "0", cubature = "0", numDeriv = "0", dplyr = "1.0.0")),
-  antitrustBayes = list(ref = "main", version = "0.3.0.9004", deps = c("antitrust", "coordination"),
-    cran = c(cmdstanr = "0.9.0", bridgesampling = "1.1.0", digest = "0", posterior = "0", loo = "2.5.0")),
-  competitiontoolbox = list(ref = "master", version = "0.9.1.9002", deps = c("antitrust", "trade", "vertical"),
-    cran = c(shiny = "0", rhandsontable = "0", bslib = "0", ggplot2 = "0")))
+  antitrust = list(ref = "master", version = "1.0.1.9017", deps = character(),
+    cran = c(Rdpack = "0", BB = "0", numDeriv = "0", nleqslv = "0", SQUAREM = "0")),
+  coordination = list(ref = "main", version = "0.1.1.9005", deps = "antitrust",
+    cran = c(Rdpack = "0", BB = "0", nleqslv = "0", numDeriv = "0")),
+  trade = list(ref = "master", version = "0.9.1.9006", deps = c("antitrust", "coordination"),
+    cran = c(Rdpack = "0")),
+  vertical = list(ref = "main", version = "0.3.1.9004", deps = "antitrust",
+    cran = c(Rdpack = "0", BB = "0", MASS = "0", nleqslv = "0")),
+  financial = list(ref = "main", version = "0.2.0.9006", deps = "antitrust",
+    cran = c(Rdpack = "0", BB = "0", nleqslv = "0", nloptr = "0", cubature = "0", numDeriv = "0", dplyr = "1.0.0")),
+  antitrustBayes = list(ref = "main", version = "0.3.0.9005", deps = c("antitrust", "coordination"),
+    cran = c(Rdpack = "0", cmdstanr = "0.9.0", bridgesampling = "1.1.0", digest = "0", posterior = "0", loo = "2.5.0")),
+  competitiontoolbox = list(ref = "master", version = "0.9.1.9003", deps = c("antitrust", "trade", "vertical"),
+    cran = c(shiny = "0", rhandsontable = "0", Rdpack = "0", bslib = "0", ggplot2 = "0")))
 
 .iovrse_order <- function(packages) {
   if (!is.character(packages) || !length(packages) || anyNA(packages) ||
@@ -129,7 +129,7 @@ iovrse_install_plan <- function(packages = names(.iovrse_packages), lib = .libPa
   data.frame(Package = order, Required = minimum, Installed = installed,
     Action = ifelse(keep, "keep", "install"),
     Library = ifelse(keep, vapply(resolved, `[[`, character(1), "library"), lib),
-    Repository = paste0("luciu5/", order),
+    Repository = paste0(ifelse(order == "vertical", "oligopod/", "luciu5/"), order),
     Ref = vapply(.iovrse_packages[order], `[[`, character(1), "ref"), row.names = NULL)
 }
 
@@ -141,7 +141,7 @@ iovrse_install_plan <- function(packages = names(.iovrse_packages), lib = .libPa
 .iovrse_install_remote <- function(package, ref, lib, quiet, build_vignettes) {
   # Dependencies are resolved above. Never let a sibling's older Remotes SHA
   # replace a newer, already verified cohort package.
-  remotes::install_github(paste0("luciu5/", package), ref = ref, lib = lib,
+  remotes::install_github(paste0(if (package == "vertical") "oligopod/" else "luciu5/", package), ref = ref, lib = lib,
     dependencies = FALSE, force = TRUE, upgrade = "never", build_vignettes = build_vignettes,
     build_manual = FALSE, quiet = quiet)
 }

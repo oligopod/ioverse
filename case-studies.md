@@ -14,12 +14,12 @@ any column heading to sort.
 | Target | Acquirer | Industry | Agency | Year | Package |
 |:---|:---|:---|:---|:---|:---|
 | [Viterra](https://luciu5.github.io/antitrust/reference/canola.html) | Bunge | Canola crushing | Competition Bureau (Canada) | 2025 | antitrust |
-| [Mattress Firm](https://luciu5.github.io/vertical/reference/tempurSealy.html) | Tempur Sealy | Mattresses | FTC | 2025 | vertical |
+| [Mattress Firm](https://oligopod.github.io/vertical/reference/tempurSealy.html) | Tempur Sealy | Mattresses | FTC | 2025 | vertical |
 | [Spirit](https://luciu5.github.io/antitrust/reference/jetBlueSpirit.html) | JetBlue | Airlines | DOJ | 2024 | antitrust |
 | [Albertsons](https://luciu5.github.io/antitrust/reference/krogerAlbertsons.html) | Kroger | Groceries | FTC | 2024 | antitrust |
 | [JUUL](https://luciu5.github.io/antitrust/reference/altriaJuul.html) | Altria | E-cigarettes | FTC | 2023 | antitrust |
 | [Imperial Sugar](https://luciu5.github.io/antitrust/reference/refinedSugar.html) | US Sugar | Refined sugar | DOJ | 2023 | antitrust |
-| [Santek](https://luciu5.github.io/vertical/reference/republicSantek.html) | Republic | Waste services | DOJ | 2021 | vertical |
+| [Santek](https://oligopod.github.io/vertical/reference/republicSantek.html) | Republic | Waste services | DOJ | 2021 | vertical |
 | [Caesars](https://luciu5.github.io/financial/reference/casinos.html) | Eldorado | Casinos | FTC | 2020 | financial |
 | [TreeHouse](https://luciu5.github.io/antitrust/reference/cerealBounds.html) | Post | Private-label cereal | FTC | 2020 | antitrust |
 | [Sprint](https://luciu5.github.io/antitrust/reference/mobileWireless.html) | T-Mobile | Wireless | DOJ | 2020 | antitrust |

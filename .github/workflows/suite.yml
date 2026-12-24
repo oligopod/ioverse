@@ -46,7 +46,9 @@ jobs:
             ref=main
             if [ "$repo" = trade ]; then ref=master; fi
             dest="$RUNNER_TEMP/$repo"
-            git clone --depth 1 -b "$ref" "https://github.com/luciu5/$repo.git" "$dest"
+            owner=luciu5
+            if [ "$repo" = vertical ]; then owner=oligopod; fi
+            git clone --depth 1 -b "$ref" "https://github.com/$owner/$repo.git" "$dest"
             git -C "$dest" rev-parse HEAD
             R CMD INSTALL -l "$R_LIBS" "$dest"
           done

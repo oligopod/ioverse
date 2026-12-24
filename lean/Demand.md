@@ -60,9 +60,9 @@ themselves lie outside these proofs.
 ## Vertical bargaining
 
 [Vertical.lean](Ioverse/Vertical.lean) matches the upstream row of
-[VerticalEquations.R](https://github.com/luciu5/vertical/blob/main/R/VerticalEquations.R)
+[VerticalEquations.R](https://github.com/oligopod/vertical/blob/main/R/VerticalEquations.R)
 and the participation calculation in
-[VerticalEquilibrium.R](https://github.com/luciu5/vertical/blob/main/R/VerticalEquilibrium.R).
+[VerticalEquilibrium.R](https://github.com/oligopod/vertical/blob/main/R/VerticalEquilibrium.R).
 For an external link with sales share s, supplier retention r and retailer
 bargaining weight $\lambda$, hold retail prices, quantities and disagreement
 payoffs fixed in the transfer derivative. Let U and D be the supplier's and

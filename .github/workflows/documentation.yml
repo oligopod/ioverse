@@ -43,7 +43,7 @@ jobs:
           path: trade
       - uses: actions/checkout@v4
         with:
-          repository: luciu5/vertical
+          repository: oligopod/vertical
           ref: main
           path: vertical
       - uses: actions/checkout@v4

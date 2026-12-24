@@ -124,7 +124,9 @@ local({
   fails(e$iovrse_install_plan('antitrust', target), 'avoid a downgrade')
 
   e <- fresh(); e$set_version('antitrust','99.0.0'); e$set_version('financial',minimum('financial'))
-  for(p in c('BB','numDeriv','nleqslv','SQUAREM','dplyr')) e$set_version(p,'99.0.0')
+  required <- unlist(lapply(e$.iovrse_packages[e$.iovrse_order('financial')],
+                            function(spec) names(spec$cran)), use.names = FALSE)
+  for (p in setdiff(required, 'cubature')) e$set_version(p, '99.0.0')
   e$install_iovrse('financial',lib=target,quiet=TRUE,build_vignettes=FALSE)
   stopifnot(length(e$calls)==1L,identical(e$calls[[1L]]$packages,'cubature'))
 
