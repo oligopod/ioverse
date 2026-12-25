@@ -36,7 +36,7 @@ fit <- antitrust::calibrate("logit", "bertrand", prices = p, shares = s,
   margins = m, ownerPre = c("A", "A", "B", "C"), insideSize = 1000)
 merged <- sim(fit, trade::counterfactual(ownership = c(Prod4 = "B")))
 out <- list(merger = record(merged),
-  grim = coordination::calcProducerSurplusGrimTrigger(merged, c(1, 3), rep(.8, 4), preMerger = FALSE))
+  grim = coordination::calcProducerSurplusGrimTrigger(merged, c(1, 3), rep(.8, 4), pre = FALSE))
 ple <- coordination::ple(p, s, c(.4, NA, .35, .25),
   ownerPre = c("A","A","B","F"), coalitionPre = 1:3,
   ownerPost = c("A","A","B","B"), coalitionPost = 1:4, leader = "A", insideSize = 1000)
