@@ -68,12 +68,21 @@ local({
     is.null(e$installed[[target]][['cmdstanr']]),
     all(c('BB','numDeriv','nleqslv','SQUAREM','cubature','dplyr') %in% names(e$installed[[target]])))
 
+  # Upgrade the pre-network vertical build and install igraph before vertical.
+  e <- fresh()
+  e$set_version('antitrust',minimum('antitrust'),visible)
+  e$set_version('vertical','0.3.1.9018',visible)
+  e$install_ioverse('vertical',lib=target,quiet=TRUE,build_vignettes=FALSE)
+  stopifnot(length(e$calls)==2L, 'igraph' %in% e$calls[[1L]]$packages,
+    identical(e$calls[[2L]]$package,'vertical'))
+
   # A fresh target must reuse a newer visible core, not install a lower shadow.
   e <- fresh(); e$set_version('antitrust','99.0.0',visible)
   e$install_iovrse(c('antitrustBayes','competitiontoolbox'),lib=target,quiet=TRUE,build_vignettes=FALSE)
   remote <- Filter(function(x)x$kind=='remote',e$calls)
   stopifnot(!'antitrust' %in% vapply(remote,`[[`,character(1),'package'),
     is.null(e$installed[[target]][['antitrust']]), identical(e$loads$antitrust,visible),
+    !is.null(e$installed[[target]][['igraph']]),
     !is.null(e$installed[[target]][['cmdstanr']]))
 
   # Compatible disks do not make an older/different loaded namespace current.
