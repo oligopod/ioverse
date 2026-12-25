@@ -16,16 +16,16 @@ for (ces in c(FALSE, TRUE)) for (auction in c(FALSE, TRUE)) {
         margins = margin, ownerPre = LETTERS[1:3], insideSize = 100)
   x <- simulate(fit, counterfactual(ownership = c("A","A","C")))
   for (before in c(TRUE,FALSE)) {
-    s <- calcShares(x, preMerger = before, revenue = ces)
+    s <- calcShares(x, pre = before, revenue = ces)
     S <- if (before) s else c(rep(sum(s[1:2]), 2), s[3])
-    m <- calcMargins(x, preMerger = before, level = !ces)
+    m <- calcMargins(x, pre = before, level = !ces)
     if (ces) {
       g <- x@slopes$gamma
       if (auction) near((1-g)*(-log1p(-m)), log1p(-S))
       else near(m * (g - (g-1)*S), rep(1,3))
     } else {
       a <- x@slopes$alpha
-      ratios <- diversion(x, preMerger = before, revenue = FALSE)
+      ratios <- diversion(x, pre = before, revenue = FALSE)
       for (j in 1:3) near(ratios[j,-j], s[-j]/(1-s[j]))
       if (auction) near(a*m*S, log1p(-S))
       else near(-a*m*(1-S), rep(1,3))

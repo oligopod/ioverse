@@ -101,7 +101,7 @@ local({
     labels = product, insideSize = 100))
   taxed <- antitrust::simulate(trade::as_trade_fit(fit),
     tariffPost = trade::tariff_rate(.25) * imported)
-  pre <- trade::tariff_accounts(taxed, preMerger = TRUE)
+  pre <- trade::tariff_accounts(taxed, pre = TRUE)
   post <- trade::tariff_accounts(taxed)
   # These independent single-product importers face separate limits.
   limit <- ifelse(imported, post$q / pre$q, Inf)
