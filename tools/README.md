@@ -7,7 +7,7 @@ package plus its dependencies:
 source("https://raw.githubusercontent.com/oligopod/ioverse/main/tools/install_ioverse.R")
 install_ioverse("competitiontoolbox")     # app and its four ioverse dependencies
 # install_ioverse()                       # all seven packages
-# install_ioverse(packages = "vertical") # a smaller deterministic workflow
+# install_ioverse(packages = "vertical") # supply networks, including igraph
 ```
 
 The helper installs required R-package dependencies from public repositories,
