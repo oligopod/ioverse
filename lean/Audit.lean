@@ -122,3 +122,9 @@ import Ioverse
 #print axioms Ioverse.bank_interior_spreads
 #print axioms Ioverse.decision_regret_difference
 #print axioms Ioverse.challenge_bayes_cutoff
+#print axioms Ioverse.shipment_deviation
+#print axioms Ioverse.network_balance_deviation
+#print axioms Ioverse.buyer_weight
+#print axioms Ioverse.network_profit_deviation
+#print axioms Ioverse.dag_clearing_iff
+#print axioms Ioverse.dag_tangent_iff

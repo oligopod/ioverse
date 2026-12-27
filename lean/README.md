@@ -73,6 +73,11 @@ These proofs check the stated equations. Independent R tests remain necessary
 for dispatch, calibration, economic inputs, numerical convergence and the
 mapping from package objects to these equations.
 
+See [vertical production networks](Network.md) for flow derivatives,
+portfolio incentives and the equivalence of recursive and simultaneous
+clearing on a DAG. Run `Rscript --vanilla ci/check-network-math.R` from
+the repository root for the numerical checks.
+
 ## Additional derivations and R checks
 
 | Area | Proof scope and assumptions | Independent checks |
