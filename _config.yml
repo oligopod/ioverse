@@ -1,0 +1,11 @@
+title: Oligopod
+tagline: Industrial Organization and Merger Simulation in R
+description: Seven open-source R packages for simulating mergers, tariffs, coordinated conduct, vertical integration and other counterfactuals in imperfectly competitive markets.
+url: https://oligopod.github.io
+baseurl: /ioverse
+theme: jekyll-theme-primer
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/standard-oil.jpg

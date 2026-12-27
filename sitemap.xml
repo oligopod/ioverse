@@ -1,0 +1,20 @@
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://oligopod.github.io/ioverse/</loc>
+  </url>
+  <url>
+    <loc>https://oligopod.github.io/ioverse/case-studies.html</loc>
+  </url>
+  <url>
+    <loc>https://oligopod.github.io/ioverse/lean/</loc>
+  </url>
+  <url>
+    <loc>https://oligopod.github.io/ioverse/tools/</loc>
+  </url>
+  <url>
+    <loc>https://oligopod.github.io/ioverse/ci/</loc>
+  </url>
+  <url>
+    <loc>https://oligopod.github.io/ioverse/ci/release/</loc>
+  </url>
+</urlset>

@@ -1,6 +1,6 @@
-# ioverse
+# Oligopod
 
-[Explore case studies](case-studies.md) · [Install from R-universe](#install-from-r-universe) · [Use the development installer](#install-development-versions) · [Check the models](#how-we-check-the-models)
+[Merger case studies](case-studies.md) · [Install from R-universe](#install-from-r-universe) · [Economic proofs in Lean](lean/README.md) · [Model checks](#how-we-check-the-models)
 
 <img class="standard-oil" align="right" width="310" src="assets/standard-oil.jpg" alt="Standard Oil as an octopus reaching across industries and government buildings">
 
@@ -87,7 +87,7 @@ and options for machines without Pandoc. The original functions
   running local checks, the 24 core attachment orders, seven full-suite
   rotations, scheduled integration jobs, and CRAN release preparation.
 - [Coordinated releases](ci/release/README.md) explain how to test revision selection and prepare a manifest for breaking changes.
-- [Documentation review builds](.ci/DOCUMENTATION.md) explain how to render local review artifacts on demand.
+- [Documentation review builds](https://github.com/oligopod/ioverse/blob/main/.ci/DOCUMENTATION.md) explain how to render local review artifacts on demand.
 
 The installer and checks originated in
 [competitiontoolbox](https://github.com/oligopod/competitiontoolbox/tree/2c394cbdaf851fa5109e489004dffebe08b75c11)
