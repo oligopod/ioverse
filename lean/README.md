@@ -83,6 +83,7 @@ the repository root for the numerical checks.
 | Area | Proof scope and assumptions | Independent checks |
 | --- | --- | --- |
 | Multiproduct Logit and CES, second-score auctions and vertical bargaining | [Demand, diversion, score gaps and bargaining](Demand.md) | [Solved margins, diversion and transfers](../ci/check-demand-math.R) |
+| Consumer welfare, multiproduct Cournot and circular production | [Baselines, inverse demand and productivity](Markets.md) | [Equivalent prices, profit gradients and block solves](../ci/check-market-proofs.R) |
 | Coordination | [Grim Trigger thresholds, leadership and core-fringe conditions](Coordination.md) | [Discounted payoffs and incentives](../ci/check-coordination-math.R) |
 | Bayesian models | [Change of variables, measurement error and the three-product simplex](Bayes.md) | [Numerical Jacobians and Stan source checks](../ci/check-bayes-math.R) |
 | Financial models | [Solvency and liquidity pooling](Finance.md) | [Debt integration and pooling](../ci/check-finance-math.R) |
