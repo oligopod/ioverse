@@ -4,7 +4,7 @@ title: Merger case studies
 
 # Merger case studies
 
-[Oligopod home](./) · [Install the packages](./#install-from-r-universe)
+[Oligopod home](https://oligopod.github.io/) · [Install the packages](./#install-from-r-universe)
 
 The ioverse packages bundle empirical and textbook merger datasets across
 industries including banking, airlines, groceries, energy, agriculture, and
