@@ -6,10 +6,55 @@ title: Merger case studies
 
 [Oligopod home](https://oligopod.github.io/) · [Install the packages](./#install-from-r-universe)
 
-The ioverse packages bundle empirical and textbook merger datasets across
-industries including banking, airlines, groceries, energy, agriculture, and
-supply chains. Select a target for data, sources, and an R example, or select
-any column heading to sort.
+Choose a target to see the data, sources and an R example. Select a column
+heading to sort. Where a **check** is available, follow it to see which
+assumptions change the answer.
+
+Before comparing two estimates, ask whose price changed, what it changed
+from and whether the result covers one product or the whole market. Check
+the units and which sales count toward an average. The
+[comparison checklist](#before-comparing-estimates) gives more detail.
+
+## Cases
+
+| Target | Acquirer | Industry | Agency | Year | Package |
+|:---|:---|:---|:---|:---|:---|
+| [Viterra](https://oligopod.github.io/antitrust/reference/canola.html) | Bunge | Canola crushing | Competition Bureau (Canada) | 2025 | antitrust |
+| [Mattress Firm](https://oligopod.github.io/vertical/reference/tempurSealy.html) | Tempur Sealy | Mattresses | FTC | 2025 | vertical · [check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/tempur.md) |
+| [Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) | JetBlue | Airlines | DOJ | 2024 | antitrust · [check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/jetblue.md) |
+| [Albertsons](https://oligopod.github.io/antitrust/reference/krogerAlbertsons.html) | Kroger | Groceries | FTC | 2024 | antitrust |
+| [JUUL](https://oligopod.github.io/antitrust/reference/altriaJuul.html) | Altria (35% stake) | E-cigarettes | FTC | 2023 | antitrust |
+| [Imperial Sugar](https://oligopod.github.io/antitrust/reference/refinedSugar.html) | US Sugar | Refined sugar | DOJ | 2023 | antitrust |
+| [Santek](https://oligopod.github.io/vertical/reference/republicSantek.html) | Republic | Waste services | DOJ | 2021 | vertical · [check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/republic.md) |
+| [Caesars](https://oligopod.github.io/financial/reference/casinos.html) | Eldorado | Casinos | FTC | 2020 | financial |
+| [TreeHouse](https://oligopod.github.io/antitrust/reference/cerealBounds.html) | Post | Private-label cereal | FTC | 2020 | antitrust |
+| [Sprint](https://oligopod.github.io/antitrust/reference/mobileWireless.html) | T-Mobile | Wireless | DOJ | 2020 | antitrust |
+| [Cigna](https://oligopod.github.io/antitrust/reference/anthemCigna.html) | Anthem | Health insurance | DOJ | 2017 | antitrust · [check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/anthem.md) |
+| [PowerReviews](https://oligopod.github.io/antitrust/reference/procurement.html) | Bazaarvoice | Online product reviews | DOJ | 2014 | antitrust |
+| [TaxACT](https://oligopod.github.io/antitrust/reference/taxSoftware.html) | H&R Block | Tax preparation software | DOJ | 2011 | antitrust |
+| [Anheuser-Busch](https://oligopod.github.io/antitrust/reference/inBev.html) | InBev | Beer | DOJ | 2009 | antitrust |
+| [Highland Park](https://oligopod.github.io/antitrust/reference/evanston.html) | Evanston Northwestern | Hospitals | FTC | 2008 | antitrust |
+| [Molson Coors](https://oligopod.github.io/coordination/reference/millerCoors.html)² | SABMiller | Beer | DOJ | 2008 | coordination · [check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/miller.md) |
+| [Triton (North Rochelle)](https://oligopod.github.io/antitrust/reference/archCoal.html) | Arch Coal | Coal | FTC | 2005 | antitrust |
+| [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) | Pennzoil | Motor oil | — | 1998¹ | antitrust |
+| [Log Cabin](https://oligopod.github.io/antitrust/reference/pancakeSyrup.html) | Aurora Foods | Pancake syrup | — | 1997¹ | antitrust |
+| [Girard Trust](https://oligopod.github.io/antitrust/reference/pnb.html) | Philadelphia National Bank | Banking | DOJ | 1963 | antitrust, [antitrustBayes](https://oligopod.github.io/antitrustBayes/articles/pnb-merger.html) · [check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/pnb.md) |
+| [MCI](https://oligopod.github.io/antitrust/reference/longDistance.html)† | AT&T | Long-distance calls | — | — | antitrust |
+| [Old Style](https://oligopod.github.io/antitrust/reference/beer.html)† | Budweiser | Beer | — | — | antitrust, [trade](https://oligopod.github.io/trade/articles/Reference.html) |
+
+† Hypothetical merger.
+
+¹ Only the closing year is available. No public enforcement action was identified.
+
+² SABMiller and Molson Coors formed a joint venture. DOJ closed its investigation without challenging the deal.
+
+The InBev year records the final judgment after the 2008 settlement. The Arch Coal year records the FTC closing letter after the 2004 injunction ruling.
+
+Agency identifies the lead antitrust authority. Canada’s Competition Bureau reviewed Bunge–Viterra, and the Canadian government approved it with conditions. Year refers to the final decision or order unless marked otherwise.
+
+## Tariff case study
+
+The [2018 U.S. steel and aluminum tariffs](https://oligopod.github.io/trade/reference/section232.html) example compares domestic prices and covered import quantities with estimates from the U.S. International Trade Commission.
 
 ## Before comparing estimates
 
@@ -40,46 +85,5 @@ any column heading to sort.
    Distinguish currency changes from percentages, win probabilities from
    expenditure shares, and payments conditional on winning from expected
    transfers. Verify a key comparison independently.
-
-## Cases
-
-| Target | Acquirer | Industry | Agency | Year | Package |
-|:---|:---|:---|:---|:---|:---|
-| [Viterra](https://oligopod.github.io/antitrust/reference/canola.html) | Bunge | Canola crushing | Competition Bureau (Canada) | 2025 | antitrust |
-| [Mattress Firm](https://oligopod.github.io/vertical/reference/tempurSealy.html) | Tempur Sealy | Mattresses | FTC | 2025 | vertical |
-| [Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) | JetBlue | Airlines | DOJ | 2024 | antitrust |
-| [Albertsons](https://oligopod.github.io/antitrust/reference/krogerAlbertsons.html) | Kroger | Groceries | FTC | 2024 | antitrust |
-| [JUUL](https://oligopod.github.io/antitrust/reference/altriaJuul.html) | Altria | E-cigarettes | FTC | 2023 | antitrust |
-| [Imperial Sugar](https://oligopod.github.io/antitrust/reference/refinedSugar.html) | US Sugar | Refined sugar | DOJ | 2023 | antitrust |
-| [Santek](https://oligopod.github.io/vertical/reference/republicSantek.html) | Republic | Waste services | DOJ | 2021 | vertical |
-| [Caesars](https://oligopod.github.io/financial/reference/casinos.html) | Eldorado | Casinos | FTC | 2020 | financial |
-| [TreeHouse](https://oligopod.github.io/antitrust/reference/cerealBounds.html) | Post | Private-label cereal | FTC | 2020 | antitrust |
-| [Sprint](https://oligopod.github.io/antitrust/reference/mobileWireless.html) | T-Mobile | Wireless | DOJ | 2020 | antitrust |
-| [Cigna](https://oligopod.github.io/antitrust/reference/anthemCigna.html) | Anthem | Health insurance | DOJ | 2017 | antitrust |
-| [PowerReviews](https://oligopod.github.io/antitrust/reference/procurement.html) | Bazaarvoice | Online product reviews | DOJ | 2014 | antitrust |
-| [TaxACT](https://oligopod.github.io/antitrust/reference/taxSoftware.html) | H&R Block | Tax preparation software | DOJ | 2011 | antitrust |
-| [Anheuser-Busch](https://oligopod.github.io/antitrust/reference/inBev.html) | InBev | Beer | DOJ | 2009 | antitrust |
-| [Highland Park](https://oligopod.github.io/antitrust/reference/evanston.html) | Evanston Northwestern | Hospitals | FTC | 2008 | antitrust |
-| [Molson Coors](https://oligopod.github.io/coordination/reference/millerCoors.html)² | SABMiller | Beer | DOJ | 2008 | coordination |
-| [Triton (North Rochelle)](https://oligopod.github.io/antitrust/reference/archCoal.html) | Arch Coal | Coal | FTC | 2005 | antitrust |
-| [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) | Pennzoil | Motor oil | — | 1998¹ | antitrust |
-| [Log Cabin](https://oligopod.github.io/antitrust/reference/pancakeSyrup.html) | Aurora Foods | Pancake syrup | — | 1997¹ | antitrust |
-| [Girard Trust](https://oligopod.github.io/antitrust/reference/pnb.html) | Philadelphia National Bank | Banking | DOJ | 1963 | antitrust, [antitrustBayes](https://oligopod.github.io/antitrustBayes/articles/pnb-merger.html) |
-| [MCI](https://oligopod.github.io/antitrust/reference/longDistance.html)† | AT&T | Long-distance calls | — | — | antitrust, [competitiontoolbox](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html) |
-| [Old Style](https://oligopod.github.io/antitrust/reference/beer.html)† | Budweiser | Beer | — | — | antitrust, [trade](https://oligopod.github.io/trade/articles/Reference.html) |
-
-† hypothetical merger
-
-¹ Only the closing year is available. No public enforcement action was identified.
-
-² SABMiller and Molson Coors formed a joint venture. DOJ closed its investigation without challenging the deal.
-
-The InBev year records the final judgment after the 2008 settlement. The Arch Coal year records the FTC closing letter after the 2004 injunction ruling.
-
-Agency identifies the lead antitrust authority. Canada’s Competition Bureau reviewed Bunge–Viterra, and the Canadian government approved it with conditions. Year refers to the final decision or order unless marked otherwise.
-
-## Tariff case study
-
-The [2018 U.S. steel and aluminum tariffs](https://oligopod.github.io/trade/reference/section232.html) example compares domestic prices and covered import quantities with estimates from the U.S. International Trade Commission.
 
 <script src="./assets/case-studies.js"></script>

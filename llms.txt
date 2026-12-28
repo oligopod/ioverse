@@ -1,0 +1,54 @@
+# ioverse
+
+> The ioverse brings together seven R packages for industrial organization and counterfactual analysis.
+
+## Getting started
+
+- [Choose a package](https://oligopod.github.io/ioverse/#choose-a-package)
+- [Install from R-universe](https://oligopod.github.io/ioverse/#install-from-r-universe)
+- [Development versions and local builds](https://oligopod.github.io/ioverse/tools/)
+- [Case studies](https://oligopod.github.io/ioverse/case-studies.html)
+- [Before comparing estimates](https://oligopod.github.io/ioverse/case-studies.html#before-comparing-estimates) — Check the baseline, affected products, units, weights and source of each estimate.
+- [Economic identities and numerical checks](https://oligopod.github.io/ioverse/#how-we-check-the-models)
+
+## Package documentation
+
+- [antitrust](https://oligopod.github.io/antitrust/llms.txt) — Horizontal mergers, entry, exit and repositioning.
+- [coordination](https://oligopod.github.io/coordination/llms.txt) — Coordinated pricing and incentives to deviate.
+- [trade](https://oligopod.github.io/trade/llms.txt) — Tariffs, quotas and subsidies.
+- [vertical](https://oligopod.github.io/vertical/llms.txt) — Linked markets, bargaining and divestitures.
+- [financial](https://oligopod.github.io/financial/llms.txt) — Debt, liquidity and default risk.
+- [antitrustBayes](https://oligopod.github.io/antitrustBayes/llms.txt) — Uncertainty about demand and conduct.
+- [competitiontoolbox](https://oligopod.github.io/competitiontoolbox/llms.txt) — Interactive merger and trade policy analysis.
+
+## Related examples
+
+- [Bank merger with supplied parameters](https://oligopod.github.io/antitrustBayes/articles/pnb-merger.md) — Uses the Philadelphia banking data from antitrust with a different outside share.
+- [Beer tariffs](https://oligopod.github.io/trade/articles/Reference.md) — Uses the beer data from antitrust for a tariff experiment.
+- [From the app to R](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.md) — A four-product example with and without cost savings.
+
+## Case data and R examples
+
+- [Bunge and Viterra](https://oligopod.github.io/antitrust/reference/canola.md)
+- [Tempur Sealy and Mattress Firm](https://oligopod.github.io/vertical/reference/tempurSealy.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/tempur.md)
+- [JetBlue and Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/jetblue.md)
+- [Kroger and Albertsons](https://oligopod.github.io/antitrust/reference/krogerAlbertsons.md)
+- [Altria’s 35% stake in JUUL](https://oligopod.github.io/antitrust/reference/altriaJuul.md)
+- [US Sugar and Imperial Sugar](https://oligopod.github.io/antitrust/reference/refinedSugar.md)
+- [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/republic.md)
+- [Eldorado and Caesars](https://oligopod.github.io/financial/reference/casinos.md)
+- [Post and TreeHouse](https://oligopod.github.io/antitrust/reference/cerealBounds.md)
+- [T-Mobile and Sprint](https://oligopod.github.io/antitrust/reference/mobileWireless.md)
+- [Anthem and Cigna](https://oligopod.github.io/antitrust/reference/anthemCigna.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/anthem.md)
+- [Bazaarvoice and PowerReviews](https://oligopod.github.io/antitrust/reference/procurement.md)
+- [H&R Block and TaxACT](https://oligopod.github.io/antitrust/reference/taxSoftware.md)
+- [InBev and Anheuser-Busch](https://oligopod.github.io/antitrust/reference/inBev.md)
+- [Evanston Northwestern and Highland Park](https://oligopod.github.io/antitrust/reference/evanston.md)
+- [SABMiller and Molson Coors joint venture](https://oligopod.github.io/coordination/reference/millerCoors.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/miller.md)
+- [Arch Coal and Triton](https://oligopod.github.io/antitrust/reference/archCoal.md)
+- [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.md)
+- [Aurora Foods and Log Cabin](https://oligopod.github.io/antitrust/reference/pancakeSyrup.md)
+- [Philadelphia National Bank and Girard Trust](https://oligopod.github.io/antitrust/reference/pnb.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/pnb.md)
+- [AT&T and MCI (hypothetical)](https://oligopod.github.io/antitrust/reference/longDistance.md)
+- [Budweiser and Old Style (hypothetical)](https://oligopod.github.io/antitrust/reference/beer.md)
+- [US steel and aluminum tariffs under Section 232](https://oligopod.github.io/trade/reference/section232.md)
