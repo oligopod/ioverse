@@ -5,6 +5,8 @@ derivations**. Each result appears under its main package, even when other
 packages use it. The [audit](Audit.lean) counts 147 named theorems, including
 intermediate steps, special cases and shared algebra.
 
+[Match each result to code, checks and examples](Evidence.md)
+
 [antitrust](#antitrust) · [vertical](#vertical) · [coordination](#coordination) ·
 [trade](#trade) · [financial](#financial) · [antitrustBayes](#antitrustbayes) ·
 [competitiontoolbox](#competitiontoolbox) · [Run the checks](#reproduce-the-checks)
@@ -38,7 +40,7 @@ intermediate steps, special cases and shared algebra.
 
 7. **Product removal.** Under proportional diversion, surviving alternatives
    absorb the full removed share when the denominator includes every remaining
-   option, including any outside good. [Removal and diversion](Ioverse/Auction.lean)
+   option, including any outside good. [Removal and diversion](Demand.md#product-removal)
 8. **Nested Logit substitution.** Within-nest and across-nest responses differ.
    A discrete removal also changes the inclusive weight of the affected nest.
    [Derivatives and removal](Systems.md#nested-logit)
@@ -68,7 +70,7 @@ intermediate steps, special cases and shared algebra.
 
 1. **Vertical integration.** Internal transfers cancel when both tiers use
    the same weights. The integrated pricing incentive includes the upstream
-   margin on the change in downstream sales. [Transfer accounting](#pricing-vertical-ownership-and-tariffs)
+   margin on the change in downstream sales. [Transfer accounting](Network.md#what-a-retailer-gains-from-integration)
 2. **Bargaining.** With positive gains and an interior bargaining weight, the
    Nash condition links the two parties' portfolio gains. For one isolated
    link it gives the transfer price directly. [Bargaining equations](Demand.md#vertical-bargaining)
@@ -104,13 +106,13 @@ intermediate steps, special cases and shared algebra.
 5. **Conduct comparison.** At common Logit slopes and fixed positive firm and
    outside shares, the Cournot markup exceeds the Bertrand markup exactly when
    the outside share is below one minus the firm's share.
-   [Markup ordering](Ioverse/Coordination.lean)
+   [Markup ordering and a refit](Coordination.md#when-is-the-cournot-markup-higher)
 
 ## trade
 
 1. **Tariff incidence in the accounts.** Adding government receipts to the
    seller's retained margin recovers the full margin at the same prices and
-   quantities. [Retention and revenue](#pricing-vertical-ownership-and-tariffs)
+   quantities. [Retention and revenue](QuotaIndex.md#what-the-seller-retains)
 2. **Binding quotas.** For a single-product importer with constant marginal
    cost $c$, a matched statutory tariff $d$ implies a local quota shadow value
    of $dc$. The duty collected per unit can differ.
@@ -166,7 +168,7 @@ not cover interface behavior.
 ## Stackelberg quantity competition
 
 [Stackelberg.lean](Ioverse/Stackelberg.lean) checks the algebra behind
-[the plant solver](https://github.com/oligopod/antitrust/blob/master/R/QuantitySolver.R).
+[the plant solver](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/QuantitySolver.R).
 For a unit change in one leader decision, let x denote the vector of free
 follower responses, J the Jacobian of follower stationarity equations, A the
 active capacity matrix, and b and h the corresponding direct changes in the
@@ -189,9 +191,38 @@ cannot change output. Two goods can move in opposite directions.
 firm-specific marginal costs, and independent single-product Cournot followers.
 Summing their first-order conditions gives $\Delta P=-b\Delta L/(n+1)$
 when $n+1$ is nonzero. With two followers and $b=1$ the slope is $-1/3$,
-as in the [plant tests](https://github.com/oligopod/antitrust/blob/master/tests/testthat/test-plant-solver.R).
+as in the [plant tests](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/tests/testthat/test-plant-solver.R).
 `leader_deviation` gives the exact profit change $-k(\Delta L)^2$ from a
 stationary leader choice within the same regime, for $k=b/(n+1)$.
+
+### Why a binding plant can still matter
+
+Run `Rscript --vanilla ci/check-stackelberg.R` from the repository root.
+In the one-good example, a unit increase in leader output lowers price
+by $1/3$ with two free followers. If one follower stays at capacity, the
+other can absorb half the change and price falls by $1/2$. Both comparisons
+use the same active set before and after the leader's cost change.
+
+Now let one follower make two goods at unit cost 2 with total capacity 3.
+For leader quantities $L$ and follower quantities $q$, prices are
+$14-L_1-q_1$ and $16-2(L_2+q_2)$. At $L=(3,1.5)$ the follower equates
+marginal profits $9-2q_1$ and $11-4q_2$. Capacity binds at
+$q=(5/3,4/3)$ with a positive shadow value of $17/3$.
+While the same constraint binds,
+
+$$
+q_1=(14-L_1-16+2L_2+4\cdot 3)/6,\qquad q_2=3-q_1.
+$$
+
+Raising $L_1$ by one unit shifts $1/6$ of a unit of follower output to
+market 2. The leader therefore earns marginal revenue
+$28/3-3(5/6)-1.5(1/3)=19/3$ in market 1, including the price change on its
+other sales. The corresponding calculation in market 2 gives
+$31/3-3(1/3)-1.5(4/3)=22/3$. The script compares both values with
+`.plant_mr()` and with revenue differences after independently maximizing
+the follower's profit along the capacity line. A fixed total does not
+imply fixed sales in either market. A change of active set would require
+a new response calculation.
 
 ## Pricing, vertical ownership and tariffs
 
@@ -263,5 +294,8 @@ indices count repeatedly. Economic sign interpretations assume real-valued input
 
 Run each R script from the repository root using `Rscript --vanilla` with the
 packages installed. The [Stackelberg check](../ci/check-stackelberg.R) tests the
-price response for one, two, four and seven followers, including binding plants.
+price response for one, two, four and seven followers, including binding plants, and
+checks the leader’s marginal revenues when a follower shares capacity
+across goods. The [worked examples](../ci/README.md#worked-checks-for-economic-assumptions)
+also cover removal, cost savings, changes in supply routes and Bayesian decisions.
 Run the mathematical checks separately from estimation and sampling.

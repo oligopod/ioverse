@@ -80,6 +80,8 @@ and options for machines without Pandoc. The original functions
 [Cross-package tests](ci/README.md) check that packages work together. We also vary the order of counterfactuals and check intermediate outcomes so a correct final price cannot hide a missed policy change.
 
 [Lean proofs](lean/README.md) verify selected economic identities in exact arithmetic. Numerical tests check their implementation in R. These proofs do not establish convergence of every equilibrium solver. Running the R packages does not require Lean.
+Use the [verification guide](lean/Evidence.md) to trace a result to its
+derivation, proof, implementation, numerical check and worked example.
 
 ### Further reading and maintainer workflows
 

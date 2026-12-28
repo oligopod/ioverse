@@ -38,7 +38,7 @@ jobs:
           Rscript --vanilla tests/test-verifier.R
           Rscript --vanilla tests/test-install-ioverse.R
   ordinary-use:
-    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
     runs-on: ubuntu-latest
     defaults:
       run:

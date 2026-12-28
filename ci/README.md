@@ -49,7 +49,7 @@ Run each of these with `Rscript --vanilla` in a fresh process after installing t
 | [check-market-proofs.R](check-market-proofs.R) | Welfare baselines, multiproduct Cournot profit gradients and circular production clearing |
 
 The full [ordinary-use workflow](../.github/workflows/ordinary-use.yml) runs
-both numerical checks after installing the packages. Use a scheduled or
+these numerical checks after installing the packages. Use a scheduled or
 manual run on `main` to see their output. The quick push check covers the
 installer and dependency verification. The [Lean workflow](../.github/workflows/lean.yml)
 checks the proofs separately.
@@ -149,3 +149,24 @@ For each release candidate, choose a release version, remove `Remotes` from
 the submission source, and check that required package versions are available
 through CRAN. Submit dependencies first. Build and check the source tarball
 with `R CMD check --as-cran` in a clean library before submission.
+
+## Worked checks for economic assumptions
+
+Run these from the repository root with the installed packages. Each reports
+its results and stops if the economic comparison fails. The
+[verification guide](../lean/Evidence.md) pairs the checks with the applicable
+equations, assumptions and package sources.
+
+```sh
+Rscript --vanilla ci/check-horizontal-examples.R
+Rscript --vanilla ci/check-stackelberg.R
+Rscript --vanilla ci/check-network-examples.R
+Rscript --vanilla ci/check-inference-examples.R
+```
+
+The horizontal example holds prices fixed for removal, compares two
+budget-share systems and solves a merger again with joint cost savings.
+The plant example differentiates revenue after reallocating a follower's
+capacity. The network examples vary conduct, sourcing and circular input
+requirements. The last script separates selection from repricing and carries
+a two-point posterior through a decision under asymmetric losses.
