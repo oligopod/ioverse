@@ -1,0 +1,38 @@
+# Independent checks of six merger examples
+
+Which conclusions survive a change in the assumptions? Each exhibit starts from public or bundled inputs, recomputes a result and varies an assumption or a measurement choice. The ranges describe the specified scenarios. They carry no statistical coverage guarantee.
+
+| Case | What survives the comparison? | What needs more evidence? |
+|---|---|---|
+| [Republic–Santek](republic.md) | Selling just one Santek tier leaves modeled consumer harm in all five calibrations. | Which contracts and facilities move, and whether buyer bargaining terms change. Even the sign of average disposal price changes depends on weighting. |
+| [Philadelphia National Bank](pnb.md) | Depositor loss is positive in both one-rate specifications. | Whether a single product retains both banks’ appeal. At the historical outside share, this moves annual loss between $2.40m and $11.86m. |
+| [Tempur Sealy](tempur.md) | The wholesale price of the TS product at the competing retailer rises throughout the negotiated grid. | The retail sign depends on within-store substitution and bargaining weights. |
+| [MillerCoors](miller.md) | The published nested calibration reproduces the reported increase in the common premium to the cent. | The simple Logit example gives a decrease. The binding firm and fitted costs differ. |
+| [JetBlue–Spirit](jetblue.md) | Spirit has the larger gross pricing pressure on both routes. | Transferring margin fractions from Orlando overpredicts Spirit’s Las Vegas screen by 6.59 percentage points. |
+| [Anthem–Cigna](anthem.md) | The published profit gains of roughly 13% and 46% both reproduce. | The competing diversion targets cannot both be fit under the stated assumptions. The printed dollar calibration needs reconciliation. |
+
+## Reproduce the exhibits
+
+From the ioverse root, use an R library with the packages below and their dependencies. Each case runs separately, offline. The scripts use only the bundled observations by default. The optional source check in [pnb.md](pnb.md) requires the original banking panel.
+
+```sh
+set -e
+for case_name in republic pnb tempur miller jetblue anthem
+do
+  Rscript --vanilla "experiments/case-replication/$case_name.R"
+done
+```
+
+Each script checks economic identities before comparing its table to the corresponding CSV. The [comparison](check.R) rejects missing and nonfinite values, checks row and column order and applies absolute tolerances in the displayed units. The tolerances are 1e−7 for the airline and auction screens and 1e−5 for the other four tables. See the scripts for separate solver and source checks. To intentionally replace a reference table, pass `--write` to that case script and review the diff. Ordinary verification writes nothing.
+
+## Reference inputs
+
+| Package | Version | Source revision |
+|---|---|---|
+| antitrust | 1.0.1.9022 | [0d5f7745](https://github.com/oligopod/antitrust/tree/0d5f77454258299b0b39655f3b94c00be1514b2b) |
+| vertical | 0.3.1.9034 | [f0bf7186](https://github.com/oligopod/vertical/tree/f0bf7186323be4863d56f56a83265d1da750d4c6) |
+| coordination | 0.1.1.9007 | [c891f463](https://github.com/oligopod/coordination/tree/c891f463874aa6a95c0e38e962a953b7dbc31fed) |
+
+The reference run used R 4.5.0 and nleqslv 3.3.7. The local test builds used the R sources and six datasets at the listed revisions. The vertical test build omitted the unavailable igraph dependency. These examples do not use network routines. We also compared the nested MillerCoors results to the [coordination implementation](https://github.com/oligopod/coordination/tree/70cf8c59f2cb1fe4e74bda04d2b5332984449114). The optional comparison runs automatically when that function is exported.
+
+The earlier [field study](../field-study/report.md) assessed analysts working from documentation. This exercise examines the calculations themselves. Agreement between implementations supports the arithmetic conditional on the inputs. It cannot establish that the assumed contracts, outside options, conduct or calibrations describe the transaction.
