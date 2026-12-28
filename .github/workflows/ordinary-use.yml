@@ -140,6 +140,14 @@ jobs:
         run: Rscript --vanilla .ci/smoke_ioverse.R ..
       - name: Check counterfactual permutations without sampling
         run: Rscript --vanilla ci/check-permutations.R
+      - name: Check portfolio deviations, input welfare, score distributions, vertical control and share volumes
+        shell: bash
+        run: |
+          set -eu
+          for check in optimality input-welfare score-distributions vertical-control share-volume; do
+            echo "Running ci/check-$check.R"
+            Rscript --vanilla "ci/check-$check.R"
+          done
       - name: Check economic comparisons and numerical counterparts to Lean proofs
         shell: bash
         run: |
