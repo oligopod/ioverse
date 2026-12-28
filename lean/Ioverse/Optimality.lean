@@ -10,7 +10,7 @@ variable {I R : Type} [Field R] [LE R] [LT R] [LawfulOrderLT R]
 theorem sum_upper_bound (is : List I) (f g : I → R)
     (bound : ∀ i ∈ is, f i ≤ g i) : total is f ≤ total is g := by
   induction is with
-  | nil => simp
+  | nil => simp; grind
   | cons i rest ih =>
     have hi := bound i (by simp)
     have tail := ih (fun j hj => bound j (by simp [hj]))
@@ -100,7 +100,7 @@ of each affine residual demand. For a leader this requires that the same
 affine follower response applies at the deviation. C and D are total costs. -/
 theorem capacity_best_response (is : List I) (q y p r b : I → R)
     (K shadow C D mc : R)
-    (feasible : total is q ≤ K) (alternative : total is y ≤ K)
+    (_feasible : total is q ≤ K) (alternative : total is y ≤ K)
     (nonneg : ∀ i ∈ is, 0 ≤ y i ∧ 0 ≤ q i ∧ 0 ≤ b i)
     (prices : ∀ i ∈ is, r i - p i = -b i * (y i - q i))
     (convex : mc * (total is y - total is q) ≤ D - C)

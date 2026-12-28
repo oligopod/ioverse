@@ -57,6 +57,28 @@ theorem score_distribution_rent (E : R → R) (mean : (R → R) → R)
   rw [Field.div_eq_mul_inv (-(logR / a))]
   grind
 
+/-- CES uses the log of quality per dollar, with scale gamma - 1.
+The pricing restriction equates the log premium with the unconditional
+shift in the mean log maximum at the candidate prices. -/
+theorem ces_distribution_margin (E log : R → R) (mean : (R → R) → R)
+    (p c z gamma t r logR : R)
+    (hp : p ≠ 0) (hc : c ≠ 0) (hz : z ≠ 0) (hg : gamma - 1 ≠ 0)
+    (add : ∀ u v, E (u + v) = E u * E v) (ratio : E logR = r)
+    (shift : ∀ d, mean (fun x => scoreCDF E (gamma - 1) t (x - d)) =
+      mean (scoreCDF E (gamma - 1) t) + d)
+    (pricing : log p - log c = mean (scoreCDF E (gamma - 1) t) -
+      mean (scoreCDF E (gamma - 1) (t * r)))
+    (power : (gamma - 1) * log z = logR)
+    (product : log (p * z) = log p + log z)
+    (injective : log (p * z) = log c → p * z = c) :
+    (p - c) / p = 1 - z ∧ p * (1 - z) = p - c := by
+  rw [score_cdf_shift E (gamma - 1) t r logR hg add ratio, shift] at pricing
+  have inv := Field.mul_inv_cancel hg
+  have gap : (1 - gamma) * (log p - log c) = logR := by
+    rw [pricing, Field.div_eq_mul_inv]
+    grind
+  exact ces_score_gap p c z gamma logR log hp hc hz hg gap power product injective
+
 /-- Each nest retains k_g of its inclusive weight. The unchanged outside
 option o enters both maxima. S_g denotes the pre-removal nest probability. -/
 theorem nested_score_mass (gs : List I) (b S k : I → R) (o t : R)
