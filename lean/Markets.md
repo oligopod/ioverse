@@ -80,13 +80,37 @@ coefficients become $H_{ij}+H_{ik}H_{kj}/(1-H_{kk})$. The proof checks
 that the same weights certify this smaller sum and that the reduced
 equations recover the original quantities. Induction completes the result.
 
-[The block solver](https://github.com/oligopod/vertical/blob/de1684d5bc9913e389f2fb37620676cd24d9fde6/R/CircularFlows.R)
+[The block solver](https://github.com/oligopod/vertical/blob/f0bf7186323be4863d56f56a83265d1da750d4c6/R/CircularFlows.R#L28-L53)
 computes a candidate from $(I-H)r=\mathbf{1}$ and checks positivity and
 strict slack. A unit self-loop at positive final demand has no solution.
 At zero demand the same loop admits every output. This illustrates the
 need for strictness. The proof concerns the realized matrix. It does not
 verify floating-point tolerances, the search for uniform weights across
 sourcing choices or existence of strategic price equilibria.
+
+### How sensitive is output near the boundary?
+
+Run `Rscript --vanilla ci/check-network-examples.R` from the repository
+root. In the [two-sector example](../ci/check-network-examples.R), each
+sector uses $a$ units of the other per unit of output. Final demand is
+one unit of the first product. Substituting $q_2=a q_1$ into $q_1=1+a q_2$
+gives $q=(1,a)/(1-a^2)$. The script compares both output levels and
+derivatives from `.sc_clear()` to these closed forms.
+
+The solver's pointwise margin $1-\max_i (Hr)_i/r_i$ equals $1-a$ here.
+Summing output in common physical units gives $1/(1-a)$, with slope
+$1/(1-a)^2$ as both requirements rise together.
+
+| Requirement $a$ | Margin | Total output | Slope |
+| ---: | ---: | ---: | ---: |
+| 0.50 | 0.50 | 2 | 4 |
+| 0.90 | 0.10 | 10 | 100 |
+| 0.99 | 0.01 | 100 | 10,000 |
+
+All three systems clear uniquely. At 0.99, a small error in required
+inputs can nevertheless move the estimate substantially. The margin
+describes production at fixed requirements. Its size alone cannot
+establish robustness to a change in sourcing or prices.
 
 ## Numerical checks
 

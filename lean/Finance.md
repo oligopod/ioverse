@@ -6,7 +6,7 @@ continuous examples using independent numerical integration.
 
 ## How debt changes measured shares
 
-In [DebtEquilibrium.R](https://github.com/oligopod/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/DebtEquilibrium.R),
+In [DebtEquilibrium.R](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/DebtEquilibrium.R),
 `.debt_survival_moments()` computes the two moments used by `calcShares()`.
 With positive conditional profit $p$, debt $d$, and outside share $u$,
 `solvent_cutoff` proves that $d \le p(1-u)$ exactly when $u \le 1-d/p$.
@@ -29,9 +29,34 @@ mass remains. Repricing or changing other markets can break this ordering.
 The R check compares pre- and post-merger shares with independently integrated
 Beta moments at the fitted prices.
 
+### A higher payment at fixed prices and after repricing
+
+Run [the two examples](../ci/check-inference-examples.R) from the repository
+root with `Rscript --vanilla ci/check-inference-examples.R`. The first fits a
+single market of size one using uniform participation and product A's
+observed margin. Each product has its own owner. A's debt increases from
+0.50 to 0.60 through the [named debt update](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/DebtCounterfactual.R).
+The script restores the original prices in a copy of the changed market,
+then compares `calcShares()` in all three states.
+
+| State | A's price | Conditional share | Adjusted share |
+| --- | ---: | ---: | ---: |
+| Original debt | 10.000 | 0.3000 | 0.2167 |
+| Higher debt at original prices | 10.000 | 0.3000 | 0.2229 |
+| Higher debt after repricing | 10.032 | 0.2985 | 0.2217 |
+
+Conditional operating profit at the original price is $0.30(10-5)=1.5$.
+The minimum participation $a=d/p$ rises from $1/3$ to $0.4$. Integrating
+$t^2$ and $t$ on $[a,1]$ gives the benchmark
+$s\,2(1-a^3)/[3(1-a^2)]$ for each row using its own profit and share.
+The first increase is pure selection. With prices free to adjust, A
+raises its price and loses conditional share, partly offsetting selection.
+Only the comparison between the first two rows follows from the ordering
+theorem. The middle row is an accounting exercise at fixed behavior.
+
 ## When pooling saves money
 
-In [BankRateGame.R](https://github.com/oligopod/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/BankRateGame.R),
+In [BankRateGame.R](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/BankRateGame.R),
 `treasury_scores()` applies a quadratic penalty to positive funding gaps.
 For gaps $x,y$, positive assets $a,b$, and $z_+=\max(z,0)$,
 `pooling_decomposition` and `pooling_bound` establish
@@ -55,7 +80,7 @@ A switch from separate Beta quadrature to a pooled Normal approximation
 can change the distribution used for the comparison. The argument does
 not cover such switches, endogenous repricing, or unequal curvatures.
 The R check uses `calc_portfolio_liquidity()` from
-[BankRisk.R](https://github.com/oligopod/financial/blob/7a408524a2d72291ef4f09677bb7a8262baa6b43/R/BankRisk.R)
+[BankRisk.R](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/BankRisk.R)
 with common county shocks, tests proportional replication, and gives a
 counterexample with unequal asset-weighted curvatures.
 

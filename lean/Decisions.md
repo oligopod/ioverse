@@ -5,7 +5,7 @@ packages. The [R checks](../ci/check-extra-math.R) use deterministic inputs.
 
 ## Collapsing a quality block
 
-In the four active Stan kernels, `centered_gaussian_from_stats` receives
+In the four active Stan kernels, [`centered_gaussian_from_stats`](https://github.com/oligopod/antitrustBayes/blob/f370656510d6305b2fc6fdefb309a99c5bb4e75c/inst/stan/logit_supply.stan) receives
 precision sums $a_i$, precision-weighted residual sums $c_i$, a within-group
 sum of squares, and a quality standard deviation $s$. Write $y_i=c_i/a_i$
 for a nonempty group. For an empty group set $y_i=c_i=0$. Set
@@ -40,7 +40,8 @@ Lean proof.
 
 ## Decisions and regret
 
-For positive false-positive and false-negative costs $F,N$, the posterior
+In [decisions.R](https://github.com/oligopod/antitrustBayes/blob/f370656510d6305b2fc6fdefb309a99c5bb4e75c/R/decisions.R),
+for positive false-positive and false-negative costs $F,N$, the posterior
 costs of challenging and clearing are $F(1-p)$ and $Np$.
 `challenge_bayes_cutoff` proves that challenging is strictly cheaper
 exactly when $p>F/(F+N)$. The tie goes to clearance in `merger_decision()`.
@@ -48,9 +49,49 @@ exactly when $p>F/(F+N)$. The tie goes to clearance in `merger_decision()`.
 binary actions, including the default oracle in `decision_regret()`.
 The R checks include exact ties, asymmetric costs and draws on the harm threshold.
 
+### Worked example from shares to a decision
+
+Run `Rscript --vanilla ci/check-inference-examples.R` from the repository
+root. The [script](../ci/check-inference-examples.R) carries the two
+[pilot slope hypotheses](Bayes.md#worked-example-with-two-candidate-slopes)
+through an ownership change. Here we use the pilot's notation. The
+quality standard deviation, called $s$ in the block calculation above,
+is $q$ in the pilot, and $s$ now denotes the transitory standard deviation.
+For this one-cell design, the centered
+quality covariance is $q^2$ times the projection onto sum-zero vectors.
+On that space, the conditional mean of quality in economic units is
+the centered residual times $q^2/(q^2+s^2)=1-f$. This calculation checks
+[`.relative_share_gaussian()`](https://github.com/oligopod/antitrustBayes/blob/f370656510d6305b2fc6fdefb309a99c5bb4e75c/R/relative_shares.R)
+in a balanced example. The Stan block above expresses quality in
+standardized units. The script exercises the R contrast likelihood.
+
+| Absolute slope | Pilot quality A, $f=0.25$ | Pilot quality A, $f=0.75$ | Merger price increase for A |
+| ---: | ---: | ---: | ---: |
+| 1.5 | −0.0375 | −0.0125 | 10.06% |
+| 2.5 | −0.1125 | −0.0375 | 6.04% |
+
+The merger market shares the slope alone with the pilot. It uses prices
+$(3,3.2,3.1)$, quantities $(20,15,10)$, outside share 0.2 and Bertrand
+pricing. A buys B. Each `bayes_specify()` forecast conditions on this
+market's observations. The script joins the results by draw ID and
+checks the percentage increase in A's price under each slope. This
+two-point posterior uses only the pilot's share evidence, without Stan
+sampling, margin evidence or estimation of model probabilities across games.
+
+Suppose the harm event is an increase **above 8%**. Equal prior odds
+and a likelihood ratio of two give posterior odds $2:1$. The posterior
+mean increase is 8.72% and the harm probability is $2/3$. A challenge
+minimizes expected loss strictly when $F/N<2$. With prior odds $1:3$,
+the posterior odds become $2:3$, the mean falls to 7.65% and the harm
+probability is $2/5$. The critical loss ratio falls to $2/3$. Equal costs
+therefore favor opposite decisions. Both ties clear. The exact integer
+weights let `merger_decision()` and `decision_regret()` use repeated
+outcomes without Monte Carlo error. The threshold and loss ratios are
+illustrative assumptions.
+
 ## Bank rate game
 
-In `financial/R/BankRateGame.R`, `treasury_scores()` uses opposite signs
+In [BankRateGame.R](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/BankRateGame.R), `treasury_scores()` uses opposite signs
 for loan and deposit exposures. For finite joint participation draws,
 `treasury_score_gradient` rewrites a state volume derivative
 $uI+vI^2$ weighted by the positive funding gap as the two score terms used

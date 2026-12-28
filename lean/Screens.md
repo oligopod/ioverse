@@ -33,6 +33,33 @@ Define $P(w,m)=\sum_j w_j D_{ij}m_j$.
   or cost, then multiplies by 100. The finite system proof does not
   guarantee invertibility, optimality or a price prediction.
 
+### Do the joint cost reductions restore the prices?
+
+The fitted [UPP method](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/UPPMethods.R#L56)
+takes the change in profit gradients. The fitted
+[CMCR method](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/CMCRMethods.R#L65)
+compares implied margins under each ownership at the old prices.
+The [standalone screens](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/CMCRBertrandFunctions.R#L85)
+take margins and diversion as inputs.
+
+From the repository root run `Rscript --vanilla ci/check-horizontal-examples.R`.
+The [example](../ci/check-horizontal-examples.R) merges firms A and B
+in a three-product Logit market. At the original prices of 2.00, 2.20 and
+2.50, the combined share is $S=0.60$. With fitted price slope $\alpha<0$,
+the merged firm's [common dollar markup](Demand.md#multiproduct-bertrand)
+must be $m=-1/[\alpha(1-S)]$. The target costs are therefore $2.00-m$
+and $2.20-m$. Relative to the fitted baseline costs, these imply cuts
+of about 46.4% and 44.2%.
+
+The script checks both implied costs, applies both reductions simultaneously
+as negative fractions, then solves the merger again. All three prices
+return to their original levels within $10^{-6}$. The
+[portfolio check](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/Equilibrium.R#L39)
+also finds near-zero profit gradients and negative largest Hessian
+eigenvalues for each owner. This supplies numerical evidence of local
+optimality for this example. Global optimality, uniqueness and the
+feasibility of the cost reductions remain separate questions.
+
 ## Ownership and concentration
 
 For raw weights $A$, `own_profit_weight` and `stake_diversion` show that
@@ -40,7 +67,8 @@ dividing by $A_{ii}\ne0$ gives unit own weight and scales each diversion by
 $A_{ij}/A_{ii}$. The result applies to the specified weights. The standalone
 screens use the supplied ownership rows directly after diagonal normalization.
 
-For control matrix $C$ and financial interests $O$, `HHI()` divides each
+For control matrix $C$ and financial interests $O$,
+[`HHI()`](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/HHIFunctions.R#L69) divides each
 **column** of $C^\top O$ by its diagonal element. The resulting
 quadratic form equals the one using **row** normalization of $O^\top C$
 by `mhhi_transpose`. Transposing only one part of that convention can

@@ -38,7 +38,7 @@ jobs:
           Rscript --vanilla tests/test-verifier.R
           Rscript --vanilla tests/test-install-ioverse.R
   ordinary-use:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -144,7 +144,7 @@ jobs:
         shell: bash
         run: |
           set -eu
-          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math bayes-math extra-math network-math market-proofs; do
+          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math bayes-math extra-math network-math market-proofs horizontal-examples network-examples inference-examples; do
             echo "Running ci/check-$check.R"
             Rscript --vanilla "ci/check-$check.R"
           done

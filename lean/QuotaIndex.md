@@ -2,7 +2,35 @@
 
 [QuotaIndex.lean](Ioverse/QuotaIndex.lean) covers single-product importers
 and fixed baskets. The [R checks](../ci/check-extra-math.R) solve the beer
-market in [the quota guide](https://github.com/oligopod/trade/blob/master/vignettes/quotas.Rmd).
+market in [the quota guide](https://github.com/oligopod/trade/blob/aa37860decd63c4d97e19adcc2151371bbf1c6dd/vignettes/quotas.Rmd).
+
+## What the seller retains
+
+Let $d>-1$ be a statutory duty on net receipts and $p$ the price paid
+by the buyer. The seller receives $p/(1+d)$. The duty is a fraction
+$\tau=d/(1+d)$ of the buyer's price. [`tariff_rate()`](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/TariffRate.R#L18-L36)
+performs this conversion. For example, a 25% statutory tariff corresponds
+to 20% of the buyer's price. Passing 0.25 directly as the fraction of
+that price would overstate the duty.
+
+For retention $r=1-\tau$, physical cost $c$ per unit and sales $q$,
+[Pricing.lean](Ioverse/Pricing.lean) verifies `tariff_conversion`,
+`retained_profit` and `tariff_accounting`. Rewriting the seller's margin
+and adding the government's receipts gives
+
+$$
+(rp-c)q=r(p-c/r)q,\qquad
+(rp-c)q+\tau p q=(p-c)q.
+$$
+
+The first expression uses effective cost $c/r$. Each product keeps
+its own multiplier unless all retention rates coincide. In
+[TariffAccounting.R](https://github.com/oligopod/trade/blob/aa37860decd63c4d97e19adcc2151371bbf1c6dd/R/TariffAccounting.R#L3-L26),
+`.tariff_product_accounts()` uses physical cost and `.tariff_receipts()`
+splits gross receipts. The [mixed tariff and subsidy check](../ci/check-comparison.R)
+rebuilds each product's profit and revenue after a merger. These identities
+hold at given prices and quantities. Measuring incidence requires solving
+for the prices and quantities under both policies.
 
 ## The value of one more unit
 
@@ -26,11 +54,19 @@ higher-order conditions. These identities do not establish a global
 equilibrium, determine who gets license revenue, or cover multiproduct
 reallocation under a common quota.
 
+For the Logit example, [`.trade_recalculate_quota()`](https://github.com/oligopod/trade/blob/aa37860decd63c4d97e19adcc2151371bbf1c6dd/R/TradeArchitecture.R#L356-L375)
+uses [`.quota_capacity()`](https://github.com/oligopod/trade/blob/aa37860decd63c4d97e19adcc2151371bbf1c6dd/R/trade-utils.R#L71-L77)
+to multiply baseline quantities by the quota factors. The inherited
+[LogitCap price solver](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/PricesMethods.R#L673-L701)
+imposes complementarity for finite limits. The check independently
+reconstructs the shadow value from a numerical demand derivative with
+rival prices fixed and verifies the duty difference at the matched prices.
+
 ## Price indices
 
 Choose a common product set with both prices observed and use the same
 quantity basket in numerator and denominator. The ordinary market
-`calcPriceDelta()` uses post quantities for Paasche and pre quantities for
+[`calcPriceDelta()`](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/PriceDeltaMethods.R) uses post quantities for Paasche and pre quantities for
 Laspeyres. Given a positive base value and nonnegative quantities,
 
 $$
