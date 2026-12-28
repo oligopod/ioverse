@@ -80,3 +80,4 @@ workflow, update its reference and tools_sha together in the package callers.
 ## Field studies
 
 See [blinded submission and replay checks](field-review.md) for the offline R review workflow.
+See the [40-session field study](../experiments/field-study/) for the report, analysis and manual runner.

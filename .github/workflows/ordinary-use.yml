@@ -140,10 +140,11 @@ jobs:
         run: Rscript --vanilla .ci/smoke_ioverse.R ..
       - name: Check counterfactual permutations without sampling
         run: Rscript --vanilla ci/check-permutations.R
-      - name: Check policy, bank, Bayesian and Stackelberg comparisons
+      - name: Check economic comparisons and numerical counterparts to Lean proofs
         shell: bash
         run: |
           set -eu
-          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math bayes-math extra-math; do
+          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math bayes-math extra-math network-math market-proofs; do
+            echo "Running ci/check-$check.R"
             Rscript --vanilla "ci/check-$check.R"
           done

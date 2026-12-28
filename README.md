@@ -83,6 +83,10 @@ and options for machines without Pandoc. The original functions
 
 ### Further reading and maintainer workflows
 
+- The [40-session merger field study](experiments/field-study/report.md)
+  examines how AI analysts answered questions about 20 cases using the
+  December 2026 package versions. Its [replication guide](experiments/field-study/README.md)
+  explains how to recalculate the scores from the public tables.
 - [Economic checks, CI workflows, and CRAN release steps](ci/README.md) cover
   running local checks, the 24 core attachment orders, seven full-suite
   rotations, scheduled integration jobs, and CRAN release preparation.

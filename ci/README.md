@@ -45,6 +45,14 @@ Run each of these with `Rscript --vanilla` in a fresh process after installing t
 | check-bank.R | Separate loan and deposit volumes and rate indices |
 | check-bayes.R | Logit and CES draw matching, entry and exit, staged versus joint prices, and cumulative changes |
 | check-stackelberg.R | Price response with one, two, four and seven followers and a binding plant |
+| [check-network-math.R](check-network-math.R) | Material balance and finite differences for output, shipments and profit gradients in acyclic and circular networks |
+| [check-market-proofs.R](check-market-proofs.R) | Welfare baselines, multiproduct Cournot profit gradients and circular production clearing |
+
+The full [ordinary-use workflow](../.github/workflows/ordinary-use.yml) runs
+both numerical checks after installing the packages. Use a scheduled or
+manual run on `main` to see their output. The quick push check covers the
+installer and dependency verification. The [Lean workflow](../.github/workflows/lean.yml)
+checks the proofs separately.
 
 Run `Rscript --vanilla tests/test-boundaries.R ..` from the repository root to
 check package dependency direction, private API calls and GUI placement.

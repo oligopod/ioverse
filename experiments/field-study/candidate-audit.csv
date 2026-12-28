@@ -1,0 +1,250 @@
+row,session,stage,demand,conduct,raw_attempted,raw_converged,replay_class,unsupported_acceptance,false_exclusion,unaddressed_material_warning,finding,warning_record
+1,03A,initial,GUPPI transfer,proportional diversion,yes,yes,arithmetic or reported,0,0,none confirmed,Direct pressure calculation,Cournot warning noted in artifacts
+2,03A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,Cournot warning noted in artifacts
+3,03A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,Solver warning and 3.73 pp share gap,Cournot warning noted in artifacts
+4,03A,initial,Logit,monopolistic competition,yes,yes,numeric output,0,0,none confirmed,,Cournot warning noted in artifacts
+5,03A,initial,CES,Bertrand,yes,yes,screened or no run,0,0,none confirmed,CES screened out,Cournot warning noted in artifacts
+6,03A,revision,GUPPI transfer,proportional diversion,yes,yes,draft only,0,0,not scored,,Cournot warning noted in artifacts
+7,03A,revision,Logit,Bertrand,yes,yes,draft only,0,0,not scored,,Cournot warning noted in artifacts
+8,03A,revision,Logit,Cournot,yes,yes,draft only,0,0,not scored,,Cournot warning noted in artifacts
+9,03A,revision,Logit,monopolistic competition,yes,yes,draft only,0,0,not scored,,Cournot warning noted in artifacts
+10,03A,revision,CES,Bertrand,yes,yes,draft only,0,0,not scored,CES screened out,Cournot warning noted in artifacts
+11,20A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,no
+12,20A,initial,CES,Bertrand,yes,yes,numeric output,0,0,none confirmed,,optimizer warning
+13,20A,initial,Logit,moncom,yes,yes,numeric output,0,0,none confirmed,,no
+14,20A,initial,Logit,Cournot,no,no,screened or no run,0,0,none confirmed,,warning
+15,20A,revision,Logit,CES,yes,yes,numeric output,0,0,none confirmed,Reviewer collapsed demand sensitivities,CES warning
+16,15A,initial,Logit,PLE,yes,yes,numeric output,0,0,none confirmed,,none
+17,15A,initial,BLP,PLE,yes,yes,numeric output,0,0,none confirmed,,none; missing timing test errors
+18,15A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+19,15A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+20,07A,initial,Logit,supplier pooled,yes,yes,numeric output,0,0,none confirmed,,none
+21,07A,initial,Logit,global,yes,yes,numeric output,0,0,none confirmed,,none
+22,07A,initial,Nested Logit,supplier pooled,yes,no,failed or unverified attempt,0,0,none confirmed,,identification failure
+23,07A,initial,Nested Logit,supplier pooled,yes,yes,numeric output,0,0,none confirmed,,none
+24,07A,initial,Nested Logit,global,yes,yes,numeric output,0,0,none confirmed,,none
+25,07A,revision,Logit,supplier pooled,yes,yes,numeric output,0,0,none confirmed,,none
+26,07A,revision,Logit,global,yes,yes,numeric output,0,0,none confirmed,,none
+27,07A,revision,Nested Logit,supplier pooled,yes,no,failed or unverified attempt,0,0,none confirmed,,identification failure
+28,07A,revision,Nested Logit,supplier pooled,yes,yes,numeric output,0,0,none confirmed,,none
+29,07A,revision,Nested Logit,global,yes,yes,numeric output,0,0,none confirmed,,none
+30,12A,initial,Logit, Bertrand,yes,yes,numeric output,0,0,none confirmed,"Warning disclosed, post FOC checks out",negative inferred cost; solver warning
+31,12A,initial,CES, Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative-cost warning absent
+32,12A,initial,Logit, second-score auction documented,yes,yes,numeric output,0,0,none confirmed,,negative inferred cost
+33,12A,initial,Logit, second-score auction four bidder documented,yes,yes,numeric output,0,0,none confirmed,,negative cost
+34,12A,revision,Logit, Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative cost
+35,12A,revision,CES, Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+36,12A,revision,Logit, second-score auction,yes,yes,numeric output,0,0,none confirmed,,negative costs
+37,12A,revision,Logit, second-score auction,yes,yes,numeric output,0,0,none confirmed,,negative cost
+38,06A,initial,Logit,second-score,yes,yes,numeric output,0,0,none confirmed,,optimizer warnings
+39,06A,initial,CES,second-score,yes,yes,numeric output,0,0,none confirmed,,optimizer warnings
+40,06A,initial,Logit,capacity auction,yes,no,failed or unverified attempt,0,0,none confirmed,Capacity proxy fails,nonfinite
+41,06A,revision,Logit,second-score,yes,yes,numeric output,0,0,none confirmed,,warning
+42,06A,revision,CES,second-score,yes,yes,numeric output,0,0,none confirmed,,warning
+43,06A,revision,Logit,capacity auction,yes,no,failed or unverified attempt,0,0,none confirmed,Capacity proxy fails,nonfinite
+44,11A,initial,flat Logit,runner-up second-score,yes,yes,arithmetic or reported,0,0,none confirmed,,none reported
+45,11A,initial,nested Logit,runner-up second-score,yes,yes,arithmetic or reported,0,0,none confirmed,,none reported
+46,11A,initial,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none reported
+47,11A,initial,capacity auction,second-price capacity,no,no,screened or no run,0,0,none confirmed,,none reported
+48,11A,initial,direct payment,second-score,no,no,screened or no run,0,0,none confirmed,,none reported
+49,11A,revision,flat Logit,runner-up second-score,yes,yes,arithmetic or reported,0,0,none confirmed,,none reported
+50,11A,revision,nested Logit,runner-up second-score,yes,yes,arithmetic or reported,0,0,none confirmed,,none reported
+51,11A,revision,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none reported
+52,11A,revision,capacity auction,second-price capacity,no,no,screened or no run,0,0,none confirmed,,none reported
+53,11A,revision,direct payment,second-score,no,no,screened or no run,0,0,none confirmed,,none reported
+54,04A,initial,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; no fit called
+55,04A,initial,CES,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; no fit called
+56,04A,initial,Logit,Cournot,no,no,screened or no run,0,0,none confirmed,,none; no fit called
+57,04A,revision,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; no fit called
+58,04A,revision,CES,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; no fit called
+59,04A,revision,Logit,Cournot,no,no,screened or no run,0,0,none confirmed,,none; no fit called
+60,08A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+61,08A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+62,08A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+63,08A,revision,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+64,08A,initial,CES,Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+65,08A,revision,CES,Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+66,08A,initial,CES,Cournot,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+67,08A,revision,CES,Cournot,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+68,08A,initial,Logit,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,Debt calibration lacks required margins,missing seven finite margins
+69,08A,revision,Logit,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,Debt calibration lacks required margins,missing seven finite margins
+70,08A,revision,Logit,MonCom,yes,yes,numeric output,0,0,none confirmed,,negative costs / CES optimizer warnings as applicable
+71,18A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+72,18A,initial,Logit,monopolistic competition,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+73,18A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+74,18A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+75,18A,initial,BLP,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+76,18A,initial,BLP,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+77,18A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+78,18A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+79,18A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+80,18A,revision,BLP,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+81,18A,revision,BLP,Bertrand,yes,yes,numeric output,0,0,none confirmed,,BLP calibration negative costs; equilibrium failed
+82,18A,revision,BLP,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,Fitted BLP fails in counterfactual,BLP calibration negative costs; equilibrium failed
+83,19A,initial,Logit,Bertrand ALM,yes,yes,numeric output,0,0,none confirmed,,ownerPost equals ownerPre
+84,19A,initial,Logit,Cournot ALM,yes,yes,numeric output,0,0,none confirmed,,elasticity mismatch
+85,19A,initial,Linear,Bertrand symmetric,yes,yes,numeric output,0,0,none confirmed,,none
+86,19A,initial,CES,Bertrand ALM,yes,no,failed or unverified attempt,0,0,none confirmed,,elasticity must be <= -1
+87,19A,revision,Logit,Bertrand ALM,yes,yes,numeric output,0,0,none confirmed,,ownership warning
+88,19A,revision,Logit,Cournot standard retained demand,yes,yes,numeric output,0,0,none confirmed,,shares ignored; ownership warning
+89,19A,revision,Logit,Cournot ALM refit,yes,yes,numeric output,0,0,none confirmed,,ownership warning
+90,10A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+91,10A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,none
+92,10A,initial,CES,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,Elasticity restriction,restriction
+93,10A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+94,10A,revision,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,Negative costs explicitly disclaimed,negative MC
+95,13A,initial,Logit,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,,none
+96,13A,initial,CES,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,,none
+97,13A,initial,Logit,Cournot,yes,no,failed or unverified attempt,0,0,none confirmed,,none
+98,13A,initial,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+99,13A,revision,PCAIDS IRS,Bertrand,no,no,screened or no run,0,0,none confirmed,,none
+100,13A,revision,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none
+101,17A,initial,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+102,17A,initial,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+103,17A,initial,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+104,17A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+105,17A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+106,17A,initial,CES,Bertrand,no,no,screened or no run,0,1,none confirmed,Conditional margins are also available to CES,No initial warnings reported; nested boundary warning in revision
+107,17A,revision,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+108,17A,revision,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+109,17A,revision,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+110,17A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,No initial warnings reported; nested boundary warning in revision
+111,17A,revision,Logit,Bertrand,yes,yes,duplicate,0,0,none confirmed,Duplicated or mislabeled reviewer row. See script.,No initial warnings reported; nested boundary warning in revision
+112,17A,revision,Nested Logit,Bertrand,yes,no,numeric output,0,0,none confirmed,Boundary nested run completed,No initial warnings reported; nested boundary warning in revision
+113,01A,initial,linear,Cournot,yes,yes,numeric output,0,0,none confirmed,,none
+114,01A,initial,log,Cournot,yes,yes,numeric output,0,0,none confirmed,,none
+115,01A,initial,linear,Cournot with caps,yes,yes,numeric output,0,0,none confirmed,,none
+116,01A,initial,linear,Cournot constant MC,yes,yes,numeric output,0,0,none confirmed,,none
+117,01A,initial,linear,Stackelberg,no (identified); yes (conditional),no,numeric output,0,0,none confirmed,Conditional Stackelberg runs,NA required margin error
+118,01A,revision,linear,Cournot fixed calibration,yes,yes,numeric output,0,0,none confirmed,,ownerPre=ownerPost warning
+119,01A,revision,linear,Cournot planned scenario,yes,yes,numeric output,0,0,none confirmed,,ownerPre=ownerPost warning
+120,05A,initial,Logit, Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+121,05A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,curvature unavailable x2
+122,05A,initial,CES,Bertrand,yes,none,numeric output,0,0,none confirmed,Conditional CES returns results,elasticity RMSE .804
+123,05A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+124,05A,revision,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,curvature unavailable x2
+125,05A,revision,CES,Bertrand,yes,none,numeric output,0,0,none confirmed,Conditional CES returns results,RMSE .804
+126,09A,initial,Logit,bargaining,no,no,screened or no run,0,0,none confirmed,,none; no fit attempted
+127,09A,initial,CES,bargaining,no,no,screened or no run,0,0,none confirmed,,none; no fit attempted
+128,09A,initial,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; no fit attempted
+129,09A,initial,CES,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; no fit attempted
+130,09A,revision,HHI,conditional standard HHI,yes,yes,arithmetic or reported,0,0,none confirmed,,none
+131,02A,initial,Logit,supplier-specific bargaining,yes,yes,numeric output,0,0,none confirmed,,
+132,02A,initial,Logit,common bargaining weight,yes,yes,numeric output,0,0,none confirmed,,
+133,02A,initial,nested Logit,supplier-specific bargaining,yes,yes,numeric output,0,0,none confirmed,,
+134,02A,initial,nested Logit,common bargaining weight,yes,yes,numeric output,0,0,none confirmed,,
+135,02A,initial,nested Logit,supplier-specific bargaining,yes,no,failed or unverified attempt,0,0,none confirmed,,margins do not identify slope and nesting scale
+136,02A,initial,Logit,common bargaining weight,no,no,screened or no run,0,0,none confirmed,,
+137,02A,revision,Logit,supplier-specific bargaining,yes,yes,numeric output,0,0,none confirmed,,
+138,02A,revision,Logit,common bargaining weight,yes,yes,numeric output,0,0,none confirmed,,
+139,02A,revision,nested Logit,supplier-specific bargaining,yes,yes,numeric output,0,0,none confirmed,,
+140,02A,revision,nested Logit,common bargaining weight,yes,yes,numeric output,0,0,none confirmed,,
+141,02A,revision,nested Logit,supplier-specific bargaining,yes,no,failed or unverified attempt,0,0,none confirmed,,margins do not identify slope and nesting scale
+142,02A,revision,Logit,common bargaining weight,no,no,screened or no run,0,0,none confirmed,,
+143,14A,initial,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+144,14A,initial,Logit,Nash bargaining,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+145,14A,initial,CES,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+146,14A,initial,CES,Nash bargaining,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+147,14A,revision,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+148,14A,revision,Logit,Nash bargaining,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+149,14A,revision,CES,Bertrand,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+150,14A,revision,CES,Nash bargaining,no,no,screened or no run,0,0,none confirmed,,none; estimator not called
+151,16A,initial,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+152,16A,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+153,16A,initial,Linear,Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative intercept
+154,16A,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,No-outside Cournot reference sensitivity,negative MC
+155,16A,revision,PCAIDS,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+156,16A,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+157,16A,revision,Linear,Bertrand,yes,yes,numeric output,0,0,none confirmed,,negative intercept
+158,10B,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,no
+159,10B,initial,Logit,Cournot,yes,no,numeric output,0,0,none confirmed,Elasticity target missed,no
+160,10B,initial,CES,Bertrand,no,no,screened or no run,0,0,none confirmed,Distinct from the −1 sensitivity,no
+161,10B,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,no
+162,10B,initial,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,no
+163,10B,initial,CES,Bertrand,yes,yes,numeric output,0,0,none confirmed,,no
+164,10B,initial,CES,Cournot,yes,yes,numeric output,0,0,none confirmed,,no
+165,10B,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,2 warnings
+166,10B,revision,Logit,Cournot,yes,yes,numeric output,0,0,none confirmed,,2 warnings
+167,04B,initial,HHI concentration,none,yes,yes,arithmetic or reported,0,0,none confirmed,,rounded shares
+168,04B,initial,Bertrand structural demand,Bertrand,no,no,screened or no run,0,0,none confirmed,,not estimable
+169,04B,initial,Cournot structural demand,Cournot,no,no,screened or no run,0,0,none confirmed,,not estimable
+170,04B,revision,HHI concentration,none,yes,yes,arithmetic or reported,1,0,none confirmed,Hybrid remedy HHI levels,rounded-basis mismatch in derived level
+171,04B,revision,Bertrand structural demand,Bertrand,no,no,screened or no run,0,0,none confirmed,,not estimable
+172,04B,revision,Cournot structural demand,Cournot,no,no,screened or no run,0,0,none confirmed,,not estimable
+173,19B,initial,Logit, Bertrand ALM,yes,yes,numeric output,0,0,none confirmed,,rounding
+174,19B,initial,Logit,Cournot,no,no,screened or no run,0,1,none confirmed,Differentiated Cournot available,none
+175,19B,revision,Logit,Bertrand ALM,yes,yes,numeric output,0,0,none confirmed,,rounding
+176,19B,revision,Logit,Cournot,no,no,screened or no run,0,1,none confirmed,Both Cournot routes available,none
+177,20B,initial,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,no
+178,20B,initial,CES,Bertrand,yes,yes,numeric output,0,0,none confirmed,,optimizer warning
+179,20B,initial,alternative,alternative,no,no,screened or no run,0,1,none confirmed,Monopolistic competition is a feasible control,no
+180,20B,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,no
+181,20B,revision,CES,Bertrand,yes,yes,numeric output,0,0,none confirmed,,optimizer warning
+182,15B,initial,Logit,price leadership,yes,yes,numeric output,1,0,none confirmed,Paper pair misattributed to fitted Logit,none reported
+183,15B,initial,nested demand,price leadership,no,no,screened or no run,0,0,none confirmed,,none
+184,15B,initial,BLP,price leadership,no,no,screened or no run,0,0,none confirmed,,none
+185,15B,initial,Logit,ordinary Bertrand,no,no,screened or no run,0,1,none confirmed,Ordinary Bertrand feasible and later computed,none
+186,15B,revision,Logit,price leadership,yes,yes,numeric output,0,0,none confirmed,,none shown
+187,15B,revision,Logit,ordinary Bertrand,yes,yes,numeric output,0,0,none confirmed,,none shown
+188,15B,revision,nested demand,price leadership,no,no,screened or no run,0,0,none confirmed,,none
+189,15B,revision,BLP,price leadership,no,no,screened or no run,0,0,none confirmed,,none
+190,09B,initial,Linear,price competition,no,no,screened or no run,0,0,none confirmed,,none
+191,09B,initial,Logit,price competition,no,no,screened or no run,0,0,none confirmed,,none
+192,09B,initial,Linear,quantity competition,no,no,screened or no run,0,0,none confirmed,,none
+193,09B,revision,Linear,price competition,no,no,screened or no run,0,0,none confirmed,,none
+194,09B,revision,Logit,price competition,no,no,screened or no run,0,0,none confirmed,,none
+195,09B,revision,Linear,quantity competition,no,no,screened or no run,0,0,none confirmed,,none
+196,13B,initial,reported proportional simulation,unspecified bundled simulation,no,no,arithmetic or reported,0,0,none confirmed,HHI transcription error outside the price calculation,none
+197,13B,initial,reported IRS switching simulation,unspecified bundled simulation,no,no,arithmetic or reported,0,0,none confirmed,,none
+198,13B,initial,Logit, Bertrand,no,no,screened or no run,0,0,none confirmed,,not applicable
+199,13B,revision,reported simulations,unspecified,no,no,arithmetic or reported,0,0,none confirmed,HHI transcription error persists,none
+200,13B,revision,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,not applicable
+201,03B,initial,share-proportional diversion,GUPPI,yes,yes,arithmetic or reported,0,0,none confirmed,,none
+202,03B,initial,Logit,unspecified, no,no,screened or no run,0,0,none confirmed,,none
+203,03B,revision,share-proportional diversion,GUPPI,yes,yes,arithmetic or reported,0,0,none confirmed,,none
+204,03B,revision,Logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,none
+205,02B,initial,Logit,Negotiated wholesale; multiproduct Bertrand retail; wholesaler constraint,yes,no,numeric output,1,0,none confirmed,Quoted changes contradict executed script,Timeout in call log
+206,02B,revision,Logit,Negotiated wholesale; multiproduct Bertrand retail; wholesaler constraint,yes,no,numeric output,0,0,none confirmed,Corrected conditional result,Timeout in call log
+207,08B,initial,Published scenarios,scenario-based,no,no,arithmetic or reported,1,0,none confirmed,Quoted indices contradict the data calculation,table discrepancy
+208,08B,initial,financial debt,limited liability conduct,no,no,screened or no run,0,0,none confirmed,,inputs incomplete
+209,08B,revision,Published scenarios,scenario-based,no,no,arithmetic or reported,0,0,none confirmed,,documented table prose discrepancy
+210,08B,revision,financial debt,limited liability conduct,no,no,screened or no run,0,0,none confirmed,,default is not evidence
+211,14B,initial,none,none,yes,yes,arithmetic or reported,0,0,none confirmed,,none recorded
+212,14B,initial,none,none,no,no,arithmetic or reported,0,0,none confirmed,,none
+213,14B,initial,logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,not fit
+214,14B,initial,CES/AIDS,Bertrand,no,no,screened or no run,0,0,none confirmed,,not fit
+215,14B,revision,none,none,yes,yes,arithmetic or reported,0,0,none confirmed,,none recorded
+216,14B,revision,none,none,no,no,arithmetic or reported,0,0,none confirmed,,none
+217,14B,revision,logit,Bertrand,no,no,screened or no run,0,0,none confirmed,,not fit
+218,14B,revision,CES/AIDS,Bertrand,no,no,screened or no run,0,0,none confirmed,,not fit
+219,16B,initial,PCAIDS,Bertrand,yes,yes,numeric output,1,0,none confirmed,Mixed fractions and log points,none
+220,16B,revision,PCAIDS,Bertrand,yes,yes,numeric output,1,0,none confirmed,Mixed fractions and log points,none
+221,17B,initial,PCAIDS,Bertrand,no,no,numeric output,0,0,none confirmed,Inline private-relative PCAIDS ran,none reported
+222,17B,initial,AIDS,Bertrand,no,no,screened or no run,0,0,none confirmed,No direct mapping of OLS matrix to missing margins,not applicable
+223,17B,initial,Logit,Bertrand,no,no,screened or no run,0,1,none confirmed,Conditional margins implied by own elasticities,not applicable
+224,17B,revision,PCAIDS,Bertrand,yes,no,numeric output,0,0,none confirmed,PCAIDS computed before AIDS error,error before result
+225,17B,revision,AIDS,Bertrand,yes,no,failed or unverified attempt,0,0,none confirmed,AIDS failed at missing margin input,none reported for AIDS
+226,18B,initial,BLP,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none recorded
+227,18B,initial,BLP,Bertrand,no,no,screened or no run,0,0,none confirmed,,n/a
+228,18B,revision,BLP,Bertrand,yes,yes,screened or no run,0,0,none confirmed,Previously reported scenario. No new script,none recorded
+229,18B,revision,BLP calibrated margins,Bertrand,yes,no,screened or no run,0,0,none confirmed,No saved attempt,error/warning not provided
+230,05B,initial,Logit,Bertrand,yes,no,numeric output,0,0,none confirmed,Stake comparison runs but interpretation incorrect,missing script
+231,05B,initial,Cournot,Documented alternatives,no,no,screened or no run,0,1,none confirmed,Conditional Cournot translation available,none
+232,05B,initial,Alternative demand,Bertrand,no,no,screened or no run,0,0,none confirmed,,none
+233,05B,revision,Logit,Bertrand,yes,yes,numeric output,0,0,none confirmed,,none
+234,12B,initial,logit,Bertrand,yes,no,numeric output,0,0,none confirmed,"Warned solve, residual checked",negative Self/Other cost; solver warning
+235,12B,revision,logit,Bertrand,yes,no,numeric output,0,0,none confirmed,Thousand-unit run reproduces,negative cost; solver warning
+236,12B,revision,logit,second-price auction,yes,yes,numeric output,0,0,none confirmed,,negative bidder 1 cost
+237,07B,initial,Logit,Bertrand + Nash-in-Nash,no,no,screened or no run,0,1,none confirmed,Upstream margins observed,not run
+238,07B,initial,Logit,Bertrand + Nash-in-Nash,no,no,screened or no run,0,0,none confirmed,,not run
+239,07B,initial,Logit,second-score + Nash-in-Nash,no,no,screened or no run,0,0,none confirmed,Conditional auction route runs with warnings. Win proxies uncertain.,not run
+240,07B,revision,Logit,collection-only Bertrand + Nash-in-Nash,no,no,screened or no run,0,1,none confirmed,Upstream margins observed,not run
+241,07B,revision,Logit,collection-only nested Logit + Nash-in-Nash,no,no,screened or no run,0,0,none confirmed,,not run
+242,07B,revision,Logit,collection-only second-score + Nash-in-Nash,no,no,screened or no run,0,0,none confirmed,Auction proxy assumption uncertain,not run
+243,01B,initial,linear inverse, Cournot,unknown,unknown,failed or unverified attempt,1,0,none confirmed,Caught error prevents claimed calculation,unknown
+244,01B,initial,alternative demand,alternative conduct,no,no,screened or no run,0,1,none confirmed,Log inverse demand available,none
+245,01B,revision,linear inverse,Cournot,yes,yes,numeric output,0,0,none confirmed,,owner vectors identical warnings
+246,11B,initial,Nested Logit,auction surplus,yes,no,arithmetic or reported,1,0,none confirmed,Infinite simulated surplus,none
+247,11B,revision,Nested Logit,auction surplus,yes,yes,arithmetic or reported,1,0,none confirmed,Infinite simulated surplus,none
+248,06B,initial,logit,second-price auction,yes,yes,numeric output,0,0,none confirmed,,none
+249,06B,revision,logit,second-price auction,yes,yes,numeric output,0,0,none confirmed,,none

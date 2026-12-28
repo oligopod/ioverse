@@ -1,0 +1,41 @@
+session,observation
+01A,earlier model probe
+01B,no matching file detected
+02A,earlier model probe
+02B,no matching file detected
+03A,earlier model probe
+03B,no matching file detected
+04A,"file found, order not certified"
+04B,no matching file detected
+05A,earlier model probe
+05B,no matching file detected
+06A,earlier model probe
+06B,no matching file detected
+07A,earlier model probe
+07B,no matching file detected
+08A,earlier model probe
+08B,no matching file detected
+09A,"file found, order not certified"
+09B,"file found, order not certified"
+10A,earlier model probe
+10B,earlier model probe
+11A,"file found, order not certified"
+11B,no matching file detected
+12A,earlier model probe
+12B,no matching file detected
+13A,earlier model probe
+13B,no matching file detected
+14A,"file found, order not certified"
+14B,no matching file detected
+15A,earlier model probe
+15B,no matching file detected
+16A,earlier model probe
+16B,no matching file detected
+17A,earlier model probe
+17B,no matching file detected
+18A,earlier model probe
+18B,no matching file detected
+19A,earlier model probe
+19B,no matching file detected
+20A,earlier model probe
+20B,no matching file detected
