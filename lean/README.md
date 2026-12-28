@@ -1,8 +1,9 @@
 # Economic results verified in Lean
 
-This guide groups the proofs into **33 economic results and four statistical
-derivations**. Each result appears under its main package, even when other
-packages use it. The [audit](Audit.lean) counts 147 named theorems, including
+The package sections cover **33 economic results and four statistical
+derivations**. [Ten extensions](#ten-extensions) examine nine economic
+questions and one statistical transformation in more depth.
+The [audit](Audit.lean) counts 179 named theorems, including
 intermediate steps, special cases and shared algebra.
 
 [antitrust](#antitrust) · [vertical](#vertical) · [coordination](#coordination) ·
@@ -162,6 +163,30 @@ of harm exceeds $F/(F+N)$. The package clears ties.
 The interface delegates economic calculations to the underlying packages.
 The results above apply to the corresponding models. The Lean audit does
 not cover interface behavior.
+
+## Ten extensions
+
+These results strengthen or delimit earlier claims. Each linked guide gives
+the assumptions, the package calculation and a worked example. The R checks
+exercise specific cases. Lean checks the stated mathematical implications.
+
+| Package | Question and worked example | Representative proof | R check |
+| --- | --- | --- | --- |
+| antitrust | [How do markdowns and supplier compensation work when a payment crosses zero?](InputWelfare.md#signed-input-payments) | [Input markdown](Ioverse/InputWelfare.lean#L31) | [Rates and supplier welfare](../ci/check-input-welfare.R) |
+| antitrust | [Can changing multiple Logit or CES prices together raise profit?](Optimality.md#simultaneous-price-changes) | [Portfolio comparison](Ioverse/Optimality.lean#L23) | [Joint deviations](../ci/check-optimality.R) |
+| antitrust | [How does heterogeneity affect price responses and compensation?](InputWelfare.md#heterogeneous-logit) | [Draw aggregation](Ioverse/InputWelfare.lean#L48) | [Share derivatives and compensation](../ci/check-input-welfare.R) |
+| antitrust | [What score distribution gives the portfolio rent?](ScoreDistributions.md#from-maxima-to-rent) | [Maximum and rent](Ioverse/ScoreDistributions.lean#L49) | [Logit and CES integrals](../ci/check-score-distributions.R) |
+| antitrust | [Can expected rent differ by winning bid in a nested auction?](ScoreDistributions.md#nested-diversion-and-portfolio-payments) | [Total payment](Ioverse/ScoreDistributions.lean#L123) | [Joint and conditional payments](../ci/check-score-distributions.R) |
+| antitrust | [When does a capacity check bound gains from a large quantity change?](Optimality.md#plant-capacity-and-follower-responses) | [Plant profit](Ioverse/Optimality.lean#L101) | [Reallocation and leadership](../ci/check-optimality.R) |
+| antitrust | [When can welfare changes be added across steps?](InputWelfare.md#sequential-compensation) | [CES rebasing](Ioverse/InputWelfare.lean#L112) | [Paths and endpoints](../ci/check-input-welfare.R) |
+| vertical | [Which transfers cancel after a change in control?](VerticalControl.md#control-across-both-tiers) | [Linked stakes](Ioverse/VerticalControl.lean#L13) | [Portfolio derivatives](../ci/check-vertical-control.R) |
+| vertical | [When is an agreement feasible and how do prices respond to cost changes?](VerticalControl.md#disagreement-and-participation) | [Participation](Ioverse/VerticalControl.lean#L91) and [pass-through](Ioverse/VerticalControl.lean#L121) | [Removal gains and cost shocks](../ci/check-vertical-control.R) |
+| antitrustBayes | [How does the share density change with any number of products?](ShareVolume.md) | [Helmert volume](Ioverse/ShareVolume.lean#L63) | [Free-share derivatives](../ci/check-share-volume.R) |
+
+A [capacity counterexample](Optimality.md#when-a-local-check-can-pass)
+shows why a passing local diagnostic can miss a profitable deviation.
+The [nested auction example](ScoreDistributions.md#independent-numerical-checks)
+shows why a correct portfolio payment can conceal bid-level differences.
 
 ## Stackelberg quantity competition
 
