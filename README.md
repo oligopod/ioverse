@@ -85,6 +85,8 @@ derivation, proof, implementation, numerical check and worked example.
 
 ### Further reading and maintainer workflows
 
+- [Six independent case checks](experiments/case-replication/README.md) reproduce
+  merger estimates and show which assumptions change their magnitude or sign.
 - The [40-session merger field study](experiments/field-study/report.md)
   examines how AI analysts answered questions about 20 cases using the
   December 2026 package versions. Its [replication guide](experiments/field-study/README.md)
