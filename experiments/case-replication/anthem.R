@@ -63,4 +63,24 @@ stopifnot(max(abs(win - s[1:2])) < 1e-6, max(abs(runner - diversion(theta))) < 2
           d$dollarMargin[1] == 24.5)
 message(sprintf("Anthem rent at printed scale: $%.2f per auction, $%.2f per win",
                 unconditional, conditional))
+
+# A change in scale holds beta * eta fixed. Compare the printed parameters,
+# a margin conditional on winning and the same dollar target per auction.
+scale_case <- function(b) {
+  location <- eta * (beta / b)
+  stopifnot(max(abs(location*b - eta*beta)) < 1e-12)
+  gross <- function(j) log(sum(exp(b * location[j] / theta))^theta + exp(b * location[3]))
+  pre <- (gross(1:2) - c(gross(2), gross(1))) / b
+  post <- (gross(1:2) - b*location[3]) / b
+  c(per_auction = pre[1], per_win = pre[1]/win[1], beta = b, gain_pct = 100*(post/sum(pre)-1),
+    gain_usd_per_auction = post-sum(pre))
+}
+target <- d$dollarMargin[1]
+scales <- rbind(printed = scale_case(beta),
+                per_win = scale_case(beta * conditional/target),
+                per_auction = scale_case(beta * unconditional/target))
+stopifnot(abs(scales[2, "per_win"]-target) < 1e-8,
+          abs(scales[3, "per_auction"]-target) < 1e-8,
+          max(abs(scales[, "gain_pct"] - results$profit_gain_pct[2])) < .001)
+print(scales)
 check_case(results, "anthem", 1e-7)

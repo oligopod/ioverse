@@ -11,10 +11,58 @@ margins. The bundled [input rows](https://github.com/oligopod/vertical/blob/f0bf
 match Table 2. Section 4.2 reports −2.8% disposal, +12% collection and
 about $16 million in annual consumer harm. The bundled reconstruction yields
 −3.18%, +13.26% and $15.60 million ($26.98 per ton times 578,000 tons).
-The exact source of the differences remains unresolved. The model fits
+The bundled model fits
 Santek's external disposal margin at $22.83 per ton against a $20 target
 with the buyer weight at its 0.99 upper bound. A precise equilibrium
 solution can coexist with a material calibration miss.
+
+## Why the figures differ
+
+The [May 2022 analysis](https://github.com/luciu5/beyond/blob/96b135c58c9f01aa91dcc8de0987917f3e4f1b5b/code/TrashSims.R) and [archived inputs](https://github.com/luciu5/beyond/blob/567d38e2191d63703ecde3e8345004c70fb1b35f/trash/paired_data_4_22.csv)
+recover the three rounded headline figures. The independent calculation
+at the end of [republic.R](republic.R) uses the nine active routes,
+normalizes the reported share column, and scales welfare by 579,110 tons.
+It infers demand from Republic's $44.09 collection margin and sets the
+buyer weight against Santek to 1 at the boundary. The unconstrained
+implied weight exceeds 1. The corresponding Waste Connections buyer
+weight is 0.73173. The earlier analysis retains different internal
+and external Santek disposal costs.
+
+| Calculation | Disposal | Collection | Annual consumer harm |
+|---|---:|---:|---:|
+| Historical Bertrand specification | −2.772% | +12.460% | $15.598m |
+| Substitute only Table 2 collection prices | −2.772% | +13.264% | $15.598m |
+| Use all Table 2 inputs, allow a buyer weight of 1 | −2.964% | +13.277% | $15.604m |
+| Cap the buyer weight at 0.99, holding demand scale fixed | −3.176% | +13.259% | $15.598m |
+| Recalibrate jointly from bundled Table 2 inputs | −3.176% | +13.257% | $15.596m |
+
+The [November table code](https://github.com/luciu5/beyond/blob/567d38e2191d63703ecde3e8345004c70fb1b35f/code/TrashSims.R#L383-L405)
+prints the second-score collection price column. The [merger call](https://github.com/luciu5/beyond/blob/567d38e2191d63703ecde3e8345004c70fb1b35f/code/TrashSims.R#L289-L304)
+uses the Bertrand column. For example, Table 2 reports $134 for
+Santek self-supply, against about $140 in the earlier Bertrand run.
+The second row changes the initial retail price vector, adjusting costs
+and utility intercepts to preserve initial margins and shares. This
+leaves the equilibrium dollar changes intact but changes the percentage
+denominator and the effect of the changing sales mix. It explains about
+0.80 percentage points of the collection gap. For disposal, changing to the other Table 2 inputs accounts for −0.193
+percentage points and imposing the 0.99 bound for another −0.211.
+The final joint refit moves the disposal estimate by less than 0.001
+percentage point. This decomposition depends on the order of the changes.
+
+We replayed the May full-merger calculation with [antitrust 0.99.26](https://github.com/oligopod/antitrust/tree/681a1794e996a411cd71b1f41fdb5b6943c07e48)
+and checked the unrounded output against the independent solution.
+This demonstrates a reproducible specification. The exact software vintage used for publication remains unknown.
+The later script also resets Santek's internal disposal cost to its
+external cost and uses volume shares. Its joint optimizer reported
+abnormal termination on replay. We exclude that run from the benchmarks.
+
+**Producer surplus warrants a qualification.** The replay gives
+$1.437m upstream and $11.693m downstream, totaling $13.130m. The old
+[summary](https://github.com/oligopod/antitrust/blob/681a1794e996a411cd71b1f41fdb5b6943c07e48/R/SummaryMethods.R#L320-L341)
+displays the downstream component as $12m. Adding those displayed
+components gives approximately $13.4m, as in the paper. This is a
+possible rounding explanation. We have no record of how the authors
+formed the reported sum. The unrounded replay implies $2.468m net harm.
 
 ## What changes hands?
 

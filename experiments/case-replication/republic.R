@@ -119,3 +119,81 @@ run <- function(outside, margin) {
 }
 results <- rbind(run(0, 44), run(0.1, 44), run(0, 33), run(0, 34), run(0, 55))
 check_case(results, "republic", tolerance = 1e-5)
+
+# The May 2022 script uses normalized reported shares and imputed Bertrand
+# collection prices. Recover the equilibrium independently of the old S4 API.
+historical <- function(bundled = FALSE, bound = 1) {
+  supplier <- c("Republic", rep(c("Santek", "WasteConn"), each = 4))
+  collector <- c("Republic", "Republic", "Santek", "WM-ADS", "Regional",
+                 "Republic", "WasteConn", "WM-ADS", "Regional")
+  stopifnot(all(u == supplier), all(v == collector))
+  mass <- c(284, 59, 376, 53, 53, 33, 83, 30, 30)
+  s <- mass / sum(mass)
+  tons <- sum(c(164728, 34008, 217727, 30492, 30492, 19289, 47786, 17294, 17294))
+  cd <- c(93.02, 93.02, 73.77, 148.12, 148.12, 93.02, 62.61, 148.12, 148.12)
+  price <- c(96, rep(36.41, 4), rep(25, 4))
+  w0 <- ifelse(external, price, .44 * price)
+  t <- 44.09 * (1 - sum(s[v == "Republic"]))
+  # A negative unconstrained premium sets the buyer weight to its upper
+  # bound of one. Recover the other supplier's odds from its external margin.
+  target <- ifelse(external, .56 * price, 0)
+  if (bundled) {
+    s <- d$volume / sum(d$volume)
+    tons <- sum(d$volume) * 1000
+    t <- 44 * (1 - sum(s[v == "Republic"]))
+    w0 <- w
+    target <- d$disposalMargin
+  }
+  h <- profits(s, u, v, t, target, observed = TRUE)
+  premium <- pmax(target - h$up, t*(1/bound-1))
+  if (!bundled) stopifnot(premium[2] == 0, abs(t/(t+premium[6]) - .731731) < 2e-6)
+  markups <- function(q, up, down) {
+    h <- profits(q, up, down, t, premium)
+    list(up = ifelse(up == down, 0, premium + h$up), down = t + h$down)
+  }
+  m <- markups(s, u, v)
+  cu <- w0 - m$up
+  p0 <- cd + w0 + m$down
+  merged <- function(x) ifelse(x == "Santek", "Republic", x)
+  solve_prices <- function(initial) {
+    volume <- function(p) s * exp((initial - p)/t)
+    q <- function(p) volume(p)/sum(volume(p))
+    # Hold fitted margins fixed when substituting a different baseline price.
+    residual <- function(p) {
+      z <- markups(q(p), merged(u), merged(v))
+      p - initial - (z$up - m$up) - (z$down - m$down)
+    }
+    post <- nleqslv::nleqslv(initial, residual, control = list(ftol = 1e-10))
+    stopifnot(max(abs(post$fvec)) < 1e-7)
+    p1 <- post$x
+    q1 <- q(p1)
+    z <- markups(q1, merged(u), merged(v))
+    benefit <- function(x, y) tons * sum(q1*y-s*x) / 1e6
+    c(disposal = 100*(sum(q1*(cu+z$up))/sum(s*w0)-1),
+      collection = 100*(sum(q1*p1)/sum(s*initial)-1),
+      harm = -t * log(sum(volume(p1))) * tons / 1e6,
+      upstream = benefit(m$up, z$up), downstream = benefit(m$down, z$down))
+  }
+  if (bundled) return(solve_prices(p))
+  ans <- rbind(bertrand = solve_prices(p0), printed_prices = solve_prices(p))
+  print(ans)
+  ans
+}
+archive <- historical()
+# Compare with the archived simulation run before rounding. Its numerical
+# optimizer differs slightly from the direct inversion above.
+stopifnot(max(abs(archive[1, ] - c(-2.771589, 12.46004, 15.597700, 1.437056, 11.693100))) < 1e-4,
+          max(abs(archive[1, -2] - archive[2, -2])) < 1e-6,
+          abs(archive[2, "collection"] - 13.26367) < 1e-4)
+benefits <- archive[1, c("upstream", "downstream")]
+# The old summary prints components separately, e.g. 1437056 and 1.2e+07.
+stopifnot(round(sum(benefits), 2) == 13.13,
+          round(benefits[1] + signif(benefits[2], 2), 1) == 13.4)
+
+# Move to the other Table 2 inputs, then apply the .99 bound at fixed
+# demand scale. The last step to results[1, ] is joint refitting.
+bridge <- rbind(rounded = historical(TRUE), capped = historical(TRUE, .99))
+stopifnot(max(abs(bridge[, "disposal"] - c(-2.964499, -3.175633))) < 1e-5,
+          max(abs(bridge[, "collection"] - c(13.277108, 13.259168))) < 1e-5,
+          max(abs(bridge[, "harm"] - c(15.604135, 15.598410))) < 1e-5)
+print(bridge)

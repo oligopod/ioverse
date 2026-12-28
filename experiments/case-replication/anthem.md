@@ -18,3 +18,21 @@ Under that interpretation no common θ in (0, 1] fits both targets even allowing
 With bidder 1 mapped to Anthem by the reported shares, footnote 5 labels the 61% event as bidder 2 beating bidder 3 when 1 wins. The printed locations and scale instead give 61% for **1 beating 3 when 2 wins**, consistent with the text's direction. They imply 38.34% for the labeled event.
 
 Using those same parameters in equation (4) gives Anthem $19.50 per auction or $50.00 conditional on winning. Neither recovers the illustrative $24.50. The script keeps the reported inputs intact and checks both calculations. A dollar harm estimate needs a reconciled scale. The [bundled observations](https://github.com/oligopod/antitrust/blob/0d5f77454258299b0b39655f3b94c00be1514b2b/man/anthemCigna.Rd) provide only one illustrative margin, insufficient for the package's two-margin calibration.
+
+## What changes if the dollar target is enforced?
+
+Hold θ and each product βη fixed, rescaling the locations inversely
+with β. This preserves all win and replacement probabilities and the
+45.93% profit gain. Every dollar rent scales with 1/β.
+
+| Interpretation | β | Anthem per auction | Anthem per win | Merging bidders’ gain per auction |
+|---|---:|---:|---:|---:|
+| Printed parameters | 0.0201346 | $19.50 | $50.00 | $10.83 |
+| Target $24.50 per win | 0.0410927 | $9.55 | $24.50 | $5.31 |
+| Target $24.50 per auction | 0.0160255 | $24.50 | $62.82 | $13.61 |
+
+The middle row follows the bundled per-win definition. The last row
+tests the alternative convention in equation (4). Neither interpretation
+yields the printed β. Location normalization alone cannot change a
+winning gap. The dollar difference requires a different scale or target.
+The calculations do not establish which input the authors intended.
