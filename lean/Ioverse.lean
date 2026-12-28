@@ -16,3 +16,6 @@ import Ioverse.Network
 import Ioverse.Welfare
 import Ioverse.Cournot
 import Ioverse.Productivity
+import Ioverse.Optimality
+import Ioverse.ScoreDistributions
+import Ioverse.VerticalControl
