@@ -81,8 +81,8 @@ bid. The outside share rises from $o/t$ to $o/(tr)$. These gains sum
 to $F$ including the outside option. The withdrawal calculation prices
 the next best offer. A merger alone at fixed costs leaves all bids active.
 
-The [price method](https://github.com/oligopod/antitrust/blob/bd9397cafdcda9a10615737699e213ffeaddde50/R/PricesMethods.R#L521-L546)
-assigns the common firm rent $m$ to each bid with cost $c_i$.
+The [historical price method](https://github.com/oligopod/antitrust/blob/bd9397cafdcda9a10615737699e213ffeaddde50/R/PricesMethods.R#L521-L546)
+in antitrust 1.0.1.9021 assigns the common firm rent $m$ to each bid with cost $c_i$.
 `score_portfolio_payment` verifies the resulting ex ante payment
 
 $$
@@ -91,7 +91,23 @@ $$
 
 This identifies the aggregate. In a portfolio spanning different nests,
 conditioning on the specific winning bid can change the expected gap.
-The common allocation requires additional justification for that use.
+From 1.0.1.9022 the [nested margin calculation](https://github.com/oligopod/antitrust/blob/822c2a0809f6775a4b5fd6beade7f6decab824c8/R/MarginsMethods.R#L651)
+uses the expected gap conditional on each winning bid for disjoint supplier
+portfolios. Reducing every score in the supplier's portfolio by the same
+amount $y$ leaves their internal ordering intact. Bid $i$ still wins
+exactly when it originally won by more than $y$ over the best independent
+offer, up to ties of probability zero. Integrating its win probability
+over $y\ge 0$ and dividing by $s_i$ gives $m_i$. Thus
+$\sum_{i\in P}s_i m_i=F m$ at fixed score primitives. This conditional
+step is checked numerically. The Lean identity concerns the aggregate.
+
+Recalibrate from the original moments when a baseline supplier spans
+several nests. Re-estimation can change the primitives themselves.
+Ownership weights that do not define disjoint portfolios retain the
+historical approximation with a warning. For the non-bidding side,
+[nested compensation](https://github.com/oligopod/antitrust/blob/822c2a0809f6775a4b5fd6beade7f6decab824c8/R/CVMethods.R#L339)
+is the loss in expected best score plus the change in expected rents.
+Both terms can move when bids exit or costs change.
 
 ## CES log premium
 

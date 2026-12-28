@@ -115,8 +115,8 @@ a leader with capacity 7. The follower supplies
 $\min(3.25,(12-L)/2)$. The two pieces meet at $L=5.5$.
 At $L=6$ the follower is unconstrained and the leader earns 18.
 At $L=4.375$ the follower is constrained and the leader earns 19.140625.
-The [local equilibrium checks](https://github.com/oligopod/antitrust/blob/bd9397cafdcda9a10615737699e213ffeaddde50/R/Equilibrium.R#L164-L185)
-pass at the first candidate in the linked revision. Applying the same
+The [original local equilibrium checks](https://github.com/oligopod/antitrust/blob/bd9397cafdcda9a10615737699e213ffeaddde50/R/Equilibrium.R#L164-L185)
+pass at the first candidate in antitrust 1.0.1.9021. Applying the same
 affine slope across the threshold would miss the gain of 1.140625.
 
 ```r
@@ -131,5 +131,20 @@ profit <- function(L) (12-L-pmin(3.25,(12-L)/2))*L
 profit(c(6,4.375))
 ```
 
-For this application compare profits at each feasible branch optimum,
-the threshold and the endpoints before treating a candidate as optimal.
+Starting with antitrust 1.0.1.9022, the [single-market solver](https://github.com/oligopod/antitrust/blob/822c2a0809f6775a4b5fd6beade7f6decab824c8/R/QuantitySolver.R#L70)
+selects the second candidate. For inverse demand $p=a-bQ$, $b>0$, and
+marginal cost $c_i+d_i q_i$, $d_i\ge 0$, follower $i$ supplies
+$\min(K_i,\max(0,(p-c_i)/(b+d_i)))$. Subtracting all follower quantities
+from $(a-p)/b$ gives the leader commitment that induces price $p$.
+This relation is strictly decreasing and piecewise affine. The solver
+checks the feasible optimum of each quadratic profit segment including
+its endpoints. The `leader_deviation` diagnostic compares attainable
+profit to the profit at the stored commitment with followers reoptimized.
+
+This comparison covers one active leader and independent followers
+in one linear market with built-in constant or increasing linear marginal
+costs. Input markets with constant marginal values can reverse prices and
+values. With shared ownership, multiple leaders, custom costs or joint
+capacity across markets, continue to check feasible deviations separately.
+The Lean proof above applies within each affine segment. The R checks
+exercise selection between segments.

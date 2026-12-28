@@ -68,3 +68,25 @@ y <- seq(0,4,length.out = 101)
 near(leader(4)-leader(y), (4-y)^2/3 + (4/3)*(4-y))
 stopifnot(all(leader(y) <= leader(4)))
 message("Cournot reallocation and Stackelberg capacity deviations passed")
+
+# Historical local optimum vs. the best of both capacity regimes. Compare
+# with a direct maximization on either side of the follower threshold.
+fit <- calibrate("linear", "stackelberg", prices = 5, quantities = matrix(c(6,3)),
+    margins = matrix(.6,2,1), cost = rep("constant",2), ownerPre = LETTERS[1:2],
+    isLeaderPre = matrix(c(TRUE,FALSE)))
+game <- simulate(fit, counterfactual(capacity = c(7,3.25)))
+profit <- function(L) (12-L-pmin(3.25,(12-L)/2))*L
+branches <- lapply(list(c(0,5.5), c(5.5,7)), function(bounds)
+  optimize(profit, bounds, maximum = TRUE, tol = 1e-9))
+near(vapply(branches, function(b) b$objective, numeric(1)), c(19.140625,18))
+if (packageVersion("antitrust") >= "1.0.1.9022") {
+  near(game@quantityPost, c(branches[[1]]$maximum, 3.25))
+  stopifnot(all(checkEquilibrium(game)$status == "pass"))
+  game@quantityPost[] <- c(6,3)
+  game@pricePost[] <- 5
+  checks <- subset(checkEquilibrium(game), stage == "post")
+  stopifnot(identical(checks$check[checks$status == "fail"], "leader_deviation"))
+} else {
+  near(game@quantityPost, c(branches[[2]]$maximum, 3))
+  message("Historical solver reproduced the local optimum")
+}

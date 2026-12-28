@@ -57,7 +57,6 @@ check_scores <- function(sigma, held) {
 
   rent <- gap(firm)
   close(rent, -log(r) / a, 1e-10)
-  close(calcMargins(fit, FALSE)[firm], rep(rent / win, sum(firm)))
   close(sum(calcMargins(fit, FALSE, exAnte = TRUE)[firm]), rent)
   # A separate calculation conditions on which bid wins. A completely
   # controlled nest has B_g = exp(-a*y/sigma), so simplify its numerator
@@ -72,6 +71,12 @@ check_scores <- function(sigma, held) {
     integrate(survival, 0, Inf, rel.tol = 1e-10)$value
   }, numeric(1))
   close(sum(s[firm] * by_bid), rent, 1e-10)
+  # The historical version allocated total rent uniformly. Both versions
+  # must recover the portfolio total from the independent CDF integral.
+  conditional <- if (packageVersion("antitrust") >= "1.0.1.9022") by_bid else
+    rep(rent / win, sum(firm))
+  close(calcMargins(fit, FALSE)[firm], conditional)
+  close(calcPrices(fit, FALSE)[firm], (p - margins)[firm] + conditional)
   if (sigma == 1) close(by_bid, rep(rent / win, sum(firm)), 1e-10)
   else stopifnot(diff(range(by_bid)) > .01)
   cat("Bid-specific conditional rents", paste(round(by_bid, 6), collapse = ", "), "\n")
