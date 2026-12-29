@@ -6,7 +6,7 @@ near <- function(x, y, tol = 1e-8) {
 }
 
 # Selection versus repricing. Product A's owner takes on additional debt.
-# With uniform participation, both truncated moments have closed forms.
+# Baseline participation is uniform. Repricing changes its distribution.
 local({
   fit <- antitrust::calibrate_model(financial::model_spec("debt"),
     prices = rep(10, 3), shares = c(.3, .3, .4), margins = c(.5, NA, NA),
@@ -27,7 +27,20 @@ local({
     adjusted <- antitrust::calcShares(model, pre)[i]
     a <- debt / ((p - model@mcPre[i]) * inside)
     stopifnot(a > 0, a < 1)
-    near(adjusted, inside * (2 / 3) * (1 - a^3) / (1 - a^2))
+    if (pre || identical(model@pricePost, model@pricePre)) {
+      expected <- (2 / 3) * (1 - a^3) / (1 - a^2)
+    } else {
+      # With fixed outside utility, the inside odds scale by rho.
+      # Differentiate the inverse map to get the repriced density.
+      base <- antitrust::calcShares(model, TRUE, insideOnly = TRUE)
+      delta <- model@pricePost - model@pricePre
+      rho <- sum(base * exp(model@slopes$alpha * delta))
+      density <- function(x) rho / (rho + (1 - rho) * x)^2
+      moment <- function(k) integrate(function(x) x^k * density(x),
+                                      a, 1, rel.tol = 1e-10)$value
+      expected <- moment(2) / moment(1)
+    }
+    near(adjusted, inside * expected)
     c(price = unname(p), conditional = unname(inside), adjusted = unname(adjusted))
   }
   out <- rbind(original = measure(m, TRUE), fixed = measure(fixed, FALSE),
