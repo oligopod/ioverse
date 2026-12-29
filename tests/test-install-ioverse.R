@@ -85,6 +85,18 @@ local({
     !is.null(e$installed[[target]][['igraph']]),
     !is.null(e$installed[[target]][['cmdstanr']]))
 
+  # The Bayesian method must consume seed before calling the deterministic solver.
+  e <- fresh()
+  e$set_version('antitrust', '1.0.1.9031', visible)
+  e$set_version('coordination', minimum('coordination'), visible)
+  e$set_version('antitrustBayes', '0.3.0.9008', visible)
+  plan <- e$ioverse_install_plan('antitrustBayes', lib = target)
+  stopifnot(identical(plan$Package[plan$Action == 'install'], 'antitrustBayes'),
+            identical(plan$Library, c(visible, visible, target)))
+  e$set_version('antitrustBayes', '0.3.0.9009', visible)
+  plan <- e$ioverse_install_plan('antitrustBayes', lib = target)
+  stopifnot(all(plan$Action == 'keep'))
+
   # Compatible disks do not make an older/different loaded namespace current.
   for (mismatch in c('version','path')) {
     e <- fresh(); e$set_version('antitrust','99.0.0',visible)
