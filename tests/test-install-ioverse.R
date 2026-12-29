@@ -103,8 +103,10 @@ local({
 
   # Updating or reselecting a foreign dependency must not leave a stale DLL/code.
   for (mismatch in c('upgrade','path')) {
-    e <- fresh(); e$set_version('cmdstanr',if(mismatch=='upgrade') '0.8.0' else '0.9.0',visible)
-    e$namespaces$cmdstanr <- list(version=if(mismatch=='upgrade') '0.8.0' else '0.9.0',
+    e <- fresh()
+    version <- if (mismatch == 'upgrade') '0.9.0' else e$.iovrse_packages$antitrustBayes$cran[['cmdstanr']]
+    e$set_version('cmdstanr', version, visible)
+    e$namespaces$cmdstanr <- list(version=version,
       path=file.path(if(mismatch=='path') target else visible,'cmdstanr'))
     fails(e$install_iovrse('antitrustBayes',lib=target,quiet=TRUE,build_vignettes=FALSE),'Restart R')
     stopifnot(!length(e$calls))

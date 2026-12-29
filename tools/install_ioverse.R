@@ -2,7 +2,7 @@
 # CmdStan itself, compilers, Git checkouts and research environments are not
 # prerequisites for the supplied-state/deterministic examples.
 .iovrse_packages <- list(
-  antitrust = list(ref = "master", version = "1.0.1.9021", deps = character(),
+  antitrust = list(ref = "master", version = "1.0.1.9030", deps = character(),
     cran = c(Rdpack = "0", BB = "0", numDeriv = "0", nleqslv = "0", SQUAREM = "0")),
   coordination = list(ref = "main", version = "0.1.1.9006", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", numDeriv = "0")),
@@ -13,7 +13,7 @@
   financial = list(ref = "main", version = "0.2.0.9009", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", nloptr = "0", cubature = "0", numDeriv = "0", dplyr = "1.0.0")),
   antitrustBayes = list(ref = "main", version = "0.3.0.9006", deps = c("antitrust", "coordination"),
-    cran = c(Rdpack = "0", cmdstanr = "0.9.0", bridgesampling = "1.1.0", digest = "0", posterior = "0", loo = "2.5.0")),
+    cran = c(Rdpack = "0", cmdstanr = "1.0.0", bridgesampling = "1.1.0", digest = "0", posterior = "1.8.0", loo = "2.5.0")),
   competitiontoolbox = list(ref = "master", version = "0.9.1.9004", deps = c("antitrust", "trade", "vertical"),
     cran = c(shiny = "0", rhandsontable = "0", Rdpack = "0", bslib = "0", ggplot2 = "0")))
 
