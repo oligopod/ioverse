@@ -5,19 +5,29 @@ debt <- rep(.5, 3)
 fit <- financial::logit.debt(rep(10, 3), c(.3, .3, .4), rep(.5, 3),
   pre_owner, post_owner, debtPre = debt, density = "beta")
 shape <- fit@shareOutParm
+base_prices <- antitrust::calcPrices(fit, TRUE)
+base_inside <- antitrust::calcShares(fit, TRUE, insideOnly = TRUE)
 for (pre in c(TRUE, FALSE)) {
   owner <- if (pre) pre_owner else post_owner
   inside <- antitrust::calcShares(fit, pre, insideOnly = TRUE)
-  profit <- inside * (antitrust::calcPrices(fit, pre) - antitrust::calcMC(fit, pre))
+  prices <- antitrust::calcPrices(fit, pre)
+  # Hold outside utility fixed. The odds of participating scale by rho.
+  rho <- sum(base_inside * exp(fit@slopes$alpha * (prices - base_prices)))
+  debt <- if (pre) fit@debtPre else fit@debtPost
+  profit <- fit@mktSize * inside * (prices - antitrust::calcMC(fit, pre))
   adjusted <- antitrust::calcShares(fit, pre)
   for (firm in unique(owner)) {
     i <- owner == firm
     floor_share <- sum(debt[i]) / sum(profit[i])
     stopifnot(floor_share > 0, floor_share < 1)
-    # If U is Beta(a,b), 1-U is Beta(b,a).
+    # Integrate over baseline participation t, which has a Beta(b,a) law.
+    # Convert the current solvency cutoff back to the baseline scale.
     tilted <- function(lower) {
-      moment <- function(power) integrate(function(t)
-        t^power * dbeta(t, shape[2], shape[1]), lower, 1, rel.tol = 1e-10)$value
+      limit <- lower / (rho + (1 - rho) * lower)
+      moment <- function(power) integrate(function(t) {
+        current <- rho * t / (1 - t + rho * t)
+        current^power * dbeta(t, shape[2], shape[1])
+      }, limit, 1, rel.tol = 1e-10)$value
       moment(2) / moment(1)
     }
     expected <- tilted(floor_share)

@@ -6,7 +6,7 @@ continuous examples using independent numerical integration.
 
 ## How debt changes measured shares
 
-In [DebtEquilibrium.R](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/DebtEquilibrium.R),
+In [DebtEquilibrium.R](https://github.com/oligopod/financial/blob/0548ca5908e83f04334636f2c861b0ef3eb706e3/R/DebtEquilibrium.R),
 `.debt_survival_moments()` computes the two moments used by `calcShares()`.
 With positive conditional profit $p$, debt $d$, and outside share $u$,
 `solvent_cutoff` proves that $d \le p(1-u)$ exactly when $u \le 1-d/p$.
@@ -33,9 +33,9 @@ Beta moments at the fitted prices.
 
 Run [the two examples](../ci/check-inference-examples.R) from the repository
 root with `Rscript --vanilla ci/check-inference-examples.R`. The first fits a
-single market of size one using uniform participation and product A's
+single market of size one using uniform baseline participation and product A's
 observed margin. Each product has its own owner. A's debt increases from
-0.50 to 0.60 through the [named debt update](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/DebtCounterfactual.R).
+0.50 to 0.60 through the [named debt update](https://github.com/oligopod/financial/blob/0548ca5908e83f04334636f2c861b0ef3eb706e3/R/DebtCounterfactual.R).
 The script restores the original prices in a copy of the changed market,
 then compares `calcShares()` in all three states.
 
@@ -43,12 +43,20 @@ then compares `calcShares()` in all three states.
 | --- | ---: | ---: | ---: |
 | Original debt | 10.000 | 0.3000 | 0.2167 |
 | Higher debt at original prices | 10.000 | 0.3000 | 0.2229 |
-| Higher debt after repricing | 10.032 | 0.2985 | 0.2217 |
+| Higher debt after repricing | 10.032 | 0.2985 | 0.2216 |
 
 Conditional operating profit at the original price is $0.30(10-5)=1.5$.
 The minimum participation $a=d/p$ rises from $1/3$ to $0.4$. Integrating
 $t^2$ and $t$ on $[a,1]$ gives the benchmark
-$s\,2(1-a^3)/[3(1-a^2)]$ for each row using its own profit and share.
+$s\,2(1-a^3)/[3(1-a^2)]$ for the two fixed-price rows.
+
+After repricing, outside utility stays fixed. Let $s_j^0$ denote the baseline
+conditional shares and $\alpha$ the signed price coefficient. Inside odds
+scale by $\rho=\sum_j s_j^0\exp(\alpha\Delta p_j)$. Baseline participation
+$t$ becomes $x=\rho t/(1-t+\rho t)$. For uniform $t$, the density of $x$ is
+$\rho/[\rho+(1-\rho)x]^2$. The third row weights the first and second
+moments by this density above the new solvency cutoff.
+
 The first increase is pure selection. With prices free to adjust, A
 raises its price and loses conditional share, partly offsetting selection.
 Only the comparison between the first two rows follows from the ordering
