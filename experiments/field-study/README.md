@@ -1,6 +1,6 @@
 # Oligopod merger field study
 
-**22 of 40 Luna sessions passed the full task.** The central economic comparison was defensible in 28 sessions. Follow-ups repaired two failures and introduced one new failure. The [report](report.md) gives the two outcomes for every case. The [economic findings](findings.md) explain which mistakes changed conclusions and how to reproduce the bargaining defect.
+**22 of 40 Luna sessions passed the full task.** Luna (`gpt-6-luna`) was the AI model used as the analyst. Each session gave one analyst a merger question and a follow-up about the same case. The central economic comparison was defensible in 28 sessions. Follow-ups repaired two failures and introduced one new failure. The [report](report.md) gives the two outcomes for every case. The [economic findings](findings.md) explain which mistakes changed conclusions and how to reproduce the bargaining defect.
 
 ## Recalculate the published results
 
