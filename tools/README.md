@@ -25,6 +25,11 @@ itself and a C++ toolchain are needed only for operations that compile or fit
 Stan models. The helper does not download or build CmdStan. Follow the Bayesian
 package's separate estimation setup before using those operations.
 
+The installer requires antitrustBayes 0.3.0.9009 or later for seeded
+simulations. Earlier versions forwarded `seed` to the deterministic solver.
+With antitrust 1.0.1.9031 and antitrustBayes 0.3.0.9008, that caused every
+draw in the seeded CI example to fail.
+
 Use `lib = "path/to/your/R/library"` to select a writable library explicitly.
 Run `ioverse_install_plan("competitiontoolbox")` for current minimum versions. Planning checks the installed
 `calibrate_model()` export and method for each structural dependency without
