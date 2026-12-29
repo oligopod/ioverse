@@ -172,12 +172,12 @@ platform coverage for Windows, macOS, Linux and WebAssembly.
 
 | Workflow | When it runs | What it checks |
 | --- | --- | --- |
-| [Ordinary installation and examples](../.github/workflows/ordinary-use.yml), quick job | Pushes to `main` and pull requests affecting `tools/`, `tests/`, `ci/`, `.github/` or `.ci/` | The three quick checks above |
-| [Ordinary installation and examples](../.github/workflows/ordinary-use.yml), full job | Sundays at 05:17 UTC and manual dispatch | Source cohort installation, boundary and release tooling checks, seven attachment orders, installed-package examples, Shiny app construction and the numerical checks |
-| [Modern package integration](../.github/workflows/suite.yml) | Mondays at 05:43 UTC and manual dispatch, including the separate antitrust caller | Core economics and 24 attachment orders |
-| [Package tests](../.github/workflows/fast.yml) | Called by the seven package repositories on matching pushes to their default branches, matching pull requests and manual dispatch | Fast regressions for the calling package with the job’s declared dependencies |
-| [Lean economic identities](../.github/workflows/lean.yml) | Pushes and pull requests touching `lean/` or its workflow, and manual dispatch | Lean build, theorem coverage and axiom checks |
-| [Documentation review artifacts](../.ci/DOCUMENTATION.md) | Manual dispatch | Package site and vignette builds |
+| [Ordinary installation and examples](https://github.com/oligopod/ioverse/blob/main/.github/workflows/ordinary-use.yml), quick job | Pushes to `main` or pull requests, in both cases affecting `tools/`, `tests/`, `ci/`, `.github/` or `.ci/` | The three quick checks above |
+| [Ordinary installation and examples](https://github.com/oligopod/ioverse/blob/main/.github/workflows/ordinary-use.yml), full job | Sundays at 05:17 UTC and manual dispatch | Source cohort installation, boundary and release tooling checks, seven attachment orders, installed-package examples, Shiny app construction and the numerical checks |
+| [Modern package integration](https://github.com/oligopod/ioverse/blob/main/.github/workflows/suite.yml) | Mondays at 05:43 UTC and manual dispatch, including the separate antitrust caller | Core economics and 24 attachment orders |
+| [Package tests](https://github.com/oligopod/ioverse/blob/main/.github/workflows/fast.yml) | Called by the seven package repositories on matching pushes to their default branches, matching pull requests and manual dispatch | Fast regressions for the calling package with the job’s declared dependencies |
+| [Lean economic identities](https://github.com/oligopod/ioverse/blob/main/.github/workflows/lean.yml) | Pushes and pull requests touching `lean/` or its workflow, and manual dispatch | Lean build, theorem coverage and axiom checks |
+| [Documentation review artifacts](https://github.com/oligopod/ioverse/blob/main/.ci/DOCUMENTATION.md) | Manual dispatch | Package site and vignette builds |
 
 The full ordinary-use workflow also accepts a reusable call with
 `tools_sha`. To test a coordinated candidate from the hub, open

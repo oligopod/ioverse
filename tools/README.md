@@ -78,7 +78,7 @@ to verify the installer table without writing. The weekly ordinary-use workflow
 checks the committed table against sibling source before installing it.
 
 Each package’s `R tests` workflow calls
-[`fast.yml@main`](../.github/workflows/fast.yml) for matching pushes to its
+[`fast.yml@main`](https://github.com/oligopod/ioverse/blob/main/.github/workflows/fast.yml) for matching pushes to its
 default branch, matching pull requests and manual dispatch. It tests the calling
 package with dependencies for that job. The hub’s separate ordinary-use
 workflow installs and tests the complete source cohort on Sundays and on
