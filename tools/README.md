@@ -54,23 +54,26 @@ development changes are actually exercised, and refuses to downgrade a newer
 installed version. The ordinary remote path needs no sibling checkouts.
 
 `tests/test-install-ioverse.R` checks dependency closure, protection against
-recursive pinned downgrades and honest failure reporting without doing a real
-installation. `.ci/smoke_ioverse.R` executes the documented deterministic examples
-using installed packages from outside the checkout and constructs the GUI
-without starting a browser/server. The ordinary-use workflow runs this in
-clean Windows, macOS and Linux libraries. Full inference and release-source
-certification remain separate; adding the workflow does not claim those
-hosted jobs have already passed.
+recursive pinned downgrades and failure reporting. `tests/test-install-local.R`
+installs small R packages from an offline repository in a temporary library. It
+checks that the installer rejects stale loaded dependencies and upgrades stale
+disk versions before loading the antitrustBayes fixture. `.ci/smoke_ioverse.R`
+executes the documented deterministic examples using installed packages from
+outside the checkout and constructs the GUI
+without starting a browser/server. The weekly ordinary-use workflow installs the
+complete source cohort in a clean Linux library before running this smoke check.
 
 ## Updating the installer
 
 From the ioverse repository root, run
 `Rscript --vanilla tools/update-requirements.R ..` with the seven package
 checkouts as siblings. The generator updates the self-contained installer
-from their DESCRIPTION files. It uses the current development versions for
-installation, includes required external dependencies and leaves suggested
-packages optional. Use `--check` after the directory argument to compare
-without writing. Development branches remain explicit in the installer.
+from their DESCRIPTION files. It keeps compatible cohort minima across
+development releases, raises them when a sibling requires a higher version,
+and checks that each checkout meets its minimum. It includes required external
+dependencies and their version bounds. Use `--check` after the directory argument
+to verify the installer table without writing. The weekly ordinary-use workflow
+checks the committed table against sibling source before installing it.
 
 Each package calls the shared workflow on pushes to its maintained branch.
 It checks out the triggering commit, derives requirements from the seven

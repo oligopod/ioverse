@@ -37,6 +37,7 @@ jobs:
         run: |
           Rscript --vanilla tests/test-verifier.R
           Rscript --vanilla tests/test-install-ioverse.R
+          Rscript --vanilla tests/test-install-local.R
   ordinary-use:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
     runs-on: ubuntu-latest
@@ -119,7 +120,7 @@ jobs:
       - name: Check installer dependency and no-downgrade behavior
         run: Rscript --vanilla tests/test-install-ioverse.R
       - name: Verify package versions and dependency minima
-        run: Rscript --vanilla tests/test-cohort.R ..
+        run: Rscript --vanilla tools/update-requirements.R .. --check
       - name: Check package boundaries and GUI placement
         run: Rscript --vanilla tests/test-boundaries.R ..
       - name: Test coordinated release tooling
