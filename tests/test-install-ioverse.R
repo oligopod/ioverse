@@ -85,9 +85,18 @@ local({
     !is.null(e$installed[[target]][['igraph']]),
     !is.null(e$installed[[target]][['cmdstanr']]))
 
-  # The Bayesian method must consume seed before calling the deterministic solver.
+  # Older antitrust rejects panel extensions with multiple market sizes.
   e <- fresh()
   e$set_version('antitrust', '1.0.1.9031', visible)
+  plan <- e$ioverse_install_plan('antitrust', lib = target)
+  stopifnot(identical(plan$Action, 'install'), identical(plan$Library, target))
+  e$set_version('antitrust', '1.0.1.9033', visible)
+  plan <- e$ioverse_install_plan('antitrust', lib = target)
+  stopifnot(identical(plan$Action, 'keep'), identical(plan$Library, visible))
+
+  # The Bayesian method must consume seed before calling the deterministic solver.
+  e <- fresh()
+  e$set_version('antitrust', '1.0.1.9032', visible)
   e$set_version('coordination', minimum('coordination'), visible)
   e$set_version('antitrustBayes', '0.3.0.9008', visible)
   plan <- e$ioverse_install_plan('antitrustBayes', lib = target)

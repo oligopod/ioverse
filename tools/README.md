@@ -25,6 +25,9 @@ itself and a C++ toolchain are needed only for operations that compile or fit
 Stan models. The helper does not download or build CmdStan. Follow the Bayesian
 package's separate estimation setup before using those operations.
 
+The installer requires antitrust 1.0.1.9032 or later to support panel
+extensions with multiple `mktSize` values.
+
 The installer requires antitrustBayes 0.3.0.9009 or later for seeded
 simulations. Earlier versions forwarded `seed` to the deterministic solver.
 With antitrust 1.0.1.9031 and antitrustBayes 0.3.0.9008, that caused every
