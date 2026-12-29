@@ -31,3 +31,26 @@ levels <- compare(merger = base, policy = path, outcomes = "price")
 stopifnot(identical(levels$object, c("merger", "policy")), all(is.na(levels$delta)))
 equal(levels$post, c(weighted.mean(price(base), quantity(base)), weighted.mean(p, q)))
 cat("Merger, mixed tariff and subsidy, receipts, profits and comparison levels passed.\n")
+
+# Separate importers keep free licenses. Matching the quantities sold
+# under a tariff should transfer government receipts to their profits,
+# with no change in prices, quantities, costs or consumer welfare.
+b <- antitrust::beer
+imports <- b$product %in% c("OTHER-LITE", "OTHER-REG")
+beer_fit <- with(b, calibrate("logit", "bertrand", prices = prices,
+    shares = shares, margins = margins, ownerPre = ownerPre,
+    labels = product, insideSize = 100))
+tax <- simulate(trade::as_trade_fit(beer_fit), tariffPost = .2 * imports)
+accounts <- trade::tariff_accounts(tax)
+limits <- ifelse(imports, accounts$q / (100 * b$shares), Inf)
+quota <- simulate(trade::as_trade_fit(beer_fit, policy = "quota"), quotaPost = limits)
+stopifnot(sum(imports) == 2L, all(limits[imports] < 1))
+equal(quota@pricePost, accounts$price)
+equal(quantity(quota), accounts$q)
+rent <- .2 * imports * accounts$price * accounts$q
+expected <- (accounts$price - quota@mcPre) * accounts$q
+equal(expected - accounts$producer_profit, rent)
+quota_detail <- compare(quota, market = FALSE, outcomes = "profit")
+equal(quota_detail$post, expected)
+equal(compare(quota, outcomes = "profit")$post, sum(expected))
+cat("Free quota licenses transfer matched tariff receipts to producer profits.\n")
