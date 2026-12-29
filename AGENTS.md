@@ -3,8 +3,18 @@
 Start from `main` and preserve unrelated work. This repository owns the
 installer, integration tests, formal proofs and coordinated release tooling.
 Keep package code in its owning repository. Run affected checks from the
-repository root. For release tooling, run
-`python3 -B -m unittest discover -s ci/release`.
+repository root. For installer or dependency-verifier changes, run the
+quick checks.
+
+```sh
+Rscript --vanilla tests/test-install-ioverse.R
+Rscript --vanilla tests/test-install-local.R
+Rscript --vanilla tests/test-verifier.R
+```
+
+For cohort metadata or cross-package changes, see the [local integration
+commands](ci/README.md#local-integration) and [economic checks](ci/README.md#numerical-checks).
+For release tooling, run `python3 -B -m unittest discover -s ci/release`.
 
 ## Shared ioverse practices
 

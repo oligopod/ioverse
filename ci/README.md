@@ -1,15 +1,44 @@
-Run `ci/economics.R` and `ci/attachments.R` with Rscript from any directory, with
-`antitrust`, `coordination`, `trade` and `vertical`
-installed in dependency order in a fresh library on R_LIBS. Keep this suite
-outside the CRAN tests so the base package has no expansion dependencies.
+# ioverse checks and CI
 
-For a before/after check, run `Rscript --vanilla ci/economics.R /tmp/base.rds`
-with an unused filename against the original packages. Repeat with the same
-file and the candidate library. It compares the full recorded outputs at
-tolerance 1e-7. Omit the filename for standalone checks.
-Run `Rscript --vanilla ci/attachments.R` against the candidates. Use
-`--baseline` only when testing older packages with distinct proposal wrappers.
-It skips the new re-export checks. Each attachment order runs in a new process.
+Use these checks for the installer, package interoperability and economic
+results. Start in the ioverse repository root.
+
+## Quick checks
+
+```sh
+Rscript --vanilla tests/test-verifier.R
+Rscript --vanilla tests/test-install-ioverse.R
+Rscript --vanilla tests/test-install-local.R
+```
+
+These exercise the dependency action, installer planning and an offline
+installation. The dependency action checks the source revision, declared
+version constraint, loaded version and requested exports. Supply paths from
+the workspace root and the full resolved commit SHA. Install the source into
+an isolated library first to establish the provenance of the loaded build.
+
+## Local integration
+
+Install `antitrust`, `coordination`, `trade` and `vertical` in dependency
+order in a fresh library on `R_LIBS`. See the [local installer guide](../tools/README.md#local-development-and-ci)
+for building sibling checkouts into a designated library. When the seven
+package source checkouts are siblings of ioverse, run the metadata and
+dependency boundary checks.
+
+```sh
+Rscript --vanilla tests/test-cohort.R ..
+Rscript --vanilla tests/test-boundaries.R ..
+```
+
+Run `Rscript --vanilla ci/economics.R` and
+`Rscript --vanilla ci/attachments.R` for the core integration checks.
+
+To compare two cohorts, run `Rscript --vanilla ci/economics.R baseline.rds`
+against the original library with an unused output filename. Repeat with the
+same file and the candidate library to compare the recorded outputs at
+tolerance 1e-7. Use `ci/attachments.R --baseline` with older packages that use
+distinct proposal wrappers. This mode omits the shared re-export assertions.
+Each attachment order runs in a new process.
 
 The core check covers all 24 permutations of antitrust, coordination, trade
 and vertical. With all seven packages installed, also run
@@ -26,36 +55,47 @@ route reports effective costs. The accounting route reports physical costs.
 Only the latter is the default for the Logit Bertrand fixture.
 
 The economics and attachment scripts came from [antitrust](https://github.com/oligopod/antitrust/tree/63a9861/ci).
-Run [check-trade.R](check-trade.R) from the directory containing vertical.Rcheck
-after checking vertical with trade available. It originated in
-[vertical](https://github.com/oligopod/vertical/tree/7b09c27/ci).
-Each retains its original package license.
+The scripts retain their original package license.
 
-The verify-dependency action checks the source revision, declared version constraint,
-loaded version and requested exports. Supply paths from the workspace root and the
-full resolved commit SHA. Install the source into an isolated library first.
-Version equality alone cannot establish the origin of a prebuilt binary.
+## Numerical checks
 
-Run each of these with `Rscript --vanilla` in a fresh process after installing the packages.
+Run the scripts with `Rscript --vanilla ci/check-<name>.R` in fresh R processes
+after installing the relevant packages. The ordinary-use workflow calls each
+script in this table after installing the full cohort.
 
 | Script | Independent check |
 | --- | --- |
-| check-comparison.R | Merger followed by a subsidy and tariff, product profits, receipts and scenario levels |
-| check-permutations.R | Tariff, entry, merger, exit, quality and cost orderings, stage-by-stage Logit and CES parity with fixed Bayesian draws and joint shocks, invalid histories and ownership matrix dimensions |
-| check-bank.R | Separate loan and deposit volumes and rate indices |
-| check-bayes.R | Logit and CES draw matching, entry and exit, staged versus joint prices, and cumulative changes |
-| check-stackelberg.R | Price response with one, two, four and seven followers and a binding plant |
-| [check-network-math.R](check-network-math.R) | Material balance and finite differences for output, shipments and profit gradients in acyclic and circular networks |
+| [check-bank.R](check-bank.R) | Separate loan and deposit volumes and rate indices |
+| [check-bayes-math.R](check-bayes-math.R) | Likelihood coordinate Jacobians and joint Gaussian calculations |
+| [check-bayes.R](check-bayes.R) | Draw matching, entry and exit, staged versus joint prices, and cumulative changes |
+| [check-comparison.R](check-comparison.R) | Scenario comparisons, product profits, tariff receipts and matched quota rents |
+| [check-coordination-math.R](check-coordination-math.R) | Grim trigger portfolios, leadership incentives and core-fringe games |
+| [check-demand-math.R](check-demand-math.R) | Logit and CES portfolio pricing, auction rents and vertical bargaining |
+| [check-extra-math.R](check-extra-math.R) | Nested Logit, linear demand, budget shares and additional welfare and decision identities |
+| [check-finance-math.R](check-finance-math.R) | Solvent shares, debt repricing and fixed-rate pooling |
+| [check-horizontal-examples.R](check-horizontal-examples.R) | Removal, budget shares and horizontal merger efficiencies |
+| [check-inference-examples.R](check-inference-examples.R) | Debt selection and repricing, and posterior decisions under asymmetric loss |
+| [check-input-welfare.R](check-input-welfare.R) | Input welfare and rebasing along a sequence of changes |
 | [check-market-proofs.R](check-market-proofs.R) | Welfare baselines, multiproduct Cournot profit gradients and circular production clearing |
+| [check-network-examples.R](check-network-examples.R) | Conduct, sourcing and circular input requirements |
+| [check-network-math.R](check-network-math.R) | Material balance and finite differences for output, shipments and profit gradients in acyclic and circular networks |
+| [check-optimality.R](check-optimality.R) | Joint deviations and local optima in portfolio games |
+| [check-permutations.R](check-permutations.R) | Counterfactual ordering, intermediate states, fixed Bayesian draws and stale ownership matrices |
+| [check-score-distributions.R](check-score-distributions.R) | Score distributions in nested demand models |
+| [check-share-volume.R](check-share-volume.R) | Helmert coordinate volumes in share cells |
+| [check-stackelberg.R](check-stackelberg.R) | Price response with one, two, four and seven followers and a binding plant |
+| [check-vertical-control.R](check-vertical-control.R) | Linked control, bargaining disagreement terms and pass-through |
 
-The full [ordinary-use workflow](../.github/workflows/ordinary-use.yml) runs
-these numerical checks after installing the packages. Use a scheduled or
-manual run on `main` to see their output. The quick push check covers the
-installer and dependency verification. The [Lean workflow](../.github/workflows/lean.yml)
-checks the proofs separately.
+The [verification guide](../lean/Evidence.md) links checks to the relevant
+equations, assumptions and package sources.
 
-Run `Rscript --vanilla tests/test-boundaries.R ..` from the repository root to
-check package dependency direction, private API calls and GUI placement.
+The [vertical R CMD check workflow](https://github.com/oligopod/vertical/blob/main/.github/workflows/R-CMD-check.yaml)
+also runs [check-trade.R](check-trade.R) to test interoperability between
+vertical and trade.
+To run it locally, call it by path from the directory containing
+`vertical.Rcheck` after checking vertical with trade installed. The script
+came from [vertical](https://github.com/oligopod/vertical/tree/7b09c27/ci)
+and retains its original package license.
 
 ### Comparing Bayesian counterfactual paths
 
@@ -103,7 +143,7 @@ exited product C has a missing price and entrant D has a finite price.
 
 ## Package workflow timings
 
-Run `python3 ci/action_timings.py --package vertical --limit 20 > /tmp/vertical-runs.csv`
+Run `python3 ci/action_timings.py --package vertical --limit 20 > vertical-runs.csv`
 with an authenticated GitHub CLI. Omit `--package vertical` to include all seven
 packages. This reads existing runs without starting jobs or changing Pages.
 
@@ -125,22 +165,26 @@ runs, failures, cancellations and time to publication. Keep the pilot confined
 to vertical until the timings support expansion. To revert the pilot, restore
 `ubuntu-latest` on its build job and keep the 25-minute build timeout.
 
-## Running hub checks and CI schedules
+## GitHub Actions
 
-Run `Rscript --vanilla tests/test-install-ioverse.R` from the repository root.
-Routine changes run one Linux R-release job. Package jobs use the published
-dependencies that satisfy each `DESCRIPTION` and run the fast tests. The hub
-checks its installer and dependency verifier. R-universe covers Windows,
-macOS, Linux, and WebAssembly. The Sunday and manual integration runs install
-all seven packages from sibling checkouts on Linux.
+All hub jobs run on Ubuntu. R-universe provides separate distribution and
+platform coverage for Windows, macOS, Linux and WebAssembly.
 
-Use [coordinated publication](release/README.md) for breaking changes.
-For a candidate integration run, enter the release ID without the
-`release/` prefix in **Actions → Ordinary installation and examples**;
-a blank ID checks the default branches. The workflow runs installed-package
-examples and constructs the Shiny app. The
-[documentation workflow](../.ci/DOCUMENTATION.md) builds review artifacts on
-demand. Model-specific tests stay in their own repositories.
+| Workflow | When it runs | What it checks |
+| --- | --- | --- |
+| [Ordinary installation and examples](../.github/workflows/ordinary-use.yml), quick job | Pushes to `main` and pull requests affecting `tools/`, `tests/`, `ci/`, `.github/` or `.ci/` | The three quick checks above |
+| [Ordinary installation and examples](../.github/workflows/ordinary-use.yml), full job | Sundays at 05:17 UTC and manual dispatch | Source cohort installation, boundary and release tooling checks, seven attachment orders, installed-package examples, Shiny app construction and the numerical checks |
+| [Modern package integration](../.github/workflows/suite.yml) | Mondays at 05:43 UTC and manual dispatch, including the separate antitrust caller | Core economics and 24 attachment orders |
+| [Package tests](../.github/workflows/fast.yml) | Called by the seven package repositories on matching pushes to their default branches, matching pull requests and manual dispatch | Fast regressions for the calling package with the job’s declared dependencies |
+| [Lean economic identities](../.github/workflows/lean.yml) | Pushes and pull requests touching `lean/` or its workflow, and manual dispatch | Lean build, theorem coverage and axiom checks |
+| [Documentation review artifacts](../.ci/DOCUMENTATION.md) | Manual dispatch | Package site and vignette builds |
+
+The full ordinary-use workflow also accepts a reusable call with
+`tools_sha`. To test a coordinated candidate from the hub, open
+**Actions → Ordinary installation and examples** and enter the
+[coordinated release ID](release/README.md) without the `release/` prefix.
+A blank ID checks default branches. Package-specific regressions live in
+their respective repositories.
 
 ## Preparing a CRAN release
 

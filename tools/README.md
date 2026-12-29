@@ -57,11 +57,13 @@ installed version. The ordinary remote path needs no sibling checkouts.
 recursive pinned downgrades and failure reporting. `tests/test-install-local.R`
 installs small R packages from an offline repository in a temporary library. It
 checks that the installer rejects stale loaded dependencies and upgrades stale
-disk versions before loading the antitrustBayes fixture. `.ci/smoke_ioverse.R`
+disk versions before loading the antitrustBayes fixture. `tests/test-verifier.R`
+exercises the shared dependency verification action. `.ci/smoke_ioverse.R`
 executes the documented deterministic examples using installed packages from
 outside the checkout and constructs the GUI
 without starting a browser/server. The weekly ordinary-use workflow installs the
-complete source cohort in a clean Linux library before running this smoke check.
+complete source cohort in a clean Ubuntu library before running this smoke check.
+See the [CI guide](../ci/README.md#github-actions) for triggers and local commands.
 
 ## Updating the installer
 
@@ -75,12 +77,14 @@ dependencies and their version bounds. Use `--check` after the directory argumen
 to verify the installer table without writing. The weekly ordinary-use workflow
 checks the committed table against sibling source before installing it.
 
-Each package calls the shared workflow on pushes to its maintained branch.
-It checks out the triggering commit, derives requirements from the seven
-checkouts and runs the Linux integration checks. When changing the pinned
-workflow, update its reference and tools_sha together in the package callers.
+Each package’s `R tests` workflow calls
+[`fast.yml@main`](../.github/workflows/fast.yml) for matching pushes to its
+default branch, matching pull requests and manual dispatch. It tests the calling
+package with dependencies for that job. The hub’s separate ordinary-use
+workflow installs and tests the complete source cohort on Sundays and on
+manual runs.
 
 ## Field studies
 
 See [blinded submission and replay checks](field-review.md) for the offline R review workflow.
-See the [40-session field study](../experiments/field-study/) for the report, analysis and manual runner.
+See the [40-session field study](../experiments/field-study/README.md) for the report, analysis and manual runner.

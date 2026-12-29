@@ -3,8 +3,11 @@
 Use this process for breaking changes that span repositories. Routine fixes
 use the minimum versions in DESCRIPTION and the published package index.
 They do not require a candidate branch, changes to sibling repositories or
-an update to expected.csv. That file records a release snapshot. Run
-check_distribution.py against a matching snapshot when certifying a release.
+an update to [expected.csv](expected.csv). Its checked-in rows are the
+historical snapshot recorded in the hub on December 28, 2026. Use the
+[R-universe package index](https://oligopod.r-universe.dev/packages) for current
+versions. Run `check_distribution.py` against the snapshot for the release you
+are certifying.
 
 Keep sibling checkouts of ioverse and the seven packages under one directory.
 Run these commands from the ioverse root with Python 3.11+, PyYAML, Git, Bash and R.
@@ -14,19 +17,24 @@ scripts, so use trusted checkouts.
 ```sh
 python3 -B -m unittest discover -s ci/release
 python3 -B ci/release/check_release_workflows.py ..
-python3 -B ci/release/make_template.py my-release > candidate.json
+python3 -B ci/release/make_template.py coordinated-2026-12-29 > candidate.json
 ```
 
-The template generator reads the seven DESCRIPTION files, including dependency
-minima and Remotes. Replace each PENDING value with the reviewed full commit ID
+Use `coordinated-YYYY-MM-DD` for the release ID. The template generator reads
+the seven DESCRIPTION files, including dependency minima and Remotes.
+Replace each PENDING value with the reviewed full commit ID
 in dependency order. Check the actual committed metadata and release pins with
 `python3 -B ci/release/check_release_manifest.py candidate.json`. Pinning an
 upstream version in DESCRIPTION is separate from freezing the exact source.
 
-The default directory for a new coordinated handoff is `ioverse/artifacts/`.
-Use `--help` on push_coordinated_release.py and release_workflows.py for explicit
-manifest, handoff, validation, and repository paths. The push tool defaults to
-a local dry run. The automated tests never publish candidate branches.
+Create the local, Git-ignored directory with `mkdir -p artifacts` if you use
+the default paths from the ioverse root. The tools expect the reviewed files
+`artifacts/coordinated_release_manifest.json`,
+`artifacts/coordinated_release_handoff.json` and
+`artifacts/coordinated_release_validation.json`. Run
+`python3 -B ci/release/push_coordinated_release.py` to validate them and print
+the plan. Use `--help` on `push_coordinated_release.py` and
+`release_workflows.py` for explicit file and repository paths.
 Historical [antitrust evidence](https://github.com/oligopod/antitrust/tree/c0da3f45d3a547e4f7639f31311682fe6b0fbba2/artifacts)
 stays with the revision that produced it.
 
@@ -38,9 +46,9 @@ under CC0. The former static template is replaced by make_template.py.
 R-universe tracks the seven default branches. Use staged promotion for
 breaking changes requiring a coordinated release. Pushing all default branches directly bypasses these checks.
 
-First run the reviewed candidate push above with `--push`. It only creates
-or updates `release/...` branches. Use the same manifest, handoff, validation
-and sibling repositories for these commands from the ioverse root.
+Run `python3 -B ci/release/push_coordinated_release.py --push` to create or
+update the reviewed `release/...` branches. Use the same manifest, handoff,
+validation and sibling repositories for these commands from the ioverse root.
 
 ```sh
 # Print the offline plan, then check the remote branches without changing them.
@@ -92,12 +100,14 @@ reviewed commit and the reviewed version meets the declared minimum.
 For transitive dependencies the intermediate package supplies the minimum.
 Unrelated CI-only pins remain fixed inputs to the package tests.
 Pins to selected packages and all pins in full releases must match exactly.
-Update the corresponding rows in expected.csv after independent updates.
+Use the publisher’s verification for independent updates.
 
-Package checks cover ordinary edits. Changes to NAMESPACE or matching
-generic, registry and class files trigger integration. Dispatch integration
-manually for behavioral API changes outside those paths. The hub also
-runs weekly across Linux, Windows and macOS.
+Changes to `NAMESPACE` and other package source paths trigger the package
+fast tests. For a reviewed candidate cohort, manually dispatch the hub’s
+**Ordinary installation and examples** workflow with the release ID.
+The hub’s scheduled integration jobs run on Ubuntu. The publisher uses
+R-universe’s platform checks when deciding whether to advance each stage.
+See the [CI schedule](../README.md#github-actions).
 
 Polling defaults to 60 seconds with a one-hour limit per stage. Adjust
 `--poll` and `--timeout` in seconds. On failure or interruption, check the

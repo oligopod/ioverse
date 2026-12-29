@@ -20,6 +20,10 @@ Start with an observed market, change one assumption at a time, and compare pric
 
 ## Choose a package
 
+Start with [antitrust’s R walkthrough](https://oligopod.github.io/antitrust/articles/Workflow.html)
+to fit a market and simulate a merger or another change. For a graphical
+workflow, start with [competitiontoolbox’s app guide](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html).
+
 | Package | Research question | Worked example |
 | --- | --- | --- |
 | [antitrust](https://oligopod.github.io/antitrust/) | How do entry, exit, repositioning or cost changes affect a horizontal merger? | [Compare market scenarios](https://oligopod.github.io/antitrust/articles/Workflow.html) |
@@ -31,6 +35,21 @@ Start with an observed market, change one assumption at a time, and compare pric
 | [competitiontoolbox](https://oligopod.github.io/competitiontoolbox/) | How can I explore a merger or trade policy interactively and reproduce it in R? | [From the app to R code](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html) |
 
 **Try a combined analysis.** Fit a market in `antitrust`, then use `trade` to compare a tariff alone, a merger alone and both together. Comparing the combined outcome with the merger alone isolates the tariff’s effect after consolidation.
+
+### Package dependencies
+
+These are the direct dependencies within ioverse declared in each package’s
+`DESCRIPTION`. R resolves dependencies of those packages recursively.
+
+| Package | Requires | Suggests |
+| --- | --- | --- |
+| antitrust | — | — |
+| coordination | antitrust | — |
+| trade | antitrust, coordination | — |
+| vertical | antitrust | coordination |
+| financial | antitrust | — |
+| antitrustBayes | antitrust, coordination | trade |
+| competitiontoolbox | antitrust, trade, vertical | — |
 
 [Oligopod](https://github.com/oligopod) hosts all seven source repositories.
 [R-universe](https://oligopod.r-universe.dev/packages) builds and distributes the packages.
