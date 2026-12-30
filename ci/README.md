@@ -86,7 +86,8 @@ script in this table after installing the full cohort.
 | [check-stackelberg.R](check-stackelberg.R) | Price response with one, two, four and seven followers and a binding plant |
 | [check-vertical-control.R](check-vertical-control.R) | Linked control, bargaining disagreement terms and pass-through |
 
-The [verification guide](../lean/Evidence.md) links checks to the relevant
+The [Lean guide](../lean/README.md) groups results by package. Its
+[verification guide](../lean/Evidence.md) links checks to the relevant
 equations, assumptions and package sources.
 
 The [vertical R CMD check workflow](https://github.com/oligopod/vertical/blob/main/.github/workflows/R-CMD-check.yaml)
@@ -160,7 +161,7 @@ The vertical documentation build uses Ubuntu 24.04 for the pilot. Compare its se
 build durations with the earlier ubuntu-latest runs. Review cache restores in
 the linked logs and compare cold and warm runs separately. Check the installed
 R release, Pandoc, system dependencies, package version requirements and the
-three rendered guides before considering wider use. Compare typical and slow
+seven rendered guides before considering wider use. Compare typical and slow
 runs, failures, cancellations and time to publication. Keep the pilot confined
 to vertical until the timings support expansion. To revert the pilot, restore
 `ubuntu-latest` on its build job and keep the 25-minute build timeout.

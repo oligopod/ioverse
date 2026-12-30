@@ -52,3 +52,17 @@
 - [AT&T and MCI (hypothetical)](https://oligopod.github.io/antitrust/reference/longDistance.md)
 - [Budweiser and Old Style (hypothetical)](https://oligopod.github.io/antitrust/reference/beer.md)
 - [US steel and aluminum tariffs under Section 232](https://oligopod.github.io/trade/reference/section232.md)
+
+## Networks and buyer power
+
+- [Coca-Cola and PepsiCo bottler acquisitions](https://oligopod.github.io/vertical/reference/softDrinks.md) — How does buying a bottler affect the prices of its owner’s brands and Dr Pepper?
+- [Nebraska cattle procurement](https://oligopod.github.io/vertical/reference/spatialBeef.md) — How does common ownership of packing plants affect their bids for cattle in Morrill County?
+- [Coal deliveries to two power plants](https://oligopod.github.io/vertical/reference/coalPower.md) — Which plant’s coal bill rises more when a shared supplier raises its price?
+- [Tennessee Valley Authority grid](https://oligopod.github.io/vertical/reference/tvaGrid.md) — How does pumping efficiency at a storage plant affect coal requirements for a fixed volume of electricity deliveries?
+- [Gas and electricity in paper production](https://oligopod.github.io/vertical/reference/paperEnergy.md) — How much of a gas price increase reaches a paper mill through its electricity bill?
+- [Cable and satellite television](https://oligopod.github.io/vertical/reference/cableTV.md) — What happens if a satellite distributor loses a carriage agreement in a representative market with illustrative contracts?
+- [Labor and product markets](https://oligopod.github.io/vertical/reference/laborNetworks.md) — In five illustrative networks, how does competition for workers interact with competition for customers?
+
+## Simulated mergers
+
+- [Merger screens and simulated industry price changes](https://oligopod.github.io/competitiontoolbox/reference/indicboxdata.md)

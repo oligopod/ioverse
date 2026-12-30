@@ -56,6 +56,26 @@ Agency identifies the lead antitrust authority. Canada’s Competition Bureau re
 
 The [2018 U.S. steel and aluminum tariffs](https://oligopod.github.io/trade/reference/section232.html) example compares domestic prices and covered import quantities with estimates from the U.S. International Trade Commission.
 
+## Networks and buyer power
+
+These examples in `vertical` range from historical transactions and
+observed supply relationships to illustrative markets. Each page identifies
+the data and assumptions behind the experiment.
+
+- [Coca-Cola and PepsiCo bottler acquisitions](https://oligopod.github.io/vertical/reference/softDrinks.html) — How does buying a bottler affect the prices of its owner’s brands and Dr Pepper?
+- [Nebraska cattle procurement](https://oligopod.github.io/vertical/reference/spatialBeef.html) — How does common ownership of packing plants affect their bids for cattle in Morrill County?
+- [Coal deliveries to two power plants](https://oligopod.github.io/vertical/reference/coalPower.html) — Which plant’s coal bill rises more when a shared supplier raises its price?
+- [Tennessee Valley Authority grid](https://oligopod.github.io/vertical/reference/tvaGrid.html) — How does pumping efficiency at a storage plant affect coal requirements for a fixed volume of electricity deliveries?
+- [Gas and electricity in paper production](https://oligopod.github.io/vertical/reference/paperEnergy.html) — How much of a gas price increase reaches a paper mill through its electricity bill?
+- [Cable and satellite television](https://oligopod.github.io/vertical/reference/cableTV.html) — What happens if a satellite distributor loses a carriage agreement in a representative market with illustrative contracts?
+- [Labor and product markets](https://oligopod.github.io/vertical/reference/laborNetworks.html) — In five illustrative networks, how does competition for workers interact with competition for customers?
+
+## Simulated mergers
+
+The [competitiontoolbox walkthrough](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html)
+compares a merger with and without cost savings. For distributions of
+price effects across simulated markets, see the [screening statistics](https://oligopod.github.io/competitiontoolbox/reference/indicboxdata.html).
+
 ## Before comparing estimates
 
 1. Write down the ownership change, products available at each date, baseline,
