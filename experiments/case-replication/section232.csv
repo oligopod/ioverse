@@ -1,0 +1,15 @@
+metal,source,measure,2018,2019,2020,2021
+Steel,Domestic,seller,0.86,0.92,0.54,0.79
+Steel,Covered,seller,-1.79,-1.77,-1.86,-1.80
+Steel,Covered,buyer,22.77,22.79,22.67,22.75
+Steel,Uncovered,seller,0.22,0.24,0.14,0.20
+Steel,Domestic,quantity,2.17,2.32,1.36,1.98
+Steel,Covered,quantity,-23.68,-23.49,-24.59,-23.88
+Steel,Uncovered,quantity,3.34,3.59,2.10,3.06
+Aluminum,Domestic,seller,1.11,1.17,0.71,0.78
+Aluminum,Covered,seller,-1.75,-1.73,-1.91,-1.88
+Aluminum,Covered,buyer,8.07,8.10,7.90,7.93
+Aluminum,Uncovered,seller,0.44,0.47,0.29,0.31
+Aluminum,Domestic,quantity,4.50,4.78,2.88,3.17
+Aluminum,Covered,quantity,-29.80,-29.43,-31.98,-31.61
+Aluminum,Uncovered,quantity,9.27,9.85,5.88,6.46

@@ -46,6 +46,7 @@ script in this table after installing the full cohort.
 | [check-input-welfare.R](check-input-welfare.R) | Input welfare and rebasing along a sequence of changes |
 | [check-market-proofs.R](check-market-proofs.R) | Welfare baselines, multiproduct Cournot profit gradients and circular production clearing |
 | [check-network-examples.R](check-network-examples.R) | Conduct, sourcing and circular input requirements |
+| [check-section232.R](check-section232.R) | [USITC steel and aluminum tariffs](../experiments/case-replication/section232.md), 56 price and quantity changes in 2018–21 |
 | [check-network-math.R](check-network-math.R) | Material balance and finite differences for output, shipments and profit gradients in acyclic and circular networks |
 | [check-optimality.R](check-optimality.R) | Joint deviations and local optima in portfolio games |
 | [check-permutations.R](check-permutations.R) | Counterfactual ordering, intermediate states, fixed Bayesian draws and stale ownership matrices |

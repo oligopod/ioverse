@@ -1,4 +1,4 @@
-# Independent checks of six merger examples
+# Independent checks of merger and tariff examples
 
 Which conclusions survive a change in the assumptions? Each exhibit starts from public or bundled inputs, recomputes a result and varies an assumption or a measurement choice. The ranges describe the specified scenarios. They carry no statistical coverage guarantee.
 
@@ -10,8 +10,16 @@ Which conclusions survive a change in the assumptions? Each exhibit starts from 
 | [MillerCoors](miller.md) | The published nested calibration reproduces the reported increase in the common premium to the cent. | The simple Logit example gives a decrease. The binding firm and fitted costs differ. |
 | [JetBlue–Spirit](jetblue.md) | More passengers would switch from Spirit to JetBlue than in reverse under proportional switching. Spirit also charged less. Both factors magnify its pricing pressure. | Passenger shares alone cannot establish how many travelers would switch airlines. |
 | [Anthem–Cigna](anthem.md) | The published profit gains of roughly 13% and 46% both reproduce. | The competing diversion targets cannot both be fit under the stated assumptions. The printed dollar calibration needs reconciliation. |
+| [Section 232 tariffs](section232.md) | Using the Commission’s industry purchases and downstream demand recovers the 2018 steel output gain of 2.17%. | The simpler model’s close aluminum prediction reflects two offsetting assumptions. |
 
-## Reproduce the exhibits
+## Reproduce the tariff comparison
+
+With `vertical` 0.3.1.9037 or later and `trade` installed, run
+`Rscript --vanilla ci/check-section232.R` from the ioverse root.
+The [56 published changes](section232.csv) are independent benchmarks.
+The check reads them without rewriting them.
+
+## Reproduce the merger exhibits
 
 From the ioverse root, use an R library with the packages below and their dependencies. Each case runs separately, offline. The scripts use only the bundled observations by default. The optional source check in [pnb.md](pnb.md) requires the original banking panel.
 
