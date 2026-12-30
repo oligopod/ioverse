@@ -207,3 +207,15 @@ import Ioverse
 #print axioms Ioverse.debt_logit_mr
 #print axioms Ioverse.debt_ces_mr
 #print axioms Ioverse.arm_ces_purchases
+#print axioms Ioverse.follower_feedback
+#print axioms Ioverse.logit_price_response
+#print axioms Ioverse.ces_price_response
+#print axioms Ioverse.logit_output_response
+#print axioms Ioverse.ces_output_response
+#print axioms Ioverse.leader_logit_price
+#print axioms Ioverse.leader_ces_price
+#print axioms Ioverse.leader_logit_output
+#print axioms Ioverse.leader_ces_output
+#print axioms Ioverse.mixed_auction_loss
+#print axioms Ioverse.restricted_evidence
+#print axioms Ioverse.projected_rate
