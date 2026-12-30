@@ -53,14 +53,18 @@ In [vertical's linked games](https://github.com/oligopod/vertical/pull/18),
 the retailer's score uses its wholesale price at each endpoint and its
 cumulative operating cost change. For an outside weight of one and total
 score mass Z, `linked_outside_mass` gives Z × (1 − sum of winning shares) = 1.
-Thus the change in log score mass equals the log of the pre/post outside
+The change in normalized log score mass equals the log of the pre/post outside
 probability ratio. The historical fixture test uses archived shares and
 winner margins to check the new CV independently. This outside-probability
 check requires a positive outside option.
 
 When the reference cost changes, log scores are expressed relative to
 different monetary origins. `linked_score_origin` restores the difference
-between those reference costs. In a closed auction a common unit cost
+between those reference costs. In the archived linked auction, the reference
+moves from 0 to 10 at the first solve and stays at 10 at the next. Add 10
+per opportunity to the normalized loss at the first step and zero at the
+second. This follows the legacy allocation rule for the outside alternative.
+In a closed auction a common unit cost
 increase leaves winning shares unchanged and increases the buyer's loss
 by one per opportunity, holding wholesale prices and rents fixed.
 
