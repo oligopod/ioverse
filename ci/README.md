@@ -2,7 +2,7 @@
 
 Does the model return to the original prices when the merging firms cut costs by the amounts the formula prescribes? Start with the horizontal merger check below. It calculates the savings, applies them and solves for prices again. Other checks cover trade, supply chains, financial constraints and model uncertainty.
 
-[Find a numerical check](#numerical-checks) · [Trace a result to its proof](../lean/Evidence.md) · [Test an installation](#quick-checks) · [Check package compatibility](#local-integration)
+[Check model conversions](../experiments/conversions/README.md) · [Find a numerical check](#numerical-checks) · [Trace a result to its proof](../lean/Evidence.md) · [Test an installation](#quick-checks) · [Check package compatibility](#local-integration)
 
 ## Worked checks for economic assumptions
 
