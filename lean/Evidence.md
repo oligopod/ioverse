@@ -3,7 +3,7 @@
 Start with the economic claim in the first column. The notes state the
 assumptions and derive the result. The next columns point to a representative
 theorem, the relevant package code, an independent numerical check and an
-example. The [proof guide](README.md) groups the same 33 economic results
+example. The [proof guide](README.md) groups the same 38 economic results
 and four statistical derivations. The [audit](Audit.lean) also covers
 intermediate lemmas and special cases. Package examples open the current
 documentation. Links to implementation code identify the revision checked.
@@ -42,6 +42,7 @@ profit curvature. Neither calculation establishes a unique equilibrium.
 | [Portfolio profits](Network.md#from-invoices-to-a-portfolio-incentive) | [`network_profit_deviation`](Ioverse/Network.lean#L81) | [Firm earnings](https://github.com/oligopod/vertical/blob/f0bf7186323be4863d56f56a83265d1da750d4c6/R/SupplyChainPricing.R#L390) | [Script](../ci/check-network-math.R) | [production network](https://oligopod.github.io/vertical/articles/production-network.html) |
 | [Acyclic production](Network.md#when-recursion-suffices) | [`dag_clearing_iff`](Ioverse/Network.lean#L143) | [Reverse order](https://github.com/oligopod/vertical/blob/f0bf7186323be4863d56f56a83265d1da750d4c6/R/SupplyChainPricing.R#L370) | [Script](../ci/check-network-math.R) | [Worked calculation](Network.md#rerouting-a-purchase) |
 | [Circular production](Markets.md#productive-circular-blocks) | [`productive_clearing`](Ioverse/Productivity.lean#L86) | [Block solver](https://github.com/oligopod/vertical/blob/f0bf7186323be4863d56f56a83265d1da750d4c6/R/CircularFlows.R#L28) | [Script](../ci/check-network-examples.R) | [Worked calculation](Markets.md#how-sensitive-is-output-near-the-boundary) |
+| [Monopolistic competition](Armington.md#monopolistic-competition-in-a-network) | [`moncom_ces_optimum`](Ioverse/Moncom.lean#L74) | [Perceived slope](https://github.com/oligopod/vertical/blob/c0b894e5d7d15ac91f1f79960c2a740a8288ec09/R/SupplyChainPricing.R#L492) | [Script](../ci/check-armington.R) | [Section 232](https://oligopod.github.io/vertical/articles/section232-industries.html) |
 
 ## coordination
 
@@ -60,6 +61,10 @@ profit curvature. Neither calculation establishes a unique equilibrium.
 | [Tariff accounts](QuotaIndex.md#what-the-seller-retains) | [`tariff_accounting`](Ioverse/Pricing.lean#L111) | [Retained revenue](https://github.com/oligopod/trade/blob/aa37860decd63c4d97e19adcc2151371bbf1c6dd/R/TariffAccounting.R#L3) | [Script](../ci/check-comparison.R) | [Reference](https://oligopod.github.io/trade/articles/Reference.html) |
 | [Binding quotas](QuotaIndex.md#the-value-of-one-more-unit) | [`quota_match`](Ioverse/QuotaIndex.lean#L32) | [Binding quantity](https://github.com/oligopod/trade/blob/aa37860decd63c4d97e19adcc2151371bbf1c6dd/R/TradeArchitecture.R#L356) | [Script](../ci/check-extra-math.R) | [quotas](https://oligopod.github.io/trade/articles/quotas.html) |
 | [Price indices](QuotaIndex.md#price-indices) | [`paasche_laspeyres`](Ioverse/QuotaIndex.lean#L106) | [Basket weights](https://github.com/oligopod/antitrust/blob/bd9397cafdcda9a10615737699e213ffeaddde50/R/PriceDeltaMethods.R#L70) | [Script](../ci/check-extra-math.R) | [Linked markets](https://oligopod.github.io/vertical/articles/linked-supply-chain-merger.html) |
+| [Competitive supply](Armington.md#prices-and-quantity-limits) | [`arm_price_rule`](Ioverse/Armington.lean#L19) | [Source prices](https://github.com/oligopod/trade/blob/dca634509e3e8f39a3ef50ec100b6370a1aed0cd/R/Armington.R#L110) | [Script](../ci/check-armington.R) | [Section 232](https://oligopod.github.io/trade/articles/section232-supply.html) |
+| [Armington uniqueness](Armington.md#uniqueness-and-its-limit) | [`arm_unique`](Ioverse/Armington.lean#L151) | [Index solver](https://github.com/oligopod/trade/blob/dca634509e3e8f39a3ef50ec100b6370a1aed0cd/R/Armington.R#L119) | [Script](../ci/check-armington.R) | [Section 232](https://oligopod.github.io/trade/articles/section232-supply.html) |
+| [Ownership and surplus](Armington.md#ownership-and-producer-surplus) | [`arm_surplus`](Ioverse/Armington.lean#L198) | [Producer surplus](https://github.com/oligopod/trade/blob/dca634509e3e8f39a3ef50ec100b6370a1aed0cd/R/Armington.R#L270) | [Script](../ci/check-armington.R) | [Section 232](https://oligopod.github.io/trade/articles/section232-supply.html) |
+| [Flat supply](Armington.md#when-the-two-models-agree) | [`arm_moncom_equivalence`](Ioverse/Moncom.lean#L40) | [Price response](https://github.com/oligopod/trade/blob/dca634509e3e8f39a3ef50ec100b6370a1aed0cd/R/Armington.R#L112) | [Script](../ci/check-armington.R) | [Section 232](https://oligopod.github.io/trade/articles/section232-supply.html) |
 
 ## financial
 
