@@ -36,6 +36,34 @@ For release tooling, run `python3 -B -m unittest discover -s ci/release`.
   Record findings, responses and test evidence in the pull request.
   Resolve material findings and verify relevant checks before merging.
 
+### Requirements for every new model
+
+- **Inheritance.** Inspect existing model classes in the package and its
+  dependencies, including `antitrust`. Inherit from the closest compatible
+  class and override methods where the economics differ. If no class fits,
+  name the closest candidate in the model documentation and explain which
+  assumption or data requirement rules it out.
+- **Operations.** Check the shared API and comparable models in the package.
+  Implement or inherit every applicable operation, including entry, exit,
+  quality or mean-value changes, product combinations, mergers and other
+  ownership changes, cost and capacity changes, and combined and sequential
+  counterfactuals. Cover fitting, simulation, equilibrium checks, standard
+  results, welfare and comparisons. Include all applicable package-specific
+  operations, such as tariffs, quotas and policy accounting in `trade`.
+- **Coercion in both directions.** For every other model in the package,
+  assess new-to-existing and existing-to-new conversions separately.
+  Implement each economically valid direction through the package's public
+  API. Reuse `model_transition()` and `respecify()` where applicable. Require
+  any additional inputs explicitly. Document what each conversion preserves,
+  recomputes or discards. Never silently recalibrate.
+- **Verification.** Test public calls on small markets, including inherited
+  methods and both conversion directions. Check economic outcomes and
+  preserved quantities. Test round trips where conversion is lossless.
+  Document why any operation or direction is infeasible and test that
+  unsupported requests fail clearly. Report the parent choice, operation
+  coverage, conversion directions, exceptions and test results in the PR
+  or final report. Flag any feasible but missing capability as unfinished.
+
 ### Scientific checks
 
 - Add a permanent regression test for every confirmed economic bug.
