@@ -2,16 +2,16 @@
 # CmdStan itself, compilers, Git checkouts and research environments are not
 # prerequisites for the supplied-state/deterministic examples.
 .iovrse_packages <- list(
-  antitrust = list(ref = "master", version = "1.0.1.9032", deps = character(),
+  antitrust = list(ref = "master", version = "1.0.1.9033", deps = character(),
     cran = c(Rdpack = "0", BB = "0", numDeriv = "0", nleqslv = "0", SQUAREM = "0")),
   coordination = list(ref = "main", version = "0.1.1.9006", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", numDeriv = "0")),
-  trade = list(ref = "master", version = "0.9.1.9007", deps = c("antitrust", "coordination"),
+  trade = list(ref = "master", version = "0.9.1.9010", deps = c("antitrust", "coordination"),
     cran = c(Rdpack = "0")),
   vertical = list(ref = "main", version = "0.3.1.9026", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", igraph = "0", Matrix = "0", MASS = "0", nleqslv = "0")),
-  financial = list(ref = "main", version = "0.2.0.9009", deps = "antitrust",
-    cran = c(Rdpack = "0", BB = "0", nleqslv = "0", nloptr = "0", cubature = "0", numDeriv = "0", dplyr = "1.0.0")),
+  financial = list(ref = "main", version = "0.2.0.9014", deps = "antitrust",
+    cran = c(Rdpack = "0", BB = "0", nleqslv = "0", nloptr = "0", numDeriv = "0", dplyr = "1.0.0")),
   antitrustBayes = list(ref = "main", version = "0.3.0.9009", deps = c("antitrust", "coordination"),
     cran = c(Rdpack = "0", cmdstanr = "1.0.0", bridgesampling = "1.1.0", digest = "0", posterior = "1.8.0", loo = "2.5.0")),
   competitiontoolbox = list(ref = "master", version = "0.9.1.9004", deps = c("antitrust", "trade", "vertical"),

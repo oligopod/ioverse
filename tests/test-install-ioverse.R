@@ -66,7 +66,17 @@ local({
   remote <- Filter(function(x)x$kind=='remote',e$calls)
   stopifnot(identical(vapply(remote,`[[`,character(1),'package'),c('antitrust','financial')),
     is.null(e$installed[[target]][['cmdstanr']]),
-    all(c('BB','numDeriv','nleqslv','SQUAREM','cubature','dplyr') %in% names(e$installed[[target]])))
+    all(c('BB','numDeriv','nleqslv','SQUAREM','nloptr','dplyr') %in% names(e$installed[[target]])))
+
+  # Older financial builds require cubature, which the installer no longer supplies.
+  e <- fresh()
+  e$set_version('antitrust', minimum('antitrust'), visible)
+  e$set_version('financial', '0.2.0.9013', visible)
+  plan <- e$ioverse_install_plan('financial', lib = target)
+  stopifnot(identical(plan$Package[plan$Action == 'install'], 'financial'))
+  e$set_version('financial', minimum('financial'), visible)
+  plan <- e$ioverse_install_plan('financial', lib = target)
+  stopifnot(all(plan$Action == 'keep'))
 
   # Upgrade the pre-network vertical build and install igraph before vertical.
   e <- fresh()
@@ -85,18 +95,26 @@ local({
     !is.null(e$installed[[target]][['igraph']]),
     !is.null(e$installed[[target]][['cmdstanr']]))
 
-  # Older antitrust rejects panel extensions with multiple market sizes.
+  # Refresh packages that predate statutory duties and the updated trade summary.
   e <- fresh()
-  e$set_version('antitrust', '1.0.1.9031', visible)
+  e$set_version('antitrust', '1.0.1.9032', visible)
   plan <- e$ioverse_install_plan('antitrust', lib = target)
   stopifnot(identical(plan$Action, 'install'), identical(plan$Library, target))
-  e$set_version('antitrust', '1.0.1.9033', visible)
+  e$set_version('antitrust', minimum('antitrust'), visible)
   plan <- e$ioverse_install_plan('antitrust', lib = target)
   stopifnot(identical(plan$Action, 'keep'), identical(plan$Library, visible))
 
+  e$set_version('coordination', minimum('coordination'), visible)
+  e$set_version('trade', '0.9.1.9009', visible)
+  plan <- e$ioverse_install_plan('trade', lib = target)
+  stopifnot(identical(plan$Package[plan$Action == 'install'], 'trade'))
+  e$set_version('trade', minimum('trade'), visible)
+  plan <- e$ioverse_install_plan('trade', lib = target)
+  stopifnot(all(plan$Action == 'keep'))
+
   # The Bayesian method must consume seed before calling the deterministic solver.
   e <- fresh()
-  e$set_version('antitrust', '1.0.1.9032', visible)
+  e$set_version('antitrust', minimum('antitrust'), visible)
   e$set_version('coordination', minimum('coordination'), visible)
   e$set_version('antitrustBayes', '0.3.0.9008', visible)
   plan <- e$ioverse_install_plan('antitrustBayes', lib = target)
@@ -158,9 +176,9 @@ local({
   e <- fresh(); e$set_version('antitrust','99.0.0'); e$set_version('financial',minimum('financial'))
   required <- unlist(lapply(e$.iovrse_packages[e$.iovrse_order('financial')],
                             function(spec) names(spec$cran)), use.names = FALSE)
-  for (p in setdiff(required, 'cubature')) e$set_version(p, '99.0.0')
+  for (p in setdiff(required, 'nloptr')) e$set_version(p, '99.0.0')
   e$install_iovrse('financial',lib=target,quiet=TRUE,build_vignettes=FALSE)
-  stopifnot(length(e$calls)==1L,identical(e$calls[[1L]]$packages,'cubature'))
+  stopifnot(length(e$calls)==1L,identical(e$calls[[1L]]$packages,'nloptr'))
 
   # A stale branch is not a successful install merely because the adapter returned.
   e <- fresh(); e$.iovrse_install_remote <- function(package,ref,lib,quiet,build_vignettes)e$set_version(package,'0.99.43',lib)
