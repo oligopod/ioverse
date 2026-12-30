@@ -141,6 +141,15 @@ theorem linked_outside_mass (active : List I) (w s : I → R) (Z : R)
     exact total_congr active shares
   grind
 
+/-- A common score normalization preserves shares, but the monetary loss
+must undo the change of reference. v0 and v1 use the same monetary origin. -/
+theorem linked_score_origin (v0 v1 ref0 ref1 a : R) (slope : a ≠ 0) :
+    ((v1 - a * ref1) - (v0 - a * ref0)) / a + (ref1 - ref0) =
+      (v1 - v0) / a := by
+  have inv := Field.mul_inv_cancel slope
+  simp only [Field.div_eq_mul_inv]
+  grind
+
 /-- Path additivity for linked buyer losses requires the intermediate
 score AND rent to be carried forward. The signed slope and buyer mass
 stay fixed. Scores are log inclusive masses and rents are ex ante. -/

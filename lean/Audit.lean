@@ -221,3 +221,4 @@ import Ioverse
 #print axioms Ioverse.projected_rate
 #print axioms Ioverse.linked_outside_mass
 #print axioms Ioverse.linked_auction_path
+#print axioms Ioverse.linked_score_origin

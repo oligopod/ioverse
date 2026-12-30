@@ -58,6 +58,12 @@ probability ratio. The historical fixture test uses archived shares and
 winner margins to check the new CV independently. This outside-probability
 check requires a positive outside option.
 
+When the reference cost changes, log scores are expressed relative to
+different monetary origins. `linked_score_origin` restores the difference
+between those reference costs. In a closed auction a common unit cost
+increase leaves winning shares unchanged and increases the buyer's loss
+by one per opportunity, holding wholesale prices and rents fixed.
+
 `linked_auction_path` proves additivity when both the intermediate log mass
 and the expected rent agree across steps, holding market size and the
 nonzero price slope fixed. The identity is algebraic. The linked quality
