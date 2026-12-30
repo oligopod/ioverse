@@ -153,7 +153,7 @@ jobs:
         shell: bash
         run: |
           set -eu
-          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math bayes-math extra-math network-math market-proofs horizontal-examples network-examples inference-examples section232; do
+          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math debt-games bayes-math extra-math network-math market-proofs horizontal-examples network-examples inference-examples section232; do
             echo "Running ci/check-$check.R"
             Rscript --vanilla "ci/check-$check.R"
           done

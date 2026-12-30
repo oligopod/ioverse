@@ -41,6 +41,7 @@ script in this table after installing the full cohort.
 | [check-demand-math.R](check-demand-math.R) | Logit and CES portfolio pricing, auction rents and vertical bargaining |
 | [check-extra-math.R](check-extra-math.R) | Nested Logit, linear demand, budget shares and additional welfare and decision identities |
 | [check-finance-math.R](check-finance-math.R) | Solvent shares, debt repricing and fixed-rate pooling |
+| [check-debt-games.R](check-debt-games.R) | Debt pricing, quantity commitments, bargaining, auction payments and default under Logit and CES |
 | [check-horizontal-examples.R](check-horizontal-examples.R) | Removal, budget shares and horizontal merger efficiencies |
 | [check-inference-examples.R](check-inference-examples.R) | Debt selection and repricing, and posterior decisions under asymmetric loss |
 | [check-input-welfare.R](check-input-welfare.R) | Input welfare and rebasing along a sequence of changes |
