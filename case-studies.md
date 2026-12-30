@@ -12,11 +12,13 @@ Select a **target** or **market** in the first column for the data, sources and 
 - [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) ask how competition would change under different ownership.
 - [Trade and supply networks](#trade-and-supply-networks) show who bears the cost of a tariff or a more expensive input.
 
-**Try JetBlue and Spirit first.** Why might the merged airline raise Spirit’s fares? Some passengers would switch to JetBlue, so the company would keep their business.
+**Start with Pennzoil and Quaker State.** After the 1998 merger, if Quaker State raised its price and a customer switched to Pennzoil, the sale stayed with the same company. How well did the model predict Quaker State’s price increase?
 
-1. Open [Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) and find **Examples**. To reproduce the table in R, run `library(antitrust)` and then the example code.
-2. Read the Spirit row. Using Boston–Orlando margins on Boston–Las Vegas gives **35.19%** gross upward pricing pressure, compared with the plaintiffs’ **28.60%**. This index measures the incentive to raise fares. It cannot tell us how much fares would rise.
-3. Follow the [independent check](experiments/case-replication/jetblue.md). Holding margins fixed in dollars instead of as a share of fares brings the estimate down to **31.34%**. Both estimates exceed the plaintiffs’ figure.
+1. Open [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) and find **Examples**. In the `Quaker` row, the first column gives the study’s estimate using data from before and after the merger. The other two give the model’s predictions. All three compare Quaker State with store brands.
+2. The study estimates an increase of about **8%**. The model needs an estimate of how sensitive buyers are to price. Using Quaker State’s estimate gives a predicted increase of **9%**. Using Pennzoil’s gives **17%**.
+3. Now look at `Castrol`. The study finds a similar increase for this rival, while both simulations predict almost no change. A good prediction for one brand can hide a poor fit for its rivals.
+
+To reproduce the comparison, run `library(antitrust)` and the example code in R. To convert the table from log points to rounded percentages, run `round(100 * expm1(logPoints / 100))`.
 
 Select a column heading to sort a table. Where available, **check** links show how the estimate changes under other assumptions.
 

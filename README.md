@@ -28,7 +28,7 @@ Prefer to use the app? Run `competitiontoolbox::ct_shiny()` after installation a
 
 ## Explore a case study
 
-Use the [case studies](case-studies.md) to compare model results with evidence from litigation or published research. Start with [JetBlue and Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) for a pricing pressure calculation using two airline routes. For a full merger simulation, [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.html) shows why selling waste collection routes and selling disposal facilities can have different effects.
+Start with [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html). How close does a merger simulation come to the price changes researchers estimated after the deal? The [case studies guide](case-studies.md) walks through the results for Quaker State and a rival, Castrol. For a merger remedy, try [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.html). Would selling collection routes alone protect customers if the merged firm kept the landfills?
 
 ## Install from R-universe
 

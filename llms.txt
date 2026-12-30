@@ -7,7 +7,7 @@
 - [Choose a package](https://oligopod.github.io/ioverse/#choose-a-package) by economic question.
 - [Install from R-universe](https://oligopod.github.io/ioverse/#install-from-r-universe) in a fresh R session.
 - [First merger in R](https://oligopod.github.io/antitrust/articles/Workflow.md) — In antitrust, calibrate() fits the market, counterfactual() describes a change and simulate() solves for the new equilibrium. Check fitted margins and convergence before interpreting changes.
-- [Case studies](https://oligopod.github.io/ioverse/case-studies.html) — Start with JetBlue and Spirit for a pricing pressure screen or Republic and Santek for a supply chain simulation. Distinguish hypothetical changes in ownership from historical proposals. A pricing pressure index does not predict the equilibrium price change.
+- [Case studies](https://oligopod.github.io/ioverse/case-studies.html) — Start with [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.md). Compare simulated price effects with the study’s retrospective estimates for both merging and rival brands. The output is in log points relative to store brands. Convert to percent with `100 * expm1(logPoints / 100)`. Distinguish historical deals from hypothetical changes in ownership.
 
 ## Package documentation
 
