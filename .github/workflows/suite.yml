@@ -1,5 +1,16 @@
 name: Modern package integration
 on:
+  push:
+    branches: [main]
+    paths:
+      - ci/check-section232.R
+      - experiments/case-replication/section232.csv
+      - .github/workflows/suite.yml
+  pull_request:
+    paths:
+      - ci/check-section232.R
+      - experiments/case-replication/section232.csv
+      - .github/workflows/suite.yml
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -33,12 +44,13 @@ jobs:
         with:
           working-directory: antitrust
           dependencies: '"hard"'
-          extra-packages: any::MASS
-      - name: Check economic behavior and attachment order
+          extra-packages: any::MASS, any::igraph
+      - name: Install the four packages from source
         shell: bash
         run: |
           set -eu
           export R_LIBS="$RUNNER_TEMP/suite"
+          echo "R_LIBS=$R_LIBS" >> "$GITHUB_ENV"
           mkdir -p "$R_LIBS"
           git -C antitrust rev-parse HEAD
           R CMD INSTALL -l "$R_LIBS" antitrust
@@ -50,5 +62,11 @@ jobs:
             git -C "$dest" rev-parse HEAD
             R CMD INSTALL -l "$R_LIBS" "$dest"
           done
+      - name: Compare 56 Section 232 results with USITC Tables F.9 and F.10
+        working-directory: ioverse
+        run: Rscript --vanilla ci/check-section232.R
+      - name: Check economic behavior and attachment order
+        shell: bash
+        run: |
           Rscript --vanilla ioverse/ci/economics.R
           Rscript --vanilla ioverse/ci/attachments.R
