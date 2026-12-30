@@ -60,8 +60,8 @@
 
 - [AT&T and MCI (hypothetical)](https://oligopod.github.io/antitrust/reference/longDistance.md)
 - [Budweiser and Old Style (hypothetical)](https://oligopod.github.io/antitrust/reference/beer.md)
-- [Cable and satellite television](https://oligopod.github.io/vertical/reference/cableTV.md) — What happens if a satellite distributor loses a carriage agreement in a representative market with illustrative contracts?
-- [Labor and product markets](https://oligopod.github.io/vertical/reference/laborNetworks.md) — In five illustrative networks, how does competition for workers interact with competition for customers?
+- [Cable and satellite television](https://oligopod.github.io/vertical/reference/cableTV.md) — What do satellite distributors pay after a cable operator buys a sports network under fixed versus renegotiated contracts?
+- [Labor and product markets](https://oligopod.github.io/vertical/reference/laborNetworks.md) — Can a merger lower wages when the employers sell in separate markets?
 - [Nebraska cattle procurement](https://oligopod.github.io/vertical/reference/spatialBeef.md) — How does common ownership of packing plants affect their bids for cattle in Morrill County?
 
 ## Trade and supply networks
