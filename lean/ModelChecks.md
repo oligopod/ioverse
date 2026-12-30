@@ -44,7 +44,7 @@ weighted sum by market size gives buyer loss. `mixed_auction_loss` checks
 this decomposition for finite sums, given conditional scores and rents.
 It assumes the same draws and weights in both states. It does not derive
 the distribution of order statistics. The [antitrust regression](https://github.com/oligopod/antitrust/pull/33)
-checks CV in R/CVMethods.R against an explicit exit calculation in the
+checks the `Auction2ndBLP` method in `R/BLPCalibration.R` against an explicit exit calculation in the
 zero-dispersion case, including renormalized winner shares.
 
 ## Restricted model evidence
@@ -65,3 +65,6 @@ absolute quantity slope must be nonpositive at the lower bound, zero in the
 interior and nonnegative at the upper bound. [BankRateGame.R](https://github.com/oligopod/financial/blob/main/R/BankRateGame.R)
 computes the gradients and solver steps. The [profit-difference checks](https://github.com/oligopod/financial/blob/main/tests/testthat/test-bank-blocksolve.R)
 perturb actual loan and deposit rates under both treasury regimes.
+The [boundary test](https://github.com/oligopod/financial/pull/19)
+uses both signs of the quantity slope and checks the projected residual
+against one-sided conditions at the lower and upper bounds.
