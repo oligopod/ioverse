@@ -4,12 +4,21 @@ title: Case studies
 
 # Case studies
 
-[Oligopod home](https://oligopod.github.io/) · [Install the packages](./#install-from-r-universe)
+[Oligopod home](https://oligopod.github.io/) · [Package guide](./) · [Install](./#install-from-r-universe)
 
-Select a target or market for data, sources and an R example, or follow a **check** to see how assumptions affect the results.
-Select any column heading to sort that table.
+Select a **target** or **market** in the first column for the data, sources and a worked example. You can read the results without installing R.
 
-[Historical deals](#historical-mergers-and-acquisitions) · [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) · [Trade and supply networks](#trade-and-supply-networks)
+- [Historical deals](#historical-mergers-and-acquisitions) compare model predictions with evidence from actual proposals, including deals that never closed.
+- [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) ask how competition would change under different ownership.
+- [Trade and supply networks](#trade-and-supply-networks) show who bears the cost of a tariff or a more expensive input.
+
+**Try JetBlue and Spirit first.** Why might the merged airline raise Spirit’s fares? Some passengers would switch to JetBlue, so the company would keep their business.
+
+1. Open [Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) and find **Examples**. To reproduce the table in R, run `library(antitrust)` and then the example code.
+2. Read the Spirit row. Using Boston–Orlando margins on Boston–Las Vegas gives **35.19%** gross upward pricing pressure, compared with the plaintiffs’ **28.60%**. This index measures the incentive to raise fares. It cannot tell us how much fares would rise.
+3. Follow the [independent check](experiments/case-replication/jetblue.md). Holding margins fixed in dollars instead of as a share of fares brings the estimate down to **31.34%**. Both estimates exceed the plaintiffs’ figure.
+
+Select a column heading to sort a table. Where available, **check** links show how the estimate changes under other assumptions.
 
 ## Historical mergers and acquisitions
 

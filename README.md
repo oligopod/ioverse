@@ -2,8 +2,17 @@
 
 [Oligopod home](https://oligopod.github.io/) · [Case studies](case-studies.md) · [Install from R-universe](#install-from-r-universe) · [Model checks](#how-we-check-the-models)
 
-The ioverse brings together seven R packages for industrial organization.
-Use them to compare prices, quantities, profits and welfare across market scenarios.
+The ioverse is a collection of seven open-source R packages for studying how firms compete. Start with a market as it is today, change who owns a product or what it costs to supply, and compare prices, sales, profits and consumer welfare.
+
+## Run a first merger simulation
+
+**If firm A buys firm B, how much would B have to cut costs to keep its price from rising?** The [three-firm tutorial](https://oligopod.github.io/antitrust/articles/Workflow.html) works through this question in `antitrust`.
+
+1. Fit the starting market with `calibrate()` using prices, market shares, margins, ownership and market size.
+2. Change ownership with `counterfactual()` and solve for new prices with `simulate()`. In this example, B’s price rises **15.6%**.
+3. Reduce B’s marginal cost and solve again. A **30.3%** saving restores B’s original price, but A’s price still rises **16.5%**. Consumers as a group are still worse off.
+
+Prefer to use the app? Run `competitiontoolbox::ct_shiny()` after installation and follow the [interactive merger example](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html).
 
 ## Choose a package
 
@@ -16,6 +25,10 @@ Use them to compare prices, quantities, profits and welfare across market scenar
 | [financial](https://oligopod.github.io/financial/) | How do debt payments affect prices after a merger? | [Debt and default risk](https://oligopod.github.io/financial/articles/debt-default-merger.html) |
 | [antitrustBayes](https://oligopod.github.io/antitrustBayes/) | How sensitive are merger predictions to uncertainty about demand and conduct? | [Simulate a bank merger](https://oligopod.github.io/antitrustBayes/articles/pnb-merger.html) |
 | [competitiontoolbox](https://oligopod.github.io/competitiontoolbox/) | How can I explore a merger or trade policy interactively and reproduce it in R? | [From the app to R code](https://oligopod.github.io/competitiontoolbox/articles/gui-to-r-merger.html) |
+
+## Explore a case study
+
+Use the [case studies](case-studies.md) to compare model results with evidence from litigation or published research. Start with [JetBlue and Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) for a pricing pressure calculation using two airline routes. For a full merger simulation, [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.html) shows why selling waste collection routes and selling disposal facilities can have different effects.
 
 ## Install from R-universe
 
@@ -35,6 +48,8 @@ Fitting Stan models with `antitrustBayes` also requires CmdStan and a C++ toolch
 
 ## How we check the models
 
-[Lean proofs](lean/README.md) verify selected economic identities.
-[Numerical checks](ci/README.md) test their implementation in R.
-[Independent case replications](experiments/case-replication/README.md) show how changing assumptions affects the estimates.
+- **Does the formula follow from the assumptions?** [Lean proofs](lean/README.md) verify selected economic results. For example, we check the conditions under which cost savings remove the incentive to change prices after a merger.
+- **Does the code recover the result?** [Numerical checks](ci/README.md#numerical-checks) apply the calculated savings and solve the market again. The [evidence guide](lean/Evidence.md) connects each result to its proof, implementation and tests.
+- **Which assumptions matter in practice?** [Independent case replications](experiments/case-replication/README.md) reconstruct selected estimates and vary the inputs. In [Philadelphia banking](experiments/case-replication/pnb.md), the data cannot tell us how attractive a single merged account would be to depositors. That assumption alone changes estimated annual losses by $9.45 million.
+
+[AI guide to package documentation, examples and checks](https://oligopod.github.io/ioverse/llms.txt)
