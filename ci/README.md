@@ -1,61 +1,29 @@
-# ioverse checks and CI
+# Checking the ioverse in R
 
-Use these checks for the installer, package interoperability and economic
-results. Start in the ioverse repository root.
+Does the model return to the original prices when the merging firms cut costs by the amounts the formula prescribes? Start with the horizontal merger check below. It calculates the savings, applies them and solves for prices again. Other checks cover trade, supply chains, financial constraints and model uncertainty.
 
-## Quick checks
+[Find a numerical check](#numerical-checks) · [Trace a result to its proof](../lean/Evidence.md) · [Test an installation](#quick-checks) · [Check package compatibility](#local-integration)
 
-```sh
-Rscript --vanilla tests/test-verifier.R
-Rscript --vanilla tests/test-install-ioverse.R
-Rscript --vanilla tests/test-install-local.R
-```
+## Worked checks for economic assumptions
 
-These exercise the dependency action, installer planning and an offline
-installation. The dependency action checks the source revision, declared
-version constraint, loaded version and requested exports. Supply paths from
-the workspace root and the full resolved commit SHA. Install the source into
-an isolated library first to establish the provenance of the loaded build.
-
-## Local integration
-
-Install `antitrust`, `coordination`, `trade` and `vertical` in dependency
-order in a fresh library on `R_LIBS`. See the [local installer guide](../tools/README.md#local-development-and-ci)
-for building sibling checkouts into a designated library. When the seven
-package source checkouts are siblings of ioverse, run the metadata and
-dependency boundary checks.
+Run these from the repository root with the installed packages. Each reports
+its results and stops if the economic comparison fails. The
+[verification guide](../lean/Evidence.md) pairs the checks with the applicable
+equations, assumptions and package sources.
 
 ```sh
-Rscript --vanilla tests/test-cohort.R ..
-Rscript --vanilla tests/test-boundaries.R ..
+Rscript --vanilla ci/check-horizontal-examples.R
+Rscript --vanilla ci/check-stackelberg.R
+Rscript --vanilla ci/check-network-examples.R
+Rscript --vanilla ci/check-inference-examples.R
 ```
 
-Run `Rscript --vanilla ci/economics.R` and
-`Rscript --vanilla ci/attachments.R` for the core integration checks.
-
-To compare two cohorts, run `Rscript --vanilla ci/economics.R baseline.rds`
-against the original library with an unused output filename. Repeat with the
-same file and the candidate library to compare the recorded outputs at
-tolerance 1e-7. Use `ci/attachments.R --baseline` with older packages that use
-distinct proposal wrappers. This mode omits the shared re-export assertions.
-Each attachment order runs in a new process.
-
-The core check covers all 24 permutations of antitrust, coordination, trade
-and vertical. With all seven packages installed, also run
-`Rscript --vanilla ci/attachments.R --all`. The Linux ordinary-use job runs
-these seven rotations. Each package is requested first and last once and
-each pair in both orders. Since financial depends on antitrust, R can attach
-antitrust before its explicit turn. The check uses the resulting search path
-for masked names and verifies shared comparison functions across packages.
-
-The standalone economics run requires model-specific checks at every expected
-stage, tests default and explicit promotion routes, and compares selected
-leadership and PCAIDS results to numerical benchmarks. The standard tariff
-route reports effective costs. The accounting route reports physical costs.
-Only the latter is the default for the Logit Bertrand fixture.
-
-The economics and attachment scripts came from [antitrust](https://github.com/oligopod/antitrust/tree/63a9861/ci).
-The scripts retain their original package license.
+The horizontal example holds prices fixed for removal, compares two
+budget-share systems and solves a merger again with joint cost savings.
+The plant example differentiates revenue after reallocating a follower's
+capacity. The network examples vary conduct, sourcing and circular input
+requirements. The last script separates selection from repricing and carries
+a two-point posterior through a decision under asymmetric losses.
 
 ## Numerical checks
 
@@ -142,6 +110,60 @@ have the same keys and product labels before comparing prices. The
 [regression test](check-bayes.R) reverses one ordering and checks that the
 exited product C has a missing price and entrant D has a finite price.
 
+## Quick checks
+
+```sh
+Rscript --vanilla tests/test-verifier.R
+Rscript --vanilla tests/test-install-ioverse.R
+Rscript --vanilla tests/test-install-local.R
+```
+
+These exercise the dependency action, installer planning and an offline
+installation. The dependency action checks the source revision, declared
+version constraint, loaded version and requested exports. Supply paths from
+the workspace root and the full resolved commit SHA. Install the source into
+an isolated library first to establish the provenance of the loaded build.
+
+## Local integration
+
+Install `antitrust`, `coordination`, `trade` and `vertical` in dependency
+order in a fresh library on `R_LIBS`. See the [local installer guide](../tools/README.md#local-development-and-ci)
+for building sibling checkouts into a designated library. When the seven
+package source checkouts are siblings of ioverse, run the metadata and
+dependency boundary checks.
+
+```sh
+Rscript --vanilla tests/test-cohort.R ..
+Rscript --vanilla tests/test-boundaries.R ..
+```
+
+Run `Rscript --vanilla ci/economics.R` and
+`Rscript --vanilla ci/attachments.R` for the core integration checks.
+
+To compare two cohorts, run `Rscript --vanilla ci/economics.R baseline.rds`
+against the original library with an unused output filename. Repeat with the
+same file and the candidate library to compare the recorded outputs at
+tolerance 1e-7. Use `ci/attachments.R --baseline` with older packages that use
+distinct proposal wrappers. This mode omits the shared re-export assertions.
+Each attachment order runs in a new process.
+
+The core check covers all 24 permutations of antitrust, coordination, trade
+and vertical. With all seven packages installed, also run
+`Rscript --vanilla ci/attachments.R --all`. The Linux ordinary-use job runs
+these seven rotations. Each package is requested first and last once and
+each pair in both orders. Since financial depends on antitrust, R can attach
+antitrust before its explicit turn. The check uses the resulting search path
+for masked names and verifies shared comparison functions across packages.
+
+The standalone economics run requires model-specific checks at every expected
+stage, tests default and explicit promotion routes, and compares selected
+leadership and PCAIDS results to numerical benchmarks. The standard tariff
+route reports effective costs. The accounting route reports physical costs.
+Only the latter is the default for the Logit Bertrand fixture.
+
+The economics and attachment scripts came from [antitrust](https://github.com/oligopod/antitrust/tree/63a9861/ci).
+The scripts retain their original package license.
+
 ## Package workflow timings
 
 Run `python3 ci/action_timings.py --package vertical --limit 20 > vertical-runs.csv`
@@ -194,24 +216,3 @@ For each release candidate, choose a release version, remove `Remotes` from
 the submission source, and check that required package versions are available
 through CRAN. Submit dependencies first. Build and check the source tarball
 with `R CMD check --as-cran` in a clean library before submission.
-
-## Worked checks for economic assumptions
-
-Run these from the repository root with the installed packages. Each reports
-its results and stops if the economic comparison fails. The
-[verification guide](../lean/Evidence.md) pairs the checks with the applicable
-equations, assumptions and package sources.
-
-```sh
-Rscript --vanilla ci/check-horizontal-examples.R
-Rscript --vanilla ci/check-stackelberg.R
-Rscript --vanilla ci/check-network-examples.R
-Rscript --vanilla ci/check-inference-examples.R
-```
-
-The horizontal example holds prices fixed for removal, compares two
-budget-share systems and solves a merger again with joint cost savings.
-The plant example differentiates revenue after reallocating a follower's
-capacity. The network examples vary conduct, sourcing and circular input
-requirements. The last script separates selection from repricing and carries
-a two-point posterior through a decision under asymmetric losses.

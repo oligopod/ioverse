@@ -1,6 +1,19 @@
 # JetBlue–Spirit
 
-**Spirit's screen is larger in both markets across all four transfer assumptions. The magnitude travels less well.** Calibrate one margin for each airline on Boston–Orlando and transfer them to Boston–Las Vegas. The plaintiffs report Las Vegas GUPPIs of 2.4% for JetBlue and 28.6% for Spirit.
+**Why was Spirit’s incentive to raise fares larger?** If passengers switch in proportion to market shares, about half of Spirit’s lost passengers choose JetBlue. About a quarter switch in the opposite direction. Each dollar the merged airline recaptures also represents a larger share of Spirit’s lower fare.
+
+The plaintiffs’ gross upward pricing pressure index (GUPPI) measures that incentive before cost savings and competitive responses. The [R example](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.html) compares the two airlines within each route.
+
+| Route from Boston | Switch from Spirit to JetBlue | Switch from JetBlue to Spirit | Spirit GUPPI | JetBlue GUPPI |
+|---|---:|---:|---:|---:|
+| Orlando | 49.4% | 25.9% | 26.3% | 3.1% |
+| Las Vegas | 47.7% | 23.7% | 28.6% | 2.4% |
+
+The switching estimates use the passenger shares presented at trial. The two rightmost columns come from the plaintiffs’ analysis. The indices do not tell us how much fares would rise.
+
+## Additional sensitivity check
+
+Margins can differ by route. As a stress test, the replication script holds each airline’s margin fixed across routes and changes the period used to measure passenger shares. The table shows the resulting Las Vegas indices when the calculation starts from Orlando.
 
 | Shares used on both routes | Margin held fixed | JetBlue | Spirit |
 |---|---|---:|---:|

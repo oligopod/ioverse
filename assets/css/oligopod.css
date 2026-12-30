@@ -1,0 +1,74 @@
+/* Shared by the ioverse guide and the seven package sites. */
+:root {
+  --io-paper: #fffcf5;
+  --io-ink: #1c3236;
+  --io-link: #075c62;
+  --io-accent: #953a21;
+  --io-rule: #b5bcb1;
+}
+html body {
+  background: var(--io-paper);
+  color: var(--io-ink);
+  --bs-body-bg: var(--io-paper);
+  --bs-body-color: var(--io-ink);
+  --bs-heading-color: var(--io-ink);
+  --bs-link-color-rgb: 7, 92, 98;
+  --bs-link-hover-color-rgb: 149, 58, 33;
+  --bs-link-underline-offset: .22em;
+}
+body .markdown-body, body main#main {
+  font: 1.05rem/1.62 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+body .markdown-body :is(h1,h2,h3), body main#main :is(h1,h2,h3),
+body nav a.navbar-brand {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--io-ink);
+  text-wrap: balance;
+}
+body .markdown-body h1, body main#main h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  letter-spacing: -.025em;
+}
+body .markdown-body h2, body main#main h2 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  border-bottom: none;
+  margin: 1.9rem 0 .9rem;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--io-rule);
+}
+body .markdown-body h3, body main#main h3 { font-size: 1.42rem; }
+body .markdown-body a, body main#main a:not(.btn), body aside a:not(.btn) {
+  color: var(--io-link);
+  text-underline-offset: .2em;
+}
+body .markdown-body a:hover, body main#main a:not(.btn):hover,
+body aside a:not(.btn):hover { color: var(--io-accent); }
+body .markdown-body p a, body .markdown-body li a { text-decoration: underline; }
+body .markdown-body a:focus-visible, body main#main a:focus-visible {
+  outline: 2px solid var(--io-accent);
+  outline-offset: 3px;
+}
+body nav.navbar.bg-light {
+  background-color: var(--io-paper) !important;
+  border-bottom: 1px solid var(--io-rule);
+}
+body nav a.navbar-brand { font-size: 1.45rem; color: var(--io-link); }
+body .markdown-body table, body main#main table { font-size: .96rem; }
+body .markdown-body table th, body main#main table th {
+  background-color: #e8f0eb;
+  color: var(--io-ink);
+}
+body .markdown-body pre, body main#main pre {
+  font-size: .9rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+@media (max-width: 640px) {
+  body .markdown-body, body main#main { font-size: 1rem; }
+  body .markdown-body table, body main#main table { font-size: .9rem; }
+  body main#main table { display: block; overflow-x: auto; }
+}

@@ -1,12 +1,16 @@
 # Economic results verified in Lean
 
-The package sections cover **33 economic results and four statistical
-derivations**. [Ten extensions](#ten-extensions) examine nine economic
-questions and one statistical transformation in more depth.
-The [audit](Audit.lean) counts 179 named theorems, including
-intermediate steps, special cases and shared algebra.
+How much would costs have to fall for a merger to leave prices unchanged?
+Start with [compensating cost reductions](Screens.md#pressure-and-compensating-costs).
+The proof checks the firms’ incentives at the original prices. The
+[worked example](https://oligopod.github.io/antitrust/articles/Workflow.html)
+applies those savings and solves for prices again. A separate question
+is whether the firms could achieve those savings.
 
-[Match each result to code, checks and examples](Evidence.md)
+Lean checks each mathematical step against the stated assumptions. Browse
+**33 economic results and four statistical derivations** by package, or
+[trace a result to code, checks and examples](Evidence.md).
+[Ten extensions](#ten-extensions) explore additional assumptions.
 
 [antitrust](#antitrust) · [vertical](#vertical) · [coordination](#coordination) ·
 [trade](#trade) · [financial](#financial) · [antitrustBayes](#antitrustbayes) ·
@@ -282,6 +286,8 @@ clearing on a DAG. Run `Rscript --vanilla ci/check-network-math.R` from
 the repository root for the numerical checks.
 
 ## Reproduce the checks
+
+The [audit](Audit.lean) counts 179 named theorems, including intermediate steps, special cases and shared algebra.
 
 The proofs use exact arithmetic with Lean 4.24.0 and its standard library.
 The R packages do not require Lean.

@@ -8,7 +8,7 @@ Which conclusions survive a change in the assumptions? Each exhibit starts from 
 | [Philadelphia National Bank](pnb.md) | Depositors lose an estimated $2.82 million a year if the merged bank keeps both accounts. | Would one account match PNB’s quality ($11.86 million loss) or improve enough to preserve both accounts’ combined demand at a common rate ($2.40 million loss)? |
 | [Tempur Sealy](tempur.md) | The wholesale price of the TS product at the competing retailer rises throughout the negotiated grid. | The retail sign depends on within-store substitution and bargaining weights. |
 | [MillerCoors](miller.md) | The published nested calibration reproduces the reported increase in the common premium to the cent. | The simple Logit example gives a decrease. The binding firm and fitted costs differ. |
-| [JetBlue–Spirit](jetblue.md) | Spirit has the larger gross pricing pressure on both routes. | Transferring margin fractions from Orlando overpredicts Spirit’s Las Vegas screen by 6.59 percentage points. |
+| [JetBlue–Spirit](jetblue.md) | More passengers would switch from Spirit to JetBlue than in reverse under proportional switching. Spirit also charged less. Both factors magnify its pricing pressure. | Passenger shares alone cannot establish how many travelers would switch airlines. |
 | [Anthem–Cigna](anthem.md) | The published profit gains of roughly 13% and 46% both reproduce. | The competing diversion targets cannot both be fit under the stated assumptions. The printed dollar calibration needs reconciliation. |
 
 ## Reproduce the exhibits

@@ -1,7 +1,6 @@
 # Republic–Santek in Chattanooga
 
-**Either single-tier sale leaves substantial predicted consumer harm.** The
-conclusion holds for five calibrations in [the results](republic.csv).
+**Would selling only collection routes or only disposal facilities protect customers?** All five [model calibrations](republic.csv) predict that customers would still lose under either remedy.
 Disposal prices tell a more complicated story because the mix of routes
 changes and some negotiated fees become internal transfers.
 

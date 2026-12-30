@@ -12,22 +12,6 @@ For instance, to check whether joint cost savings restore prices, follow
 The R example applies the unrounded savings, solves again and checks local
 profit curvature. Neither calculation establishes a unique equilibrium.
 
-## Reproduction
-
-Run `bash check.sh` in `lean/` with the [pinned toolchain](lean-toolchain).
-Run the linked **script** from the repository root with the relevant
-packages installed, for example `Rscript --vanilla ci/check-horizontal-examples.R`.
-A **package test** runs inside its own package's test suite. Worked guides
-include the R code or point to the corresponding script. The fitted
-measurement-error study uses saved results. The other Bayesian checks linked
-here use deterministic inputs and require no sampler.
-
-The source links identify specific revisions. For an application, record
-the installed revisions, data, assumptions, units, ownership and baseline.
-Compare fitted moments with observations and retain convergence diagnostics
-for each scenario. The numerical examples check representative inputs.
-Their tolerances and conclusions apply to those examples.
-
 ## antitrust
 
 | Derivation | Lean theorem | Implementation | Check | Example |
@@ -102,3 +86,19 @@ Use the [GUI-to-R guide](https://github.com/oligopod/competitiontoolbox/blob/355
 to reproduce the selected scenario. The [interaction tests](https://github.com/oligopod/competitiontoolbox/blob/35570dba156ddead2af55a227d7506221b89a74a/tests/testthat/test-app-interactions.R)
 replay displayed scripts in clean R sessions. For an exhibit, also compare
 the displayed units, selected products and rounded values with the R output.
+
+## Reproduction
+
+Run `bash check.sh` in `lean/` with the [pinned toolchain](lean-toolchain).
+Run the linked **script** from the repository root with the relevant
+packages installed, for example `Rscript --vanilla ci/check-horizontal-examples.R`.
+A **package test** runs inside its own package's test suite. Worked guides
+include the R code or point to the corresponding script. The fitted
+measurement-error study uses saved results. The other Bayesian checks linked
+here use deterministic inputs and require no sampler.
+
+The source links identify specific revisions. For an application, record
+the installed revisions, data, assumptions, units, ownership and baseline.
+Compare fitted moments with observations and retain convergence diagnostics
+for each scenario. The numerical examples check representative inputs.
+Their tolerances and conclusions apply to those examples.
