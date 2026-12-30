@@ -12,13 +12,13 @@ Select a **target** or **market** in the first column for the data, sources and 
 - [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) ask how competition would change under different ownership.
 - [Trade and supply networks](#trade-and-supply-networks) show who bears the cost of a tariff or a more expensive input.
 
-**Start with Pennzoil and Quaker State.** After the 1998 merger, if Quaker State raised its price and a customer switched to Pennzoil, the sale stayed with the same company. How well did the model predict Quaker State’s price increase?
+**Start with Pennzoil and Quaker State.** After their 1998 merger, a customer who switched from Quaker State to Pennzoil still bought from the same company. How much would that change the incentive to raise Quaker State’s price?
 
-1. Open [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) and find **Examples**. In the `Quaker` row, the first column gives the study’s estimate using data from before and after the merger. The other two give the model’s predictions. All three compare Quaker State with store brands.
-2. The study estimates an increase of about **8%**. The model needs an estimate of how sensitive buyers are to price. Using Quaker State’s estimate gives a predicted increase of **9%**. Using Pennzoil’s gives **17%**.
-3. Now look at `Castrol`. The study finds a similar increase for this rival, while both simulations predict almost no change. A good prediction for one brand can hide a poor fit for its rivals.
+1. Open [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) and find the last table under **Examples**. Read across the `Quaker` row. The study estimates that its price rose about **8%** relative to store brands. The two simulations predict **9%** and **17%**.
+2. Both simulations assume firms compete by setting prices. Each uses a different brand’s estimate of price sensitivity. Using Pennzoil’s estimate instead of Quaker State’s implies fewer customers leave when Quaker State raises its price. It also implies more profit on each sale Pennzoil picks up. Both effects favor a larger price increase.
+3. Check the `Castrol` row. The study estimates a similar increase for this rival, while both simulations predict almost no change. A good prediction for one brand can hide a poor fit for its rivals.
 
-To reproduce the comparison, run `library(antitrust)` and the example code in R. To convert the table from log points to rounded percentages, run `round(100 * expm1(logPoints / 100))`.
+To reproduce the comparison, run `library(antitrust)` and the example code in R. The first table shows how the two estimates change the model’s view of the market before the merger.
 
 Select a column heading to sort a table. Where available, **check** links show how the estimate changes under other assumptions.
 
