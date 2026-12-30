@@ -82,9 +82,9 @@ CES uses the stipulated rule $m_j=(1-b)/[\gamma-(\gamma-1)rS]$.
 cost 3, weight 1, benchmark price 5, expenditure 10, elasticity 4,
 debt 0.35, buyer power 0.4 and benchmark outside share distributed
 Beta(2,3). The rule gives 4.45243. Taking expected log-index gain
-$E[-10\log(1-T)/3]$ as the buyer objective gives a positive derivative
-of 0.26211 with respect to log price at that solution. Maximizing the
-log Nash product numerically on [3.2,8] gives 4.66741. This example
+$E[-10\log(1-T)/3]$ as the buyer objective, the derivative
+of the weighted log Nash product with respect to log price is 0.26211 at
+that solution. Maximizing the log Nash product on [3.2,8] gives 4.66741. This example
 rules out identifying the rule with this particular Nash objective.
 
 ## Auctions
