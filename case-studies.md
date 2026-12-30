@@ -8,17 +8,9 @@ title: Case studies
 
 Select a **target** or **market** in the first column for the data, sources and a worked example. You can read the results without installing R.
 
-- [Historical deals](#historical-mergers-and-acquisitions) include completed mergers such as Pennzoil–Quaker State and proposed mergers the parties never consummated, such as JetBlue–Spirit.
+- [Historical deals](#historical-mergers-and-acquisitions) include completed mergers and actual proposals the parties never consummated, such as JetBlue–Spirit.
 - [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) are what-if exercises. How would beer prices change if Budweiser acquired Old Style?
 - [Trade and supply networks](#trade-and-supply-networks) show who bears the cost of a tariff or a more expensive input.
-
-**Start with Pennzoil and Quaker State.** After their 1998 merger, a customer who switched from Quaker State to Pennzoil still bought from the same company. How much would that change the incentive to raise Quaker State’s price?
-
-1. Open [Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html) and find the last table under **Examples**. Read across the `Quaker` row. The study estimates that its price rose about **8%** relative to store brands. The two simulations predict **9%** and **17%**.
-2. Both simulations assume firms compete by setting prices. Each uses a different brand’s estimate of price sensitivity. Using Pennzoil’s estimate instead of Quaker State’s implies fewer customers leave when Quaker State raises its price. It also implies more profit on each sale Pennzoil picks up. Both effects favor a larger price increase.
-3. Check the `Castrol` row. The study estimates a similar increase for this rival, while both simulations predict almost no change. A good prediction for one brand can hide a poor fit for its rivals.
-
-To reproduce the comparison, run `library(antitrust)` and the example code in R. The first table shows how the two estimates change the model’s view of the market before the merger.
 
 Select a column heading to sort a table. Where available, **check** links show how the estimate changes under other assumptions.
 
