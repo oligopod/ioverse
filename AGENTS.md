@@ -56,6 +56,9 @@ For release tooling, run `python3 -B -m unittest discover -s ci/release`.
   API. Reuse `model_transition()` and `respecify()` where applicable. Require
   any additional inputs explicitly. Document what each conversion preserves,
   recomputes or discards. Never silently recalibrate.
+  Conversions between two existing models are exempt from these requirements
+  unless the user explicitly requests them. Editing an existing model does
+  not make it a new model.
 - **Verification.** Test public calls on small markets, including inherited
   methods and both conversion directions. Check economic outcomes and
   preserved quantities. Test round trips where conversion is lossless.
