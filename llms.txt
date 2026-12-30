@@ -24,7 +24,7 @@
 - [Economic proofs](https://oligopod.github.io/ioverse/lean/) — Check the assumptions behind selected results.
 - [Evidence guide](https://oligopod.github.io/ioverse/lean/Evidence.html) — Trace a result from derivation to package code, numerical check and worked example.
 - [Numerical checks](https://oligopod.github.io/ioverse/ci/#numerical-checks) — Test whether the implementation recovers known results.
-- [Independent replications](https://oligopod.github.io/ioverse/experiments/case-replication/) — Reconstruct six estimates and test sensitivity. Report the baseline, units, changed assumption and comparison benchmark with each estimate.
+- [Independent replications](https://oligopod.github.io/ioverse/experiments/case-replication/) — Reconstruct merger and tariff estimates and test sensitivity. Report the baseline, units, changed assumption and comparison benchmark with each estimate.
 
 ## Related examples
 
@@ -67,7 +67,7 @@
 
 ## Trade and supply networks
 
-- [US steel and aluminum tariffs under Section 232](https://oligopod.github.io/trade/reference/section232.md) — Why does cutting the steel duty from 25% to 10% lower domestic output even when the domestic price stays fixed?
+- [US steel and aluminum tariffs under Section 232](https://oligopod.github.io/trade/reference/section232.md) — Why does cutting the steel duty from 25% to 10% lower domestic output even when the domestic price stays fixed? · [33 downstream industries](https://oligopod.github.io/vertical/articles/section232-industries.html) · [USITC check](https://oligopod.github.io/ioverse/experiments/case-replication/section232.html)
 - [Coal deliveries to two power plants](https://oligopod.github.io/vertical/reference/coalPower.md) — Which plant’s coal bill rises more when a shared supplier raises its price?
 - [Tennessee Valley Authority grid](https://oligopod.github.io/vertical/reference/tvaGrid.md) — How does pumping efficiency at a storage plant affect coal requirements for a fixed volume of electricity deliveries?
 - [Gas and electricity in paper production](https://oligopod.github.io/vertical/reference/paperEnergy.md) — How much of a gas price increase reaches a paper mill through its electricity bill?
