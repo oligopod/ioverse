@@ -8,7 +8,7 @@ applies those savings and solves for prices again. A separate question
 is whether the firms could achieve those savings.
 
 Lean checks each mathematical step against the stated assumptions. Browse
-**33 economic results and four statistical derivations** by package, or
+**38 economic results and four statistical derivations** by package, or
 [trace a result to code, checks and examples](Evidence.md).
 [Ten extensions](#ten-extensions) explore additional assumptions.
 
@@ -94,6 +94,9 @@ Lean checks each mathematical step against the stated assumptions. Browse
    $r$ satisfies $Hr<r$ componentwise, physical output is unique and exists
    for every final demand. Nonnegative demand gives nonnegative output.
    This conclusion holds at fixed requirements. [Productivity certificate](Markets.md#productive-circular-blocks)
+7. **Monopolistic competition.** A specific duty shifts the CES supplier's
+   quote. With Logit the gross ad valorem factor determines the markup.
+   [Perceived demand and optimal prices](Armington.md#monopolistic-competition-in-a-network)
 
 ## coordination
 
@@ -127,6 +130,15 @@ Lean checks each mathematical step against the stated assumptions. Browse
 3. **Price indices.** A fixed-basket change equals a weighted average of
    product price relatives. Changing the basket distinguishes Paasche from
    Laspeyres. [Price indices](QuotaIndex.md#price-indices)
+4. **Competitive supply.** A quota or capacity limit can leave a
+   price-taking seller a positive scarcity rent. [Price rule](Armington.md#prices-and-quantity-limits)
+5. **Armington uniqueness.** The equilibrium is unique if demand slopes
+   down or some source has slack. [All-capped exception](Armington.md#uniqueness-and-its-limit)
+6. **Ownership and surplus.** Regrouping separate competitive sources
+   leaves their incentives intact. [Portfolio deviations and rents](Armington.md#ownership-and-producer-surplus)
+7. **Flat supply.** Competitive and monopolistically competitive suppliers
+   can predict identical tariff responses with different marginal costs.
+   [Price and quantity equivalence](Armington.md#when-the-two-models-agree)
 
 ## financial
 
@@ -198,7 +210,7 @@ shows why a correct portfolio payment can conceal bid-level differences.
 
 ## Reproduce the checks
 
-The [audit](Audit.lean) counts 179 named theorems, including intermediate steps, special cases and shared algebra.
+The [audit](Audit.lean) counts 195 named theorems, including intermediate steps, special cases and shared algebra.
 
 The proofs use exact arithmetic with Lean 4.24.0 and its standard library.
 The R packages do not require Lean.
@@ -219,6 +231,7 @@ indices count repeatedly. Economic sign interpretations assume real-valued input
 | Area | Proof scope and assumptions | Independent checks |
 | --- | --- | --- |
 | Multiproduct Logit and CES, second-score auctions and vertical bargaining | [Demand, diversion, score gaps and bargaining](Demand.md) | [Solved margins, diversion and transfers](../ci/check-demand-math.R) |
+| Trade and network pricing | [Competitive supply and monopolistic competition](Armington.md) | [Direct market solves, integration and profit maximization](../ci/check-armington.R) |
 | Production networks | [Flow derivatives, ownership and recursive clearing](Network.md) | [Material balance, shipment derivatives and profit gradients](../ci/check-network-math.R) |
 | Consumer welfare, multiproduct Cournot and circular production | [Baselines, inverse demand and productivity](Markets.md) | [Equivalent prices, profit gradients and block solves](../ci/check-market-proofs.R) |
 | Coordination | [Grim Trigger thresholds, leadership and core-fringe conditions](Coordination.md) | [Discounted payoffs and incentives](../ci/check-coordination-math.R) |

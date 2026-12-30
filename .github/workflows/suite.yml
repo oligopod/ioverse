@@ -4,11 +4,17 @@ on:
     branches: [main]
     paths:
       - ci/check-section232.R
+      - ci/check-armington.R
+      - lean/Ioverse/Armington.lean
+      - lean/Ioverse/Moncom.lean
       - experiments/case-replication/section232.csv
       - .github/workflows/suite.yml
   pull_request:
     paths:
       - ci/check-section232.R
+      - ci/check-armington.R
+      - lean/Ioverse/Armington.lean
+      - lean/Ioverse/Moncom.lean
       - experiments/case-replication/section232.csv
       - .github/workflows/suite.yml
   workflow_dispatch:
@@ -62,6 +68,9 @@ jobs:
             git -C "$dest" rev-parse HEAD
             R CMD INSTALL -l "$R_LIBS" "$dest"
           done
+      - name: Check competitive supply and monopolistic pricing
+        working-directory: ioverse
+        run: Rscript --vanilla ci/check-armington.R
       - name: Compare 56 Section 232 results with USITC Tables F.9 and F.10
         working-directory: ioverse
         run: Rscript --vanilla ci/check-section232.R
