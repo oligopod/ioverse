@@ -1,17 +1,25 @@
 # Philadelphia National Bank and Girard Trust
 
-**The effect of consolidating two deposit products depends on what happens to their appeal.** At the example's assumed 46.362% outside share, moving to one rate raises or lowers the rate offered to former PNB customers depending on that assumption. Aggregate depositor loss remains positive in both cases.
+**What happens to depositors if Philadelphia National Bank (PNB) and Girard merge?** The first three simulations compare a merged bank with two independent banks. Each uses the same 1960 data, Bertrand competition and a 46.362% outside share. Account quality captures everything depositors value apart from interest, such as branch access and customer service.
+
+1. **Two accounts.** The merged bank keeps both accounts and sets a separate rate for each. It pays 0.213% on the PNB account and 0.263% on the Girard account. Depositors lose an estimated **$2.82 million a year**.
+2. **One account at PNB’s quality.** The Girard option disappears. The merged bank pays 0.377%, more than either rate above, but the loss of choice outweighs that rate increase. Annual losses rise to **$11.86 million**.
+3. **One account with improved quality.** Suppose both original accounts paid the same rate. The new account is good enough to attract as much in deposits at that rate as both accounts together, holding rival rates fixed. The model then solves for the rate the bank would actually choose, 0.258%. Annual losses fall to **$2.40 million**.
+
+The last three rows test other ways to fit demand and model competition. Rate changes are in basis points (bp) relative to each bank’s premerger rate.
 
 | Logit scenario | PNB change (bp) | Girard change (bp) | Annual depositor loss ($ millions) |
 |---|---:|---:|---:|
-| Bertrand, two offers | −13.81 | −21.18 | 2.816 |
-| One offer, default appeal | +2.63 | −9.77 | 11.858 |
-| One offer, pooled appeal | −9.32 | −21.71 | 2.404 |
-| Bertrand, two offers, fit only the parties' ratios | −14.76 | −22.63 | 3.009 |
-| Cournot, two offers, fixed Bertrand demand parameters | −18.26 | −31.28 | 3.775 |
-| Cournot, two offers, refitted | −17.60 | −30.15 | 3.639 |
+| Bertrand, two accounts | −13.81 | −21.18 | 2.816 |
+| One account, PNB quality | +2.63 | −9.77 | 11.858 |
+| One account, improved quality | −9.32 | −21.71 | 2.404 |
+| Bertrand, two accounts, fit only the parties' ratios | −14.76 | −22.63 | 3.009 |
+| Cournot, two accounts, fixed Bertrand demand parameters | −18.26 | −31.28 | 3.775 |
+| Cournot, two accounts, refitted | −17.60 | −30.15 | 3.639 |
 
-The one-offer rows compare a single new rate with each bank's old rate. Both assign the higher inferred marginal value of deposits to the consolidated bank. The default keeps the larger utility intercept. Pooled appeal uses the log of the sum of the two exponentiated intercepts, preserving combined demand at any common rate with rival rates fixed. Both offer the same rate to all customers within each scenario. **The $9.45 million difference between them isolates the appeal assumption.** The banking panel cannot identify the appeal of the combined product.
+Both single-account simulations give the merged bank the higher of the two banks’ estimated marginal values of deposits. Only the assumed quality changes, which accounts for the **$9.45 million difference in annual losses** using unrounded values. The premerger data cannot establish how good the new account would be.
+
+In the Logit model, each account’s utility intercept measures its quality. The default uses the larger intercept, PNB’s. To preserve combined demand at any common rate, the alternative uses `log(exp(qPNB) + exp(qGirard))`, where `qPNB` and `qGirard` are the original intercepts.
 
 ## What is reconstructed
 
