@@ -63,6 +63,15 @@ For release tooling, run `python3 -B -m unittest discover -s ci/release`.
   unsupported requests fail clearly. Report the parent choice, operation
   coverage, conversion directions, exceptions and test results in the PR
   or final report. Flag any feasible but missing capability as unfinished.
+- **Lean verification.** For every new model, check whether existing Lean
+  theorems cover its key mathematical claims under the model's assumptions.
+  Cite applicable theorems and explain why they apply. Add or extend proofs
+  in `oligopod/ioverse` for uncovered results the model relies on, such as
+  equilibrium margin conditions, welfare identities or conversion invariants.
+  Pair each result with an independent numerical check of the R implementation.
+  For new or changed proofs, update `lean/Audit.lean` and `lean/Evidence.md`
+  as needed and run `bash check.sh` from `lean/`. Report what was proved,
+  what remains unverified and, if no new proof is needed, why.
 
 ### Scientific checks
 
@@ -80,7 +89,7 @@ For release tooling, run `python3 -B -m unittest discover -s ci/release`.
 
 - Run focused tests locally. Use the Linux fast suite for ordinary changes
   and R-universe for platform coverage. Keep extended tests weekly or
-  manual. Maintain existing Lean proofs without expanding their scope.
+  manual.
 - Use dependency version floors in DESCRIPTION. Avoid routine pin updates
   or commits in unaffected repositories. Check the published version and
   source revision of each changed package.
