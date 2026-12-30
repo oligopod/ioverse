@@ -8,8 +8,8 @@ title: Case studies
 
 Select a **target** or **market** in the first column for the data, sources and a worked example. You can read the results without installing R.
 
-- [Historical deals](#historical-mergers-and-acquisitions) compare model predictions with evidence from actual proposals, including deals that never closed.
-- [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) ask how competition would change under different ownership.
+- [Historical deals](#historical-mergers-and-acquisitions) include completed mergers such as Pennzoil–Quaker State and proposed mergers the parties never consummated, such as JetBlue–Spirit.
+- [Hypothetical deals](#hypothetical-mergers-and-ownership-changes) are what-if exercises. How would beer prices change if Budweiser acquired Old Style?
 - [Trade and supply networks](#trade-and-supply-networks) show who bears the cost of a tariff or a more expensive input.
 
 **Start with Pennzoil and Quaker State.** After their 1998 merger, a customer who switched from Quaker State to Pennzoil still bought from the same company. How much would that change the incentive to raise Quaker State’s price?
