@@ -61,6 +61,11 @@ local({
   e <- fresh()
   stopifnot(identical(e$.iovrse_order('financial'),c('antitrust','financial')),
     identical(e$.iovrse_order('antitrustBayes'),c('antitrust','coordination','antitrustBayes')))
+  stopifnot(identical(e$.iovrse_order('vertical'), c('antitrust','vertical')),
+    identical(e$.iovrse_order(c('vertical','trade')),
+              c('antitrust','coordination','trade','vertical')),
+    identical(e$.iovrse_order(c('vertical','competitiontoolbox')),
+              c('antitrust','coordination','trade','vertical','competitiontoolbox')))
   fails(e$.iovrse_order('unimplemented'),'Choose package names')
   e$install_iovrse('financial',lib=target,quiet=TRUE,build_vignettes=FALSE)
   remote <- Filter(function(x)x$kind=='remote',e$calls)
@@ -78,10 +83,10 @@ local({
   plan <- e$ioverse_install_plan('financial', lib = target)
   stopifnot(all(plan$Action == 'keep'))
 
-  # Upgrade the pre-network vertical build and install igraph before vertical.
+  # Upgrade the last vertical build with a private copy of the industry data and install igraph before vertical.
   e <- fresh()
   e$set_version('antitrust',minimum('antitrust'),visible)
-  e$set_version('vertical','0.3.1.9018',visible)
+  e$set_version('vertical','0.3.1.9037',visible)
   e$install_ioverse('vertical',lib=target,quiet=TRUE,build_vignettes=FALSE)
   stopifnot(length(e$calls)==2L, 'igraph' %in% e$calls[[1L]]$packages,
     identical(e$calls[[2L]]$package,'vertical'))
@@ -95,7 +100,7 @@ local({
     !is.null(e$installed[[target]][['igraph']]),
     !is.null(e$installed[[target]][['cmdstanr']]))
 
-  # Refresh packages that predate statutory duties and the updated trade summary.
+  # Refresh packages that predate statutory duties and the Section 232 industry data.
   e <- fresh()
   e$set_version('antitrust', '1.0.1.9032', visible)
   plan <- e$ioverse_install_plan('antitrust', lib = target)
@@ -105,7 +110,7 @@ local({
   stopifnot(identical(plan$Action, 'keep'), identical(plan$Library, visible))
 
   e$set_version('coordination', minimum('coordination'), visible)
-  e$set_version('trade', '0.9.1.9009', visible)
+  e$set_version('trade', '0.9.1.9012', visible)
   plan <- e$ioverse_install_plan('trade', lib = target)
   stopifnot(identical(plan$Package[plan$Action == 'install'], 'trade'))
   e$set_version('trade', minimum('trade'), visible)
@@ -222,6 +227,13 @@ local({
   e <- fresh();e$set_version('antitrust','0.99.34',target)
   e$set_version('antitrust',minimum('antitrust'),visible)
   fails(e$install_iovrse('financial',lib=target,quiet=TRUE,build_vignettes=FALSE),'Target library shadows')
+  stopifnot(!length(e$calls))
+
+  e <- fresh()
+  e$set_version('trade', '0.9.1.9012', target)
+  e$set_version('trade', minimum('trade'), visible)
+  fails(e$install_ioverse(c('vertical','trade'),lib=target,quiet=TRUE),
+        'Target library shadows the selected compatible trade')
   stopifnot(!length(e$calls))
 
   # A foreign namespace first imported by a cohort package still needs its

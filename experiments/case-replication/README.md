@@ -14,7 +14,7 @@ Which conclusions survive a change in the assumptions? Each exhibit starts from 
 
 ## Reproduce the tariff comparison
 
-With `vertical` 0.3.1.9037 or later and `trade` installed, run
+With `vertical` 0.3.1.9038 or later and `trade` 0.9.1.9013 or later, run
 `Rscript --vanilla ci/check-section232.R` from the ioverse root.
 The [56 published changes](section232.csv) are independent benchmarks.
 The check reads them without rewriting them.

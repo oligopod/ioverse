@@ -27,7 +27,10 @@ package's separate estimation setup before using those operations.
 
 The installer requires antitrust 1.0.1.9033 or later for statutory duties in
 `counterfactual(duty = ...)` and support for multiple `mktSize` values in
-panel extensions. For trade, it requires 0.9.1.9010 or later. If a reused
+panel extensions. The Section 232 example uses the industry data in
+trade 0.9.1.9013 and the network in vertical 0.3.1.9038. The installer
+requires at least these versions when you select those packages.
+If you install only vertical, add trade to run that example. If a reused
 installation lacks local vignettes, the
 [tariff guide](https://oligopod.github.io/trade/articles/Reference.html)
 includes a worked steel duty reduction.

@@ -6,9 +6,9 @@
     cran = c(Rdpack = "0", BB = "0", numDeriv = "0", nleqslv = "0", SQUAREM = "0")),
   coordination = list(ref = "main", version = "0.1.1.9006", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", numDeriv = "0")),
-  trade = list(ref = "master", version = "0.9.1.9010", deps = c("antitrust", "coordination"),
+  trade = list(ref = "master", version = "0.9.1.9013", deps = c("antitrust", "coordination"),
     cran = c(Rdpack = "0")),
-  vertical = list(ref = "main", version = "0.3.1.9026", deps = "antitrust",
+  vertical = list(ref = "main", version = "0.3.1.9038", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", igraph = "0", Matrix = "0", MASS = "0", nleqslv = "0")),
   financial = list(ref = "main", version = "0.2.0.9014", deps = "antitrust",
     cran = c(Rdpack = "0", BB = "0", nleqslv = "0", nloptr = "0", numDeriv = "0", dplyr = "1.0.0")),
@@ -28,6 +28,13 @@
     output <<- c(output, package)
   }
   for (package in packages) visit(package)
+  # Render the Section 232 vignette with trade when both are selected.
+  # A vertical-only installation still needs just antitrust.
+  if (all(c("trade", "vertical") %in% output) &&
+      match("vertical", output) < match("trade", output)) {
+    output <- setdiff(output, "vertical")
+    output <- append(output, "vertical", after = match("trade", output))
+  }
   output
 }
 
@@ -248,6 +255,8 @@ install_iovrse <- function(packages = names(.iovrse_packages), lib = NULL,
   if (is.null(source_root) && length(needed)) {
     dependencies <- unique(unlist(lapply(needed, function(package)
       setdiff(.iovrse_order(package), package)), use.names = FALSE))
+    if (build_vignettes && "vertical" %in% needed && "trade" %in% order)
+      dependencies <- union(dependencies, "trade")
     for (package in dependencies) {
       row <- plan[plan$Package == package, , drop = FALSE]
       target_version <- .iovrse_version(package, lib)

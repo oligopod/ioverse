@@ -27,9 +27,9 @@ Aluminum buyers switch sources more readily. Even with fixed budgets, that subst
 
 The [calculation in vertical](https://oligopod.github.io/vertical/articles/section232-industries.html) solves for six competitive producer prices using the [USITC model release](https://www.usitc.gov/data/index.htm). The annual notebooks give shipment values, final demand and elasticities. None of the published changes enter the fit. In the separate comparisons the other metal’s duty stays unchanged. With the same observed buyer shares, its unchanged tariff factor cancels from the price ratios.
 
-The [check](../../ci/check-section232.R) compares seven outcomes per metal and year with [Tables F.9 and F.10](https://www.usitc.gov/publications/332/pub5405.pdf#page=300). Over 2018–21, 55 of 56 round to the published two decimals. Covered steel imports in 2018 fall 23.674993% versus the published 23.68%. The tolerance is 0.005 percentage points except for that observation (0.00501). The published [reference table](section232.csv) is separate from the model inputs.
+The industry inputs come from [`trade::section232Industries`](https://oligopod.github.io/trade/reference/section232Industries.html). The [check](../../ci/check-section232.R) compares seven outcomes per metal and year with [Tables F.9 and F.10](https://www.usitc.gov/publications/332/pub5405.pdf#page=300). Over 2018–21, 55 of 56 round to the published two decimals. Covered steel imports in 2018 fall 23.674993% versus the published 23.68%. The tolerance is 0.005 percentage points except for that observation (0.00501). The published [reference table](section232.csv) is separate from the model inputs.
 
-From the ioverse root with `vertical` 0.3.1.9037 or later and `trade` installed, run the following command.
+From the ioverse root with `vertical` 0.3.1.9038 or later and `trade` 0.9.1.9013 or later, run the following command.
 
 ```sh
 Rscript --vanilla ci/check-section232.R

@@ -2,10 +2,18 @@
 # The CSV is a transcription of the separate tariff results in USITC
 # Publication 5405, Tables F.9 and F.10. It is never a calibration input.
 local({
-  script <- system.file("examples", "section232.R", package = "vertical")
-  if (!nzchar(script)) stop("Install vertical >= 0.3.1.9037 for the Section 232 example")
-  source(script, local = TRUE)
+  if (!requireNamespace("vertical", quietly = TRUE) ||
+      packageVersion("vertical") < "0.3.1.9038")
+    stop("Install vertical >= 0.3.1.9038 for the Section 232 example")
+  if (!requireNamespace("trade", quietly = TRUE) ||
+      packageVersion("trade") < "0.9.1.9013")
+    stop("Install trade >= 0.9.1.9013 for the Section 232 industry data")
+  source(system.file("examples", "section232.R", package = "vertical",
+                     mustWork = TRUE), local = TRUE)
   years <- 2018:2021
+  industries <- trade::section232Industries
+  stopifnot(nrow(industries) == 132L, all(table(industries$Year) == 33L),
+            setequal(industries$Year, years))
   metals <- c("Steel", "Aluminum")
   run <- function(year, metal) {
     r <- if (metal == "Steel") section232_network(year, steel = 0) else
