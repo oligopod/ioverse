@@ -91,6 +91,12 @@ profit curvature. Neither calculation establishes a unique equilibrium.
 | [Measurement error](Bayes.md#conditional-gaussian-likelihood) | [`bayes_measurement_conditioning`](Ioverse/Bayes.lean#L36) | [Conditional shift](https://github.com/oligopod/antitrustBayes/blob/f370656510d6305b2fc6fdefb309a99c5bb4e75c/R/latent_quality_simulation.R#L1133) | [Script](../ci/check-bayes-math.R) | [Prior sensitivity](https://github.com/oligopod/antitrustBayes/blob/f370656510d6305b2fc6fdefb309a99c5bb4e75c/doc/validation/measurement_prior_sensitivity_20261215.md) |
 | [Centered latent quality](Decisions.md#collapsing-a-quality-block) | [`quality_block_collapse`](Ioverse/Decisions.lean#L53) | [Stan quadratic](https://github.com/oligopod/antitrustBayes/blob/f370656510d6305b2fc6fdefb309a99c5bb4e75c/inst/stan/logit_supply.stan#L239) | [Script](../ci/check-extra-math.R) | [Worked calculation](Decisions.md#worked-example-from-shares-to-a-decision) |
 
+## Checks spanning packages
+
+[Local responses, welfare, evidence and bounds](ModelChecks.md) maps the
+four differentiated Stackelberg multipliers, mixed auction loss,
+restricted evidence and projected rate conditions to code and tests.
+
 ## competitiontoolbox
 
 The interface delegates the economic calculations to the packages above.
