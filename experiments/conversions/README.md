@@ -8,7 +8,7 @@ direction is a separate test.
 | Package | What was tested | Result |
 | --- | --- | --- |
 | antitrust 1.0.1.9033 | All 142 ordered pairs accepted by `model_transition()` | 116 preserved fitted prices and quantities, 24 changed product quantities, 2 rejected the target intercepts |
-| trade 0.9.1.9017 | 33 callable tariff transitions | All preserved fitted prices, quantities and baseline tariffs |
+| trade 0.9.1.9018 | 33 callable tariff transitions | All preserved fitted prices, quantities and baseline tariffs |
 | financial 0.2.0.9018 | All 90 directed changes among ten debt games | All solved and passed the equilibrium check on the selected single-market draw |
 
 Run `Rscript --vanilla audit.R` in this directory to regenerate the CSV.
@@ -66,7 +66,7 @@ purchases agree even when policy predictions differ.
 created only through promotion. Those objects already rejected
 `respecify()`. Change the source model first where possible. Adding
 policy to a fit is distinct from switching conduct. The
-[trade regression tests](https://github.com/oligopod/trade/blob/2a900fd86b990791a0cf3aea02e3ff200a676089/tests/testthat/test-conversion-markets.R)
+[trade regression tests](https://github.com/oligopod/trade/blob/66fee48929a4ee35d15307314b3eb2f73c7bd06a/tests/testthat/test-conversion-markets.R)
 also test the Section 232 round trip and missing market size.
 
 **Debt games.** Changing conduct keeps the underlying cost and debt

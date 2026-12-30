@@ -120,9 +120,11 @@ trade_fit <- function(id) {
     }
     if (from[2] == "moncom") args$owner <- NULL
     if (from[2] == "bargaining") {
-        sales <- if (from[1] == "ces") p * q else q
-        args$shares <- .8 * sales / sum(sales)
-        args$insideSize <- sum(sales)
+        # Both inputs are quantity shares. CES converts them to revenue
+        # shares within the modeled products. Only Logit has an outside good here.
+        args$shares <- q / sum(q)
+        if (from[1] == "logit") args$shares <- .8 * args$shares
+        args$insideSize <- if (from[1] == "ces") sum(p * q) else sum(q)
         args$quantities <- NULL
         args$bargpowerPre <- rep(.6, 6)
     }
