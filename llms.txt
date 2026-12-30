@@ -8,7 +8,6 @@
 - [Install from R-universe](https://oligopod.github.io/ioverse/#install-from-r-universe)
 - [Development versions and local builds](https://oligopod.github.io/ioverse/tools/)
 - [Case studies](https://oligopod.github.io/ioverse/case-studies.html)
-- [Before comparing estimates](https://oligopod.github.io/ioverse/case-studies.html#before-comparing-estimates) — Check the baseline, affected products, units, weights and source of each estimate.
 - [Economic identities and numerical checks](https://oligopod.github.io/ioverse/#how-we-check-the-models)
 
 ## Package documentation

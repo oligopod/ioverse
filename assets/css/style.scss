@@ -3,16 +3,8 @@
 
 @import "jekyll-theme-primer";
 
-@media (max-width: 640px) {
-  .markdown-body img.standard-oil[align="right"] {
-    display: block;
-    float: none;
-    margin: 0 auto;
-    padding-left: 0;
-  }
-}
-
-.markdown-body #merger-case-studies ~ table {
+.markdown-body #case-studies ~ table {
+  td { vertical-align: top; }
   th { padding: 0; }
   th button {
     background: transparent;
@@ -36,7 +28,7 @@
     display: block;
     overflow-x: auto;
     font-size: 0.875rem;
-    td { padding: 0.4rem; vertical-align: top; }
+    td { padding: 0.4rem; }
     td:first-child, td:nth-child(2) { min-width: 7rem; }
     td:nth-child(3) { min-width: 6rem; }
     th:first-child, td:first-child {
@@ -45,5 +37,22 @@
       background-color: #fff;
       box-shadow: 1px 0 #d0d7de;
     }
+  }
+}
+
+@media (max-width: 640px) {
+  .markdown-body #choose-a-package + table {
+    // Stack the question and worked example below the package name.
+    &, tbody, tr, td { display: block; width: 100%; }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    td { border: 0; padding: 0.15rem 0; }
+    td:first-child { font-weight: 600; }
+    tr { padding: 0.6rem 0.75rem; }
   }
 }
