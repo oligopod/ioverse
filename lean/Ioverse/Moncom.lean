@@ -91,3 +91,33 @@ theorem moncom_ces_optimum (w u c q v s G b t : R) (F : R → R)
   grind
 
 end Ioverse
+
+namespace Ioverse
+open Lean.Grind
+variable {I R : Type} [Field R]
+
+/-- In a fixed-spending CES market let h be p^(s-1). Setting the demand
+coefficient v to a common multiple of p*q*h gives each source its
+original quantity. This is a baseline identity, independent of conduct. -/
+theorem arm_ces_purchases (is : List I) (p q h v : I → R) (B k : R)
+    (budget : total is (fun i => p i * q i) = B)
+    (hb : B ≠ 0) (hk : k ≠ 0)
+    (hp : ∀ i, p i ≠ 0) (hh : ∀ i, h i ≠ 0)
+    (coeff : ∀ i, v i = k * (p i * q i) * h i) (i : I) :
+    B * (v i / h i) / (total is (fun j => v j / h j) * p i) = q i := by
+  have weights : (fun j => v j / h j) = (fun j => k * (p j * q j)) := by
+    funext j
+    rw [coeff j, Field.div_eq_mul_inv]
+    have := Field.mul_inv_cancel (hh j)
+    grind
+  have wi := congrFun weights i
+  rw [wi, weights, total_scale, budget, Field.div_eq_mul_inv]
+  have nz : k * B * p i ≠ 0 := by
+    have := Field.mul_inv_cancel hk
+    have := Field.mul_inv_cancel hb
+    have := Field.mul_inv_cancel (hp i)
+    grind
+  have := Field.mul_inv_cancel nz
+  grind
+
+end Ioverse
