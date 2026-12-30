@@ -47,6 +47,23 @@ the distribution of order statistics. The [antitrust regression](https://github.
 checks the `Auction2ndBLP` method in `R/BLPCalibration.R` against an explicit exit calculation in the
 zero-dispersion case, including renormalized winner shares.
 
+## Linked vertical auctions
+
+In [vertical's linked games](https://github.com/oligopod/vertical/pull/18),
+the retailer's score uses its wholesale price at each endpoint and its
+cumulative operating cost change. For an outside weight of one and total
+score mass Z, `linked_outside_mass` gives Z × (1 − sum of winning shares) = 1.
+Thus the change in log score mass equals the log of the pre/post outside
+probability ratio. The historical fixture test uses archived shares and
+winner margins to check the new CV independently. This outside-probability
+check requires a positive outside option.
+
+`linked_auction_path` proves additivity when both the intermediate log mass
+and the expected rent agree across steps, holding market size and the
+nonzero price slope fixed. The identity is algebraic. The linked quality
+tests check the actual intermediate states and resumed solutions in R.
+The nested quality shift also uses `logit_quality_price` in Welfare.lean.
+
 ## Restricted model evidence
 
 In [bayes_restriction_compare](https://github.com/oligopod/antitrustBayes/blob/main/R/restriction_comparison.R)

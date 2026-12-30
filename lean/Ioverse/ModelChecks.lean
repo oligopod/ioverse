@@ -129,6 +129,27 @@ theorem restricted_evidence (states : List I) (prior likelihood post event : I �
   have h := bayes j hj
   grind
 
+/-- The outside probability independently recovers the inclusive mass.
+Weights are evaluated at each active product's wholesale and operating
+costs. The outside weight is normalized to one. -/
+theorem linked_outside_mass (active : List I) (w s : I → R) (Z : R)
+    (mass : Z = 1 + total active w)
+    (shares : ∀ i ∈ active, Z * s i = w i) :
+    Z * (1 - total active s) = 1 := by
+  have inside : Z * total active s = total active w := by
+    rw [← total_scale]
+    exact total_congr active shares
+  grind
+
+/-- Path additivity for linked buyer losses requires the intermediate
+score AND rent to be carried forward. The signed slope and buyer mass
+stay fixed. Scores are log inclusive masses and rents are ex ante. -/
+theorem linked_auction_path (M a v0 v1 v2 r0 r1 r2 : R) :
+    M * ((v1 - v0) / a + r1 - r0) + M * ((v2 - v1) / a + r2 - r1) =
+    M * ((v2 - v0) / a + r2 - r0) := by
+  simp only [Field.div_eq_mul_inv]
+  grind
+
 variable [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
 
 /-- Projection at a nondegenerate rate interval. d is the own profit

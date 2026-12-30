@@ -219,3 +219,5 @@ import Ioverse
 #print axioms Ioverse.mixed_auction_loss
 #print axioms Ioverse.restricted_evidence
 #print axioms Ioverse.projected_rate
+#print axioms Ioverse.linked_outside_mass
+#print axioms Ioverse.linked_auction_path
