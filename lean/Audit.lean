@@ -206,3 +206,4 @@ import Ioverse
 #print axioms Ioverse.debt_bid
 #print axioms Ioverse.debt_logit_mr
 #print axioms Ioverse.debt_ces_mr
+#print axioms Ioverse.arm_ces_purchases

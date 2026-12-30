@@ -104,6 +104,22 @@ Lean proves that the alternative earns weakly less perceived profit.
 This checks individual incentives under the stated conduct assumption.
 It leaves uniqueness of a whole network equilibrium open.
 
+## Which purchases does a change of model preserve?
+
+For Armington, CES monopolistic competition and CES Bertrand, suppose
+buyers spend a fixed amount $B$ entirely on the observed sources.
+Let $p_i$ be the duty-inclusive price and $q_i$ the fitted quantity.
+Set the CES coefficient to $v_i = k q_i p_i^s$ for any common $k > 0$.
+The spending weight $v_i p_i^{1-s}$ then equals $k p_i q_i$, and the
+weights sum to $kB$. Dividing each spending allocation by its buyer
+price recovers $q_i$.
+
+[arm_ces_purchases](Ioverse/Moncom.lean#L102) proves the normalization
+step with $h_i = p_i^{s-1}$ represented by a nonzero factor. It makes
+no claim about strategic optimality or what happens after a duty change.
+The R check independently reconstructs weights and tests the pricing
+conditions, including a multiproduct Bertrand firm's profit derivatives.
+
 ## When the two models agree
 
 Set $b=0$. The CES net quote is $sc/(s-1)$ before and after any ad
@@ -122,7 +138,7 @@ Matching prices alone cannot identify the welfare change.
 ## Reproduce the numerical comparisons
 
 Run `Rscript --vanilla ci/check-armington.R` from the repository root
-with trade 0.9.1.9014 and vertical 0.3.1.9038 or later. The script
+with trade 0.9.1.9017 and vertical 0.3.1.9038 or later. The script
 solves simultaneous buyer-price equations from three starting points,
 integrates marginal cost, changes ownership, maximizes perceived profit
 directly and compares both models to CES expenditure allocations for

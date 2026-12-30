@@ -131,3 +131,44 @@ for (i in seq_len(nrow(section232))) {
   }
 }
 message("Flat Armington and CES moncom passed 8 Section 232 tariff comparisons.")
+
+# For arm_ces_purchases, use the original data to construct expenditure
+# weights. Check the target quantities independently of its reporting code.
+for (conduct in c("moncom", "bertrand")) {
+  p <- c(2.1, 1.7, 3.5, 2.5)
+  q <- c(30, 11, 35, 16)
+  s <- 2.8
+  e <- c(2, 3, Inf, 5)
+  tau <- c(.1, .08, 0, .22)
+  firms <- c("a", "a", "b", "c")
+  a <- armington(p, q, s, e, tariffPre = tau, owner = firms)
+  f <- respecify(a, conduct = conduct)
+  v <- f@model@slopes$meanval
+  near(v/v[1], (q/q[1]) * (p/p[1])^s)
+  B <- sum(p*q)
+  units <- function(price) {
+    w <- v * price^(1-s)
+    B * w / (sum(w) * price)
+  }
+  near(units(p), q)
+  mc <- (1-tau)*calcMC(f)
+  if (conduct == "bertrand") {
+    for (j in seq_along(p)) {
+      profit <- function(delta) {
+        z <- p
+        z[j] <- z[j] + delta
+        sum(((1-tau)*z - mc) * units(z) * (firms == firms[j]))
+      }
+      near((profit(1e-5) - profit(-1e-5)) / 2e-5, 0)
+    }
+  } else {
+    near(mc, (1-tau)*p*(1-1/s))
+  }
+  back <- respecify(f, conduct = "armington", supplyElasticity = e)
+  near(calcPrices(back, producer = TRUE), p*(1-tau))
+  near(calcQuantities(back), q)
+  step <- counterfactual(duty = c(.05, 0, .2, .12))
+  near(calcQuantities(simulate(a, step), FALSE),
+       calcQuantities(simulate(back, step), FALSE))
+}
+message("Armington passed all four CES conversions and supply checks.")

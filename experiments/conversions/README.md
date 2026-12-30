@@ -1,6 +1,6 @@
 # What survives a change of model?
 
-The [direction table](directions.csv) records 261 calls to `respecify()`.
+The [direction table](directions.csv) records 265 calls to `respecify()`.
 Filter by package, source and destination. The last two columns give the
 additional inputs supplied and the result on a small market. Reversing a
 direction is a separate test.
@@ -8,7 +8,7 @@ direction is a separate test.
 | Package | What was tested | Result |
 | --- | --- | --- |
 | antitrust 1.0.1.9033 | All 142 ordered pairs accepted by `model_transition()` | 116 preserved fitted prices and quantities, 24 changed product quantities, 2 rejected the target intercepts |
-| trade 0.9.1.9016 | 29 callable tariff transitions | All preserved fitted prices, quantities and baseline tariffs |
+| trade 0.9.1.9018 | 33 callable tariff transitions | All preserved fitted prices, quantities and baseline tariffs |
 | financial 0.2.0.9018 | All 90 directed changes among ten debt games | All solved and passed the equilibrium check on the selected single-market draw |
 
 Run `Rscript --vanilla audit.R` in this directory to regenerate the CSV.
@@ -54,11 +54,19 @@ for (d in c("logit", "ces")) {
 }
 ```
 
+**Armington.** Four directions connect Armington to CES monopolistic
+competition and Bertrand. They use fixed spending, no outside good,
+substitution above one and full ownership groups. Supply elasticities
+are required on the way into Armington. The other direction derives
+costs from the new pricing assumption. The [baseline proof](../../lean/Ioverse/Moncom.lean)
+and [numerical check](../../ci/check-armington.R) explain why fitted
+purchases agree even when policy predictions differ.
+
 **Tariff games.** Ten former registry entries started from games
 created only through promotion. Those objects already rejected
 `respecify()`. Change the source model first where possible. Adding
 policy to a fit is distinct from switching conduct. The
-[trade regression tests](https://github.com/oligopod/trade/blob/2a900fd86b990791a0cf3aea02e3ff200a676089/tests/testthat/test-conversion-markets.R)
+[trade regression tests](https://github.com/oligopod/trade/blob/66fee48929a4ee35d15307314b3eb2f73c7bd06a/tests/testthat/test-conversion-markets.R)
 also test the Section 232 round trip and missing market size.
 
 **Debt games.** Changing conduct keeps the underlying cost and debt
@@ -69,7 +77,7 @@ bargaining calls reject zero solvent probability.
 
 ## Other ways to carry a fitted market across packages
 
-These functions serve different purposes and are outside the 261
+These functions serve different purposes and are outside the 265
 within-package calls.
 
 | From | Destination | Public operation and limit |

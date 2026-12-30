@@ -120,9 +120,11 @@ trade_fit <- function(id) {
     }
     if (from[2] == "moncom") args$owner <- NULL
     if (from[2] == "bargaining") {
-        sales <- if (from[1] == "ces") p * q else q
-        args$shares <- .8 * sales / sum(sales)
-        args$insideSize <- sum(sales)
+        # Both inputs are quantity shares. CES converts them to revenue
+        # shares within the modeled products. Only Logit has an outside good here.
+        args$shares <- q / sum(q)
+        if (from[1] == "logit") args$shares <- .8 * args$shares
+        args$insideSize <- if (from[1] == "ces") sum(p * q) else sum(q)
         args$quantities <- NULL
         args$bargpowerPre <- rep(.6, 6)
     }
@@ -130,6 +132,27 @@ trade_fit <- function(id) {
 }
 
 check_tariff <- function(tr) {
+    if ("ces::armington" %in% c(tr$from, tr$to)) {
+        # Use a fixed-spending market without an outside good. The
+        # six-product Bertrand calibration below estimates an outside share.
+        e <- c(2.5, 15, 15)
+        base <- trade::armington(c(1, 1.25, 1), c(120, 19, 23), 1.49, e,
+                                 tariffPre = c(0, .2, 0))
+        if (tr$from == "ces::armington") {
+            f <- base
+            g <- respecify(f, conduct = sub("ces::", "", tr$to))
+        } else {
+            f <- respecify(base, conduct = sub("ces::", "", tr$from))
+            g <- respecify(f, conduct = "armington", supplyElasticity = e)
+        }
+        tariff <- function(x) {
+            if (x@spec$conduct == "armington") unname(x@model@pre$tariff)
+            else unname(x@model@tariffPre)
+        }
+        stopifnot(f@spec$id == tr$from, g@spec$id == tr$to,
+                  identical(tariff(f), tariff(g)))
+        return(check_market(calcPrices(f), calcQuantities(f), calcPrices(g), calcQuantities(g)))
+    }
     f <- trade_fit(tr$from)
     stopifnot(f@spec$id == tr$from)
     to <- strsplit(tr$to, "::", fixed = TRUE)[[1]]
