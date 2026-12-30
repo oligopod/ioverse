@@ -195,3 +195,14 @@ import Ioverse
 #print axioms Ioverse.arm_moncom_equivalence
 #print axioms Ioverse.moncom_logit_optimum
 #print axioms Ioverse.moncom_ces_optimum
+#print axioms Ioverse.equity_support
+#print axioms Ioverse.expected_equity_support
+#print axioms Ioverse.equity_stationary
+#print axioms Ioverse.debt_portfolio
+#print axioms Ioverse.debt_cournot
+#print axioms Ioverse.debt_nash
+#print axioms Ioverse.debt_ces_rule
+#print axioms Ioverse.debt_payment
+#print axioms Ioverse.debt_bid
+#print axioms Ioverse.debt_logit_mr
+#print axioms Ioverse.debt_ces_mr

@@ -8,7 +8,7 @@ applies those savings and solves for prices again. A separate question
 is whether the firms could achieve those savings.
 
 Lean checks each mathematical step against the stated assumptions. Browse
-**38 economic results and four statistical derivations** by package, or
+**43 economic results and four statistical derivations** by package, or
 [trace a result to code, checks and examples](Evidence.md).
 [Ten extensions](#ten-extensions) explore additional assumptions.
 
@@ -155,6 +155,17 @@ Lean checks each mathematical step against the stated assumptions. Browse
 4. **Bank pricing.** Interior loan and deposit spreads reflect other products
    held by the same owner and the opposite effects of loan and deposit
    volumes on funding needs. [Rate incentives](Decisions.md#bank-rate-game)
+5. **Default and deviations.** At an interior maximum the derivative of
+   profits over the original solvent states vanishes under the stated
+   regularity assumptions. [Moving boundaries](Debt.md#moving-default-boundaries)
+6. **Debt and prices.** Solvent participation moments enter multiproduct
+   margins and drop out for atomistic sellers. [Pricing](Debt.md#price-choice)
+7. **Debt and quantities.** Conditional portfolio marginal revenue equals
+   unit cost. [Inverse responses](Debt.md#quantity-choice)
+8. **Debt and bargaining.** Seller and buyer derivatives use different
+   sales weights in Logit. [Nash gains and a CES counterexample](Debt.md#bargaining)
+9. **Debt and bidding.** A per-win expense enters the truthful bid.
+   A fixed payment can change default. [Bids and payments](Debt.md#auctions)
 
 ## antitrustBayes
 
@@ -236,6 +247,7 @@ indices count repeatedly. Economic sign interpretations assume real-valued input
 | Consumer welfare, multiproduct Cournot and circular production | [Baselines, inverse demand and productivity](Markets.md) | [Equivalent prices, profit gradients and block solves](../ci/check-market-proofs.R) |
 | Coordination | [Grim Trigger thresholds, leadership and core-fringe conditions](Coordination.md) | [Discounted payoffs and incentives](../ci/check-coordination-math.R) |
 | Bayesian models | [Change of variables, measurement error and the three-product simplex](Bayes.md) | [Numerical Jacobians and Stan source checks](../ci/check-bayes-math.R) |
+| Debt games | [Equity, margins and payment identities](Debt.md) | [Objective and state payment checks](../ci/check-debt-games.R) |
 | Financial models | [Solvency and liquidity pooling](Finance.md) | [Debt integration and pooling](../ci/check-finance-math.R) |
 
 [Additional R checks](../ci/check-extra-math.R) accompany these proofs.

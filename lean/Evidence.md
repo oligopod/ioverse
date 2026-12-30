@@ -3,7 +3,7 @@
 Start with the economic claim in the first column. The notes state the
 assumptions and derive the result. The next columns point to a representative
 theorem, the relevant package code, an independent numerical check and an
-example. The [proof guide](README.md) groups the same 38 economic results
+example. The [proof guide](README.md) groups the same 43 economic results
 and four statistical derivations. The [audit](Audit.lean) also covers
 intermediate lemmas and special cases. Package examples open the current
 documentation. Links to implementation code identify the revision checked.
@@ -72,6 +72,11 @@ profit curvature. Neither calculation establishes a unique equilibrium.
 |---|---|---|---|---|
 | [Solvency and shares](Finance.md#how-debt-changes-measured-shares) | [`solvent_share`](Ioverse/Finance.lean#L9) | [Conditional moments](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/DebtEquilibrium.R#L49) | [Package test](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/tests/testthat/test-debt-numerics.R) | [debt default merger](https://oligopod.github.io/financial/articles/debt-default-merger.html) |
 | [Debt selection](Finance.md#how-debt-changes-measured-shares) | [`debt_truncation`](Ioverse/Finance.lean#L122) | [Cutoff](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/DebtEquilibrium.R#L49) | [Script](../ci/check-inference-examples.R) | [Worked calculation](Finance.md#a-higher-payment-at-fixed-prices-and-after-repricing) |
+| [Default and deviations](Debt.md#moving-default-boundaries) | [`equity_stationary`](Ioverse/Debt.lean) | [Equations](https://github.com/oligopod/financial/blob/5c9ac1db85f84d69dea0768a89ac6ad5d3f7cd6e/R/DebtSupply.R) | [Script](../ci/check-debt-games.R) | [Debt games](https://oligopod.github.io/financial/reference/debt-games.html) |
+| [Debt and prices](Debt.md#price-choice) | [`debt_portfolio`](Ioverse/Debt.lean) | [Equations](https://github.com/oligopod/financial/blob/5c9ac1db85f84d69dea0768a89ac6ad5d3f7cd6e/R/DebtSupply.R) | [Script](../ci/check-debt-games.R) | [Debt games](https://oligopod.github.io/financial/reference/debt-games.html) |
+| [Debt and quantities](Debt.md#quantity-choice) | [`debt_cournot`](Ioverse/Debt.lean) | [Equations](https://github.com/oligopod/financial/blob/5c9ac1db85f84d69dea0768a89ac6ad5d3f7cd6e/R/DebtSupply.R) | [Script](../ci/check-debt-games.R) | [Debt games](https://oligopod.github.io/financial/reference/debt-games.html) |
+| [Debt and bargaining](Debt.md#bargaining) | [`debt_nash`](Ioverse/Debt.lean) | [Equations](https://github.com/oligopod/financial/blob/5c9ac1db85f84d69dea0768a89ac6ad5d3f7cd6e/R/DebtSupply.R) | [Script](../ci/check-debt-games.R) | [Debt games](https://oligopod.github.io/financial/reference/debt-games.html) |
+| [Debt and bidding](Debt.md#auctions) | [`debt_bid`](Ioverse/Debt.lean) | [Equations](https://github.com/oligopod/financial/blob/5c9ac1db85f84d69dea0768a89ac6ad5d3f7cd6e/R/DebtAuction.R) | [Script](../ci/check-debt-games.R) | [Debt games](https://oligopod.github.io/financial/reference/debt-games.html) |
 | [Liquidity pooling](Finance.md#when-pooling-saves-money) | [`expected_pooling_bound`](Ioverse/Finance.lean#L106) | [Funding shortfall](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/BankRateGame.R#L91) | [Script](../ci/check-finance-math.R) | [bank liquidity merger](https://oligopod.github.io/financial/articles/bank-liquidity-merger.html) |
 | [Bank pricing](Decisions.md#bank-rate-game) | [`bank_interior_spreads`](Ioverse/Decisions.lean#L91) | [Owner gradient](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/R/BankRateGame.R#L135) | [Package test](https://github.com/oligopod/financial/blob/599d4ec0e38b3c89995d248920ca59b849ea1797/tests/testthat/test-bank-blocksolve.R) | [bank liquidity merger](https://oligopod.github.io/financial/articles/bank-liquidity-merger.html) |
 
