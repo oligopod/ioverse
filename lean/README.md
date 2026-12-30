@@ -18,6 +18,8 @@ Lean checks each mathematical step against the stated assumptions. Browse
 
 ## antitrust
 
+[How ownership and tariffs enter a pricing decision](Pricing.md)
+
 ### Pricing, conduct and welfare
 
 1. **Multiproduct Bertrand.** A price increase affects profit through own sales
@@ -33,10 +35,10 @@ Lean checks each mathematical step against the stated assumptions. Browse
    negative price slope. [Quality, entry, exit and expenditure rebasing](Markets.md#welfare-and-changes-in-product-quality)
 4. **Quantity leadership.** A leader can account for follower responses by
    solving a transposed system, even with binding capacity, provided the
-   active constraints stay fixed. [Constrained responses](#stackelberg-quantity-competition)
+   active constraints stay fixed. [Constrained responses](Stackelberg.md)
 5. **Linear Stackelberg competition.** With inverse demand $P=a-bQ$ and $n$
    independent interior followers, a unit increase in leader output lowers
-   price by $b/(n+1)$. [Leader profit and follower responses](#stackelberg-quantity-competition)
+   price by $b/(n+1)$. [Leader profit and follower responses](Stackelberg.md)
 6. **Second-score auctions.** Given the model's expected score gaps, the
    proofs recover conditional rents for Logit and proportional margins for
    CES. [Score gaps and rents](Demand.md#second-score-auctions)
@@ -193,97 +195,6 @@ A [capacity counterexample](Optimality.md#when-a-local-check-can-pass)
 shows why a passing local diagnostic can miss a profitable deviation.
 The [nested auction example](ScoreDistributions.md#independent-numerical-checks)
 shows why a correct portfolio payment can conceal bid-level differences.
-
-## Stackelberg quantity competition
-
-[Stackelberg.lean](Ioverse/Stackelberg.lean) checks the algebra behind
-[the plant solver](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/R/QuantitySolver.R).
-For a unit change in one leader decision, let x denote the vector of free
-follower responses, J the Jacobian of follower stationarity equations, A the
-active capacity matrix, and b and h the corresponding direct changes in the
-two blocks of equations. Let g measure leader profit exposure to the followers.
-
-`constrained_adjoint` assumes the active set stays fixed and solutions satisfy
-
-$$
-Jx-A^T d\mu=-b,\quad Ax=-h,\qquad J^Tz+A^Tw=g,\quad Az=0.
-$$
-
-It proves that the direct marginal incentive plus the follower effect equals
-the direct term minus $(z^Tb+w^Th)$. The derivation allows nonsymmetric J.
-`follower_adjoint` covers the unconstrained case. Neither result proves
-differentiability, existence, uniqueness, the entries of J, or the solver's
-choice of active constraints. With unchanged binding capacity, a single good
-cannot change output. Two goods can move in opposite directions.
-
-`linear_followers` compares two interior outcomes under $P=a-bQ$, constant
-firm-specific marginal costs, and independent single-product Cournot followers.
-Summing their first-order conditions gives $\Delta P=-b\Delta L/(n+1)$
-when $n+1$ is nonzero. With two followers and $b=1$ the slope is $-1/3$,
-as in the [plant tests](https://github.com/oligopod/antitrust/blob/5ec0ed92028519c05d018955a0822efaf9f38356/tests/testthat/test-plant-solver.R).
-`leader_deviation` gives the exact profit change $-k(\Delta L)^2$ from a
-stationary leader choice within the same regime, for $k=b/(n+1)$.
-
-### Why a binding plant can still matter
-
-Run `Rscript --vanilla ci/check-stackelberg.R` from the repository root.
-In the one-good example, a unit increase in leader output lowers price
-by $1/3$ with two free followers. If one follower stays at capacity, the
-other can absorb half the change and price falls by $1/2$. Both comparisons
-use the same active set before and after the leader's cost change.
-
-Now let one follower make two goods at unit cost 2 with total capacity 3.
-For leader quantities $L$ and follower quantities $q$, prices are
-$14-L_1-q_1$ and $16-2(L_2+q_2)$. At $L=(3,1.5)$ the follower equates
-marginal profits $9-2q_1$ and $11-4q_2$. Capacity binds at
-$q=(5/3,4/3)$ with a positive shadow value of $17/3$.
-While the same constraint binds,
-
-$$
-q_1=(14-L_1-16+2L_2+4\cdot 3)/6,\qquad q_2=3-q_1.
-$$
-
-Raising $L_1$ by one unit shifts $1/6$ of a unit of follower output to
-market 2. The leader therefore earns marginal revenue
-$28/3-3(5/6)-1.5(1/3)=19/3$ in market 1, including the price change on its
-other sales. The corresponding calculation in market 2 gives
-$31/3-3(1/3)-1.5(4/3)=22/3$. The script compares both values with
-`.plant_mr()` and with revenue differences after independently maximizing
-the follower's profit along the capacity line. A fixed total does not
-imply fixed sales in either market. A change of active set would require
-a new response calculation.
-
-## Pricing, vertical ownership and tariffs
-
-[Pricing.lean](Ioverse/Pricing.lean) proves the following results.
-
-* **Multiproduct Bertrand.** The profit change along an affine price and
-  quantity path has a linear and a quadratic term. For a price change of
-  product j, put j first and list every other product once. With unit own
-  weight, the linear coefficient is own sales plus the ownership-weighted
-  sum of margins times quantity slopes. For nonlinear demand this describes
-  the tangent problem. The exact finite change requires affine quantities
-  and constant marginal cost.
-* **Vertical integration.** A one-for-one internal input transfer cancels
-  from combined profits when both tiers use the same weights. At fixed
-  transfer prices the additional pricing incentive is upstream margin
-  times the downstream quantity response summed across affected products.
-  This leaves bargaining and price-equilibrium selection open.
-* **Trade.** The statutory rate d implies retention $1/(1+d)$, with the
-  economic restriction $d>-1$. For each nonzero retention rate r, physical
-  margin $rp-c$ equals $r(p-c/r)$. Mixed rates remain inside the weighted
-  sum. Adding government receipts recovers the full accounting margin at
-  the same prices and quantities. This identity makes no claim about
-  welfare across equilibria.
-
-These proofs check the stated equations. Independent R tests remain necessary
-for dispatch, calibration, economic inputs, numerical convergence and the
-mapping from package objects to these equations.
-
-See [vertical production networks](Network.md) for flow derivatives,
-portfolio incentives and the equivalence of recursive and simultaneous
-clearing on a DAG. Run `Rscript --vanilla ci/check-network-math.R` from
-the repository root for the numerical checks.
 
 ## Reproduce the checks
 

@@ -28,7 +28,9 @@ Prefer to use the app? Run `competitiontoolbox::ct_shiny()` after installation a
 
 ## Explore a case study
 
-Start with [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html). The [case studies guide](case-studies.md) shows why two estimates of buyer price sensitivity give different predictions under the same model of price competition. Compare both predictions with the study’s estimates for Quaker State and a rival, Castrol. For a merger remedy, try [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.html). Would selling collection routes alone protect customers if the merged firm kept the landfills?
+Start with [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.html). The [worked example](https://oligopod.github.io/antitrust/reference/motorOil.html#details) shows why two estimates of buyer price sensitivity give different predictions under the same model of price competition. Compare both predictions with the study’s estimates for Quaker State and a rival, Castrol. For a merger remedy, try [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.html). Would selling collection routes alone protect customers if the merged firm kept the landfills?
+
+[Browse all case studies](case-studies.md)
 
 ## Install from R-universe
 

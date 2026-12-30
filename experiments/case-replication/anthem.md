@@ -17,7 +17,7 @@ Under that interpretation no common θ in (0, 1] fits both targets even allowing
 
 With bidder 1 mapped to Anthem by the reported shares, footnote 5 labels the 61% event as bidder 2 beating bidder 3 when 1 wins. The printed locations and scale instead give 61% for **1 beating 3 when 2 wins**, consistent with the text's direction. They imply 38.34% for the labeled event.
 
-Using those same parameters in equation (4) gives Anthem $19.50 per auction or $50.00 conditional on winning. Neither recovers the illustrative $24.50. The script keeps the reported inputs intact and checks both calculations. A dollar harm estimate needs a reconciled scale. The [bundled observations](https://github.com/oligopod/antitrust/blob/0d5f77454258299b0b39655f3b94c00be1514b2b/man/anthemCigna.Rd) provide only one illustrative margin, insufficient for the package's two-margin calibration.
+Using those same parameters in equation (4) gives Anthem $19.50 per auction or $50.00 conditional on winning. Neither recovers the illustrative $24.50. The script keeps the reported inputs intact and checks both calculations. A dollar harm estimate needs a reconciled scale. The [bundled observations](https://oligopod.github.io/antitrust/reference/anthemCigna.html) provide only one illustrative margin, insufficient for the package's two-margin calibration.
 
 ## What changes if the dollar target is enforced?
 

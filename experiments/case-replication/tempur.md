@@ -29,3 +29,5 @@ At 40% mix and flat Logit, holding all wholesale quotes fixed gives **+1.07%** r
 After integration, solve three external gain equations and two common retail markup equations. Each store's effective markup times one minus its share equals $500, plus TS's external upstream profit per potential customer for MF. The internal transfer equals production cost under negotiation. The independent solver checks residuals and positive negotiated gains. It receives no package estimates.
 
 The script compares all four links' prices and costs within $0.001 and shares within 0.0000001, checks package stationarity, and tests each retail crossing at σ ± 0.001. [tempur.csv](tempur.csv) records these scenarios. Each bracket locates one zero. The calculations do not establish uniqueness or global optimality.
+
+[Run the tempurSealy example](https://oligopod.github.io/vertical/reference/tempurSealy.html)

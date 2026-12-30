@@ -7,7 +7,7 @@
 - [Choose a package](https://oligopod.github.io/ioverse/#choose-a-package) by economic question.
 - [Install from R-universe](https://oligopod.github.io/ioverse/#install-from-r-universe) in a fresh R session.
 - [First merger in R](https://oligopod.github.io/antitrust/articles/Workflow.md) — In antitrust, calibrate() fits the market, counterfactual() describes a change and simulate() solves for the new equilibrium. Check fitted margins and convergence before interpreting changes.
-- [Case studies](https://oligopod.github.io/ioverse/case-studies.html) — Start with [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.md). Compare simulated price effects with the study’s retrospective estimates for both merging and rival brands. Both simulations use Bertrand competition and PCAIDS demand. They differ in which brand’s own-price elasticity is used to fit demand. The example reports percentages relative to store brands. The stored `effect` is a log change. Distinguish historical deals from hypothetical changes in ownership.
+- [Case studies](https://oligopod.github.io/ioverse/case-studies.html) — Browse historical transactions, hypothetical ownership changes and trade or supply networks.
 
 ## Package documentation
 
@@ -34,39 +34,40 @@
 
 ## Historical mergers and acquisitions
 
-- [Bunge and Viterra](https://oligopod.github.io/antitrust/reference/canola.md)
-- [Tempur Sealy and Mattress Firm](https://oligopod.github.io/vertical/reference/tempurSealy.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/tempur.md)
-- [JetBlue and Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/jetblue.md)
-- [Kroger and Albertsons](https://oligopod.github.io/antitrust/reference/krogerAlbertsons.md)
-- [Altria’s 35% stake in JUUL](https://oligopod.github.io/antitrust/reference/altriaJuul.md)
-- [US Sugar and Imperial Sugar](https://oligopod.github.io/antitrust/reference/refinedSugar.md)
-- [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/republic.md)
-- [Eldorado and Caesars](https://oligopod.github.io/financial/reference/casinos.md)
-- [Post and TreeHouse](https://oligopod.github.io/antitrust/reference/cerealBounds.md)
-- [T-Mobile and Sprint](https://oligopod.github.io/antitrust/reference/mobileWireless.md)
-- [Anthem and Cigna](https://oligopod.github.io/antitrust/reference/anthemCigna.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/anthem.md)
-- [Bazaarvoice and PowerReviews](https://oligopod.github.io/antitrust/reference/procurement.md)
-- [H&R Block and TaxACT](https://oligopod.github.io/antitrust/reference/taxSoftware.md)
+- [Bunge and Viterra](https://oligopod.github.io/antitrust/reference/canola.md) — Why does planned crushing capacity change what farmers could lose per tonne?
+- [Tempur Sealy and Mattress Firm](https://oligopod.github.io/vertical/reference/tempurSealy.md) — How can the merged firm raise a rival retailer’s wholesale price while lowering its own retail price? · [Independent check](https://oligopod.github.io/ioverse/experiments/case-replication/tempur.html)
+- [JetBlue and Spirit](https://oligopod.github.io/antitrust/reference/jetBlueSpirit.md) — Why does Spirit face more upward pricing pressure on both routes? · [Independent check](https://oligopod.github.io/ioverse/experiments/case-replication/jetblue.html)
+- [Kroger and Albertsons](https://oligopod.github.io/antitrust/reference/krogerAlbertsons.md) — How much concentration would the proposed store sales remove?
+- [Altria’s 35% stake in JUUL](https://oligopod.github.io/antitrust/reference/altriaJuul.md) — Does Altria’s passive stake in JUUL affect prices once Altria stops selling its own product?
+- [US Sugar and Imperial Sugar](https://oligopod.github.io/antitrust/reference/refinedSugar.md) — How much does the choice of geographic market change the predicted payment to United?
+- [Republic and Santek](https://oligopod.github.io/vertical/reference/republicSantek.md) — Would selling only the collection routes or only the disposal sites protect customers? · [Independent check](https://oligopod.github.io/ioverse/experiments/case-replication/republic.html)
+- [Eldorado and Caesars](https://oligopod.github.io/financial/reference/casinos.md) — How do the reported price effects differ between slot machines and table games?
+- [Atlantic City casino calibration](https://oligopod.github.io/financial/reference/casinoCalibration.md) — How do the predicted price effects change when the merged firm’s debt payments change?
+- [Post and TreeHouse](https://oligopod.github.io/antitrust/reference/cerealBounds.md) — What do the reported concentration bounds imply about the merging firms’ combined share?
+- [T-Mobile and Sprint](https://oligopod.github.io/antitrust/reference/mobileWireless.md) — How does entry without the merger change the price comparison?
+- [Anthem and Cigna](https://oligopod.github.io/antitrust/reference/anthemCigna.md) — How much more do the insurers gain if they are especially close substitutes? · [Independent check](https://oligopod.github.io/ioverse/experiments/case-replication/anthem.html)
+- [Bazaarvoice and PowerReviews](https://oligopod.github.io/antitrust/reference/procurement.md) — What does an implausible cost estimate tell us about the reliability of a price prediction?
+- [H&R Block and TaxACT](https://oligopod.github.io/antitrust/reference/taxSoftware.md) — How sensitive are predicted fee increases to the use of tax filers’ switching records?
 - [Coca-Cola and PepsiCo bottler acquisitions](https://oligopod.github.io/vertical/reference/softDrinks.md) — How does buying a bottler affect the prices of its owner’s brands and Dr Pepper?
-- [InBev and Anheuser-Busch](https://oligopod.github.io/antitrust/reference/inBev.md)
-- [Evanston Northwestern and Highland Park](https://oligopod.github.io/antitrust/reference/evanston.md)
-- [SABMiller and Molson Coors joint venture](https://oligopod.github.io/coordination/reference/millerCoors.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/miller.md)
-- [Arch Coal and Triton](https://oligopod.github.io/antitrust/reference/archCoal.md)
-- [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.md)
-- [Aurora Foods and Log Cabin](https://oligopod.github.io/antitrust/reference/pancakeSyrup.md)
-- [Philadelphia National Bank and Girard Trust](https://oligopod.github.io/antitrust/reference/pnb.md) · [Independent check](https://github.com/oligopod/ioverse/blob/main/experiments/case-replication/pnb.md)
+- [InBev and Anheuser-Busch](https://oligopod.github.io/antitrust/reference/inBev.md) — How do different assumptions about buyer substitution change the predicted price effects?
+- [Evanston Northwestern and Highland Park](https://oligopod.github.io/antitrust/reference/evanston.md) — How much did hospital prices rise relative to other Chicago hospitals?
+- [SABMiller and Molson Coors joint venture](https://oligopod.github.io/coordination/reference/millerCoors.md) — Could the brewers sustain a larger price premium after the joint venture? · [Independent check](https://oligopod.github.io/ioverse/experiments/case-replication/miller.html)
+- [Arch Coal and Triton](https://oligopod.github.io/antitrust/reference/archCoal.md) — How sensitive is the price effect of buying North Rochelle and selling Buckskin to coal demand elasticity?
+- [Pennzoil and Quaker State](https://oligopod.github.io/antitrust/reference/motorOil.md) — Why does changing the estimate of price sensitivity change the prediction for Quaker State?
+- [Aurora Foods and Log Cabin](https://oligopod.github.io/antitrust/reference/pancakeSyrup.md) — How closely do the predicted price changes match the retrospective estimates?
+- [Philadelphia National Bank and Girard Trust](https://oligopod.github.io/antitrust/reference/pnb.md) — How does replacing two deposit accounts with one affect depositors at different levels of account quality? · [Independent check](https://oligopod.github.io/ioverse/experiments/case-replication/pnb.html)
 
 ## Hypothetical mergers and ownership changes
 
-- [AT&T and MCI (hypothetical)](https://oligopod.github.io/antitrust/reference/longDistance.md)
-- [Budweiser and Old Style (hypothetical)](https://oligopod.github.io/antitrust/reference/beer.md)
-- [Cable and satellite television](https://oligopod.github.io/vertical/reference/cableTV.md) — What do satellite distributors pay after a cable operator buys a sports network under fixed versus renegotiated contracts?
+- [AT&T and MCI (hypothetical)](https://oligopod.github.io/antitrust/reference/longDistance.md) — Why would MCI’s rate rise more than AT&T’s?
+- [Budweiser and Old Style (hypothetical)](https://oligopod.github.io/antitrust/reference/beer.md) — Why does Bud’s predicted price rise by more than twice as much as Old Style’s?
+- [Cable and satellite television](https://oligopod.github.io/vertical/reference/cableTV.md) — What do satellite distributors pay after a cable operator buys a sports network when contracts are renegotiated?
 - [Labor and product markets](https://oligopod.github.io/vertical/reference/laborNetworks.md) — Can a merger lower wages when the employers sell in separate markets?
 - [Nebraska cattle procurement](https://oligopod.github.io/vertical/reference/spatialBeef.md) — How does common ownership of packing plants affect their bids for cattle in Morrill County?
 
 ## Trade and supply networks
 
-- [US steel and aluminum tariffs under Section 232](https://oligopod.github.io/trade/reference/section232.md)
+- [US steel and aluminum tariffs under Section 232](https://oligopod.github.io/trade/reference/section232.md) — Why does cutting the steel duty from 25% to 10% lower domestic output even when the domestic price stays fixed?
 - [Coal deliveries to two power plants](https://oligopod.github.io/vertical/reference/coalPower.md) — Which plant’s coal bill rises more when a shared supplier raises its price?
 - [Tennessee Valley Authority grid](https://oligopod.github.io/vertical/reference/tvaGrid.md) — How does pumping efficiency at a storage plant affect coal requirements for a fixed volume of electricity deliveries?
 - [Gas and electricity in paper production](https://oligopod.github.io/vertical/reference/paperEnergy.md) — How much of a gas price increase reaches a paper mill through its electricity bill?

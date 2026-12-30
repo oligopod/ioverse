@@ -22,3 +22,5 @@ The comparison changes demand, fitted costs and timing together. It cannot ident
 [The script](miller.R) reconstructs choice probabilities from price changes, differentiates them numerically, solves portfolio pricing conditions and optimizes deviations directly. It backs out the discount factor from the tightest baseline constraint and holds it fixed after the merger. The premium solves the binding constraint. We check that a slightly larger premium violates it and that ABI earns less at a slightly smaller one. These are local checks. [The results](miller.csv) use scenario-specific Bertrand shares for the average price.
 
 The script compares the flat premiums and ABI prices with `coordination::ple()` before and after the merger. With current versions of coordination it also checks the Table 2 replay from [`millerCoorsReplication()`](https://oligopod.github.io/coordination/reference/millerCoorsReplication.html). The additional Table 1 refit in the package uses different inputs and does not need to match this conditional calculation exactly.
+
+[Run the millerCoors example](https://oligopod.github.io/coordination/reference/millerCoors.html)

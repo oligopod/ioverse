@@ -23,7 +23,7 @@ In the Logit model, each account’s utility intercept measures its quality. The
 
 ## What is reconstructed
 
-[The calculation](pnb.R) starts with the [39-bank 1960 extract](https://github.com/oligopod/antitrust/blob/0d5f77454258299b0b39655f3b94c00be1514b2b/man/pnb.Rd). The optional `PNB_PANEL` environment variable points to `supreme_data_operating_v3.RData` at the [recorded revision](https://github.com/oligopod/antitrust/blob/0d5f77454258299b0b39655f3b94c00be1514b2b/data-raw/pnb.R). The script checks its digest and matches banks by holder ID, including a separate reconstruction of the markdown ratio from the level. This check ran when creating the exhibit. It verifies the extraction, leaving the underlying accounting choices as assumptions.
+[The calculation](pnb.R) starts with the [39-bank 1960 extract](https://oligopod.github.io/antitrust/reference/pnb.html). The optional `PNB_PANEL` environment variable points to `supreme_data_operating_v3.RData` at the [recorded revision](https://github.com/oligopod/antitrust/blob/0d5f77454258299b0b39655f3b94c00be1514b2b/data-raw/pnb.R). The script checks its digest and matches banks by holder ID, including a separate reconstruction of the markdown ratio from the level. This check ran when creating the exhibit. It verifies the extraction, leaving the underlying accounting choices as assumptions.
 
 The script fits a positive rate coefficient by least squares on proportional markdowns. Shares match by construction. At the reference outside share the fitted PNB and Girard ratios are 5.30 and 3.76 against accounting ratios of 5.04 and 4.88. These are markdowns divided by deposit rates. The all-bank root mean squared error is 0.628 in ratio units.
 
