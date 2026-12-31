@@ -1,0 +1,104 @@
+name: Combined model verification
+on:
+  push:
+    branches: ['validation/models-20261230']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/antitrust
+          ref: 104c2e4acd3258900daa5f8abcbb4267a1e992b0
+          path: antitrust
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/coordination
+          ref: 503190ba05d56f93d491055ca2b4f60c8c35f60a
+          path: coordination
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/trade
+          ref: 13f44d73cdc89a614b6b835800afd95a508d74bd
+          path: trade
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/vertical
+          ref: 625f01df62e9492287f3f66dec1f0e41d5f6adc5
+          path: vertical
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/financial
+          ref: 29ef0c5f3b4fd81e70de632db356afa7b34b27a9
+          path: financial
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/antitrustBayes
+          ref: bef3b3a4277fe80fad53d2f9e79452f93eee0352
+          path: antitrustBayes
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/ioverse
+          ref: 93303abd91d63d6655cf287b118420822a0ccb2c
+          path: ioverse
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: oligopod/competitiontoolbox
+          ref: ae2d2eaf00d748d642a8ba70cf6acdf57c246a65
+          path: competitiontoolbox
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+          extra-repositories: https://stan-dev.r-universe.dev
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: antitrust
+          dependencies: '"hard"'
+          extra-packages: any::testthat, any::pkgload, any::MASS, any::igraph, any::nloptr, any::dplyr, any::posterior, any::cmdstanr, any::bridgesampling, any::digest, any::loo, any::shiny, any::rhandsontable, any::bslib, any::ggplot2, any::withr, any::knitr, any::rmarkdown, any::remotes, any::bookdown, any::bayesplot
+      - name: Verify combined source and extended suites
+        shell: bash
+        run: |
+          set -eu
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+          export ANTITRUST_TEST_TIER=extended TRADE_TEST_TIER=extended FINANCIAL_EXTENDED_TESTS=1 COMPETITIONTOOLBOX_TEST_TIER=EXTENDED ANTITRUSTBAYES_RUN_STAN_TESTS=false NOT_CRAN=true
+          export R_LIBS="$RUNNER_TEMP/model-cohort"
+          mkdir -p "$R_LIBS"
+          for pkg in antitrust coordination trade vertical financial antitrustBayes competitiontoolbox; do
+            git -C "$pkg" rev-parse HEAD
+            R CMD INSTALL -l "$R_LIBS" "$pkg" || exit 1
+          done
+          cd ioverse
+          Rscript --vanilla -e 'for (pkg in c("antitrust","coordination","trade","vertical","financial","antitrustBayes","competitiontoolbox")) {cat(pkg, as.character(packageVersion(pkg)), find.package(pkg), "\n");stopifnot(dirname(find.package(pkg))==Sys.getenv("R_LIBS"))}'
+          rc=0
+          runcheck() {
+            echo "::group::$*"
+            if "$@"; then echo "OK $*"; else echo "::error::FAILED $*"; rc=1; fi
+            echo "::endgroup::"
+          }
+          runcheck Rscript --vanilla tests/test-cohort.R ..
+          runcheck Rscript --vanilla tests/test-boundaries.R ..
+          runcheck Rscript --vanilla ci/economics.R
+          runcheck Rscript --vanilla ci/attachments.R
+          runcheck Rscript --vanilla ci/attachments.R --all
+          runcheck Rscript --vanilla .ci/smoke_ioverse.R ..
+          for f in ci/check-*.R; do runcheck Rscript --vanilla "$f"; done
+          cd ..
+          for pkg in antitrust coordination trade vertical financial antitrustBayes competitiontoolbox; do
+            cd "$pkg"
+            echo "TESTING $pkg"
+            runcheck Rscript --vanilla -e 'testthat::test_local(reporter="summary",stop_on_failure=TRUE)'
+            cd ..
+          done
+          exit "$rc"
