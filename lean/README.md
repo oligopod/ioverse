@@ -8,8 +8,9 @@ applies those savings and solves for prices again. A separate question
 is whether the firms could achieve those savings.
 
 Lean checks each mathematical step against the stated assumptions. Browse
-**43 economic results and four statistical derivations** by package, or
+the economic results and statistical derivations by package, or
 [trace a result to code, checks and examples](Evidence.md).
+See also [leadership, auction welfare, Bayesian restrictions and rate bounds](ModelChecks.md).
 [Ten extensions](#ten-extensions) explore additional assumptions.
 
 [antitrust](#antitrust) · [vertical](#vertical) · [coordination](#coordination) ·
@@ -221,7 +222,7 @@ shows why a correct portfolio payment can conceal bid-level differences.
 
 ## Reproduce the checks
 
-The [audit](Audit.lean) counts 195 named theorems, including intermediate steps, special cases and shared algebra.
+Run the [audit](Audit.lean) for the current count of named theorems, including intermediate steps, special cases and shared algebra.
 
 The proofs use exact arithmetic with Lean 4.24.0 and its standard library.
 The R packages do not require Lean.
