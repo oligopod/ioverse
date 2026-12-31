@@ -117,15 +117,15 @@ local({
   plan <- e$ioverse_install_plan('trade', lib = target)
   stopifnot(all(plan$Action == 'keep'))
 
-  # The Bayesian method must consume seed before calling the deterministic solver.
+  # A cached Bayesian package must provide fitted-market validation.
   e <- fresh()
   e$set_version('antitrust', minimum('antitrust'), visible)
   e$set_version('coordination', minimum('coordination'), visible)
-  e$set_version('antitrustBayes', '0.3.0.9008', visible)
+  e$set_version('antitrustBayes', '0.3.0.9012', visible)
   plan <- e$ioverse_install_plan('antitrustBayes', lib = target)
   stopifnot(identical(plan$Package[plan$Action == 'install'], 'antitrustBayes'),
             identical(plan$Library, c(visible, visible, target)))
-  e$set_version('antitrustBayes', '0.3.0.9009', visible)
+  e$set_version('antitrustBayes', minimum('antitrustBayes'), visible)
   plan <- e$ioverse_install_plan('antitrustBayes', lib = target)
   stopifnot(all(plan$Action == 'keep'))
 

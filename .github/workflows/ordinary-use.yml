@@ -39,7 +39,7 @@ jobs:
           Rscript --vanilla tests/test-install-ioverse.R
           Rscript --vanilla tests/test-install-local.R
   ordinary-use:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -54,43 +54,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: oligopod/competitiontoolbox
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/competitiontoolbox' && github.sha || 'master' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && 'ae2d2eaf00d748d642a8ba70cf6acdf57c246a65' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/competitiontoolbox' && github.sha || 'master' }}
           persist-credentials: false
           path: competitiontoolbox
       - uses: actions/checkout@v4
         with:
           repository: oligopod/antitrust
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && 'a15b3bae352ddf60e825860dcde61bd3efb47a49' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
           persist-credentials: false
           path: antitrust
       - uses: actions/checkout@v4
         with:
           repository: oligopod/coordination
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/coordination' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && 'ade69b40a2a4f54ade6d075d8521c5b4a4600b7b' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/coordination' && github.sha || 'main' }}
           persist-credentials: false
           path: coordination
       - uses: actions/checkout@v4
         with:
           repository: oligopod/trade
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/trade' && github.sha || 'master' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '30477f5a51acaeffab511e9107abd726064593e6' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/trade' && github.sha || 'master' }}
           persist-credentials: false
           path: trade
       - uses: actions/checkout@v4
         with:
           repository: oligopod/vertical
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/vertical' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '0afcde7b7108ef68a35a03ed7d1189bbfd9d5b13' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/vertical' && github.sha || 'main' }}
           persist-credentials: false
           path: vertical
       - uses: actions/checkout@v4
         with:
           repository: oligopod/financial
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '5af6ca8f2a96ae0a91aa126c4865c8b9f515585b' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
           persist-credentials: false
           path: financial
       - uses: actions/checkout@v4
         with:
           repository: oligopod/antitrustBayes
-          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrustBayes' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '36269024c7627c1cdfc397d37ebb9e356cbde89e' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrustBayes' && github.sha || 'main' }}
           persist-credentials: false
           path: antitrustBayes
       - name: Verify the triggering package revision
@@ -139,6 +139,8 @@ jobs:
         run: Rscript --vanilla ci/attachments.R --all
       - name: Run documented ordinary features without CmdStan or a Git working directory
         run: Rscript --vanilla .ci/smoke_ioverse.R ..
+      - name: Check fitted operations, product identities and resumed paths
+        run: Rscript --vanilla ci/check-fitted-operations.R
       - name: Check counterfactual permutations without sampling
         run: Rscript --vanilla ci/check-permutations.R
       - name: Check portfolio deviations, input welfare, score distributions, vertical control and share volumes

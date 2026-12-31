@@ -4,6 +4,8 @@ Does the model return to the original prices when the merging firms cut costs by
 
 [Check model conversions](../experiments/conversions/README.md) · [Find a numerical check](#numerical-checks) · [Trace a result to its proof](../lean/Evidence.md) · [Test an installation](#quick-checks) · [Check package compatibility](#local-integration)
 
+Run `Rscript --vanilla ci/check-fitted-operations.R` to check named exits across models and the costs of entrants on resumed paths. Inspect a fitted market with `antitrust::model_capabilities(fit)`, then check a complete scenario with `antitrust::validate_counterfactual(fit, proposal)` before solving. A named logical exit mask identifies the products to keep with TRUE. Unnamed masks follow fitted order.
+
 ## Worked checks for economic assumptions
 
 Run these from the repository root with the installed packages. Each reports
