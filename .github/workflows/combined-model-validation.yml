@@ -7,6 +7,12 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [integration, antitrust, coordination, trade, vertical, extensions]
+    env:
+      SUITE: ${{ matrix.suite }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -87,18 +93,43 @@ jobs:
             if "$@"; then echo "OK $*"; else echo "::error::FAILED $*"; rc=1; fi
             echo "::endgroup::"
           }
-          runcheck Rscript --vanilla tests/test-cohort.R ..
-          runcheck Rscript --vanilla tests/test-boundaries.R ..
-          runcheck Rscript --vanilla ci/economics.R
-          runcheck Rscript --vanilla ci/attachments.R
-          runcheck Rscript --vanilla ci/attachments.R --all
-          runcheck Rscript --vanilla .ci/smoke_ioverse.R ..
-          for f in ci/check-*.R; do runcheck Rscript --vanilla "$f"; done
-          cd ..
-          for pkg in antitrust coordination trade vertical financial antitrustBayes competitiontoolbox; do
-            cd "$pkg"
-            echo "TESTING $pkg"
-            runcheck Rscript --vanilla -e 'testthat::test_local(reporter="summary",stop_on_failure=TRUE)'
-            cd ..
-          done
+          case "$SUITE" in
+            integration)
+              runcheck Rscript --vanilla tests/test-cohort.R ..
+              runcheck Rscript --vanilla tests/test-boundaries.R ..
+              runcheck Rscript --vanilla ci/economics.R
+              runcheck Rscript --vanilla ci/attachments.R
+              runcheck Rscript --vanilla ci/attachments.R --all
+              runcheck Rscript --vanilla .ci/smoke_ioverse.R ..
+              for f in ci/check-*.R; do
+                if [[ "$f" != ci/check-trade.R ]]; then runcheck Rscript --vanilla "$f"; fi
+              done
+              ;;
+            extensions)
+              cd ..
+              for pkg in financial antitrustBayes competitiontoolbox; do
+                echo "TESTING $pkg"
+                cd "$pkg"
+                runcheck Rscript --vanilla -e 'testthat::test_local(reporter="summary",stop_on_failure=TRUE)'
+                cd ..
+              done
+              cd antitrustBayes
+              runcheck Rscript --vanilla -e 'pkgload::load_all("."); testthat::test_file("doc/market_intercept_enterprise/fixture_checks.R",reporter="summary",stop_on_failure=TRUE)'
+              ;;
+            *)
+              cd ..
+              if [[ "$SUITE" == antitrust ]]; then
+                (cd antitrust && Rscript --vanilla ci/qa/run_qa.R . "$RUNNER_TEMP/qa") || rc=1
+              fi
+              R CMD build --keep-empty-dirs --no-manual "$SUITE"
+              R CMD check --no-manual --run-donttest --timings "${SUITE}"_*.tar.gz || {
+                cat "$SUITE.Rcheck/00check.log"
+                tail -n 140 "$SUITE.Rcheck/tests/testthat.Rout.fail" || true
+                rc=1
+              }
+              if [[ "$SUITE" == vertical ]]; then
+                runcheck Rscript --vanilla ioverse/ci/check-trade.R
+              fi
+              ;;
+          esac
           exit "$rc"
