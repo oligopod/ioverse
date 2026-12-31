@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: oligopod/antitrust
-          ref: 104c2e4acd3258900daa5f8abcbb4267a1e992b0
+          ref: 044900131bad278a282ab99dfbaa728431fb6396
           path: antitrust
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -119,7 +119,8 @@ jobs:
             *)
               cd ..
               if [[ "$SUITE" == antitrust ]]; then
-                (cd antitrust && Rscript --vanilla ci/qa/run_qa.R . "$RUNNER_TEMP/qa") || rc=1
+                (cd antitrust && ANTITRUST_TEST_TIER=nightly Rscript --vanilla -e 'testthat::test_local(filter="blp-calibration-recovery", reporter="summary", stop_on_failure=TRUE)') || rc=1
+              (cd antitrust && Rscript --vanilla ci/qa/run_qa.R . "$RUNNER_TEMP/qa") || rc=1
               fi
               R CMD build --keep-empty-dirs --no-manual "$SUITE"
               R CMD check --no-manual --run-donttest --timings "${SUITE}"_*.tar.gz || {
