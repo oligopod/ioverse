@@ -51,6 +51,7 @@ Fitting Stan models with `antitrustBayes` also requires CmdStan and a C++ toolch
 ## How we check the models
 
 - **Does the formula follow from the assumptions?** [Lean proofs](lean/README.md) verify selected economic results. For example, we check the conditions under which cost savings remove the incentive to change prices after a merger.
+- **Did the model apply the proposed changes?** [Work through a merger](ci/README.md#checking-a-merger-and-cost-savings) and compare two cost assumptions. Check the recorded intervention separately from equilibrium.
 - **Does the code recover the result?** [Numerical checks](ci/README.md#numerical-checks) apply the calculated savings and solve the market again. The [evidence guide](lean/Evidence.md) connects each result to its proof, implementation and tests.
 - **Which assumptions matter in practice?** [Independent case replications](experiments/case-replication/README.md) reconstruct selected estimates and vary the inputs. If [PNB and Girard](experiments/case-replication/pnb.md) keep both deposit accounts after merging, estimated annual depositor losses are $2.8 million. One account at PNB’s existing quality raises losses to $11.9 million. One account good enough to attract both accounts’ combined deposits at the same interest rate reduces losses to $2.4 million.
 

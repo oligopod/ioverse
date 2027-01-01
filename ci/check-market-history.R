@@ -1,7 +1,7 @@
 # Cross-package integration for retained market history, branching and trade
 # accounting promotion. Run after installing the history API cohort.
-required <- c(antitrust = "1.0.1.9039", coordination = "0.1.1.9012",
-              trade = "0.9.1.9024")
+required <- c(antitrust = "1.0.1.9040", coordination = "0.1.1.9012",
+              trade = "0.9.1.9024", financial = "0.2.0.9023")
 for (pkg in names(required)) {
   actual <- as.character(utils::packageVersion(pkg))
   if (utils::compareVersion(actual, required[[pkg]]) < 0L)
@@ -118,4 +118,31 @@ after_exit <- antitrust::simulate(trade::as_trade_fit(exited),
   antitrust::counterfactual(duty = c(A = .02, B = .04, C = .06, D = .08)))
 stopifnot(is.na(antitrust::calcPrices(after_exit)["D", 4]))
 assert_path(after_exit)
-cat("PASS: retained history, branching, standalone markets, trade promotion, and core role changes\n")
+
+# Dispatch by the stored model even with several extensions loaded.
+# Independently check that the saving follows the same product on each branch.
+debt_fit <- financial::synthetic_market("ces", "cournot", seed = 71)
+debt_step <- financial::debt_change(debt = c("2" = .012), label = "refinance")
+plan <- antitrust::add_step(debt_step, costs = c("2" = -.10), label = "saving")
+antitrust::validate_counterfactual(debt_fit, plan)
+debt_path <- antitrust::simulate(debt_fit, plan)
+alt <- antitrust::simulate(antitrust::branch_path(debt_path, "refinance"),
+    antitrust::counterfactual(costs = c("2" = -.05)))
+for (scenario in list(debt_path, alt)) {
+  audit <- assert_path(scenario)
+  stopifnot(all(c("fixed_debt", "outside_law", "physical_cost") %in% audit$check))
+}
+cost <- antitrust::calcMC(debt_fit)
+stopifnot(identical(names(cost), paste(1:4, 1:4, 1, sep = ":")))
+close_to(antitrust::calcMC(antitrust::market_at(debt_path, "saving")), cost * c(1, .9, 1, 1))
+close_to(antitrust::calcMC(antitrust::market_at(alt, 2)), cost * c(1, .95, 1, 1))
+assert_path(late)
+
+# A correct optimum can still be for the wrong intervention.
+misrecorded <- saved
+misrecorded@steps[[2]]@changes$costs["B"] <- -.05
+equilibrium <- antitrust::checkEquilibrium(misrecorded, level = "full")
+audit <- antitrust::checkTransition(misrecorded, 2)
+stopifnot(nrow(equilibrium) > 0L, all(equilibrium$status == "pass"),
+          any(audit$check == "physical_cost" & audit$entity == "B" & audit$status == "fail"))
+cat("PASS: retained histories, branching, trade promotion, core roles and debt accounting\n")
