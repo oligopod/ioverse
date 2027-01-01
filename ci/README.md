@@ -24,6 +24,9 @@ validate_counterfactual(fit, proposal)
 path <- simulate(fit, proposal)
 calcPrices(path)
 calcMC(market_at(path, "savings"))["B"]
+transition_ok(path)
+transition_ok(path, "savings")
+transition_ok(path, 2, details = TRUE)
 checkEquilibrium(path, level = "full")
 ```
 
@@ -32,7 +35,15 @@ checkEquilibrium(path, level = "full")
 | Which changes does the fitted model allow? | `model_capabilities()` lists operations and explains conditions. Here a combination requires common ownership. |
 | Can these steps be applied in order? | `validate_counterfactual()` checks the proposal against the evolving market before solving. A valid proposal can still fail to converge. |
 | What is B's marginal cost after the saving? | `market_at()` extracts the realized state. Here `calcMC()` gives 7.20 for B. |
+| Does the realized change match the proposal? | `transition_ok()` checks a step against its predecessor. Omit the step to check the whole path. |
 | Are the stored prices consistent with equilibrium? | `checkEquilibrium()` checks the model conditions. For this fit, `"full"` also checks local profit gradients and curvature for each owner's portfolio. These tests cannot establish uniqueness. |
+
+Here the two logical checks return `TRUE` and the details have zero rows.
+A recorded 5% saving would imply a cost of 7.60. If the stored cost were
+still 7.20, the result would be `FALSE` and the report would show a 0.40
+difference for B. If coverage is incomplete and no mismatch is known,
+the result is `NA`. Use `isTRUE(transition_ok(path))` when the analysis
+should proceed only after a confirmed match.
 
 Read the status on each equilibrium row. Only `pass` confirms a check.
 An unavailable check supplies no evidence. A solution can satisfy the
@@ -159,8 +170,8 @@ Rscript --vanilla tests/test-boundaries.R ..
 Run `Rscript --vanilla ci/economics.R` and
 `Rscript --vanilla ci/attachments.R` for the core integration checks.
 
-Run `Rscript --vanilla ci/check-market-history.R` with antitrust 1.0.1.9040,
-coordination 0.1.1.9012, financial 0.2.0.9023 and trade 0.9.1.9024 or newer to check retained market
+Run `Rscript --vanilla ci/check-market-history.R` with antitrust 1.0.1.9041,
+coordination 0.1.1.9012, financial 0.2.0.9024 and trade 0.9.1.9024 or newer to check retained market
 history across packages. The worked script starts with an output Logit
 Bertrand fit, merges two owners, applies named savings, branches the retained
 prefix, and compares trade accounting promotion before and after a later
