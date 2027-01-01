@@ -139,6 +139,8 @@ jobs:
         run: Rscript --vanilla ci/attachments.R --all
       - name: Run documented ordinary features without CmdStan or a Git working directory
         run: Rscript --vanilla .ci/smoke_ioverse.R ..
+      - name: Check fitted operations, product identities and resumed paths
+        run: Rscript --vanilla ci/check-fitted-operations.R
       - name: Check counterfactual permutations without sampling
         run: Rscript --vanilla ci/check-permutations.R
       - name: Check portfolio deviations, input welfare, score distributions, vertical control and share volumes
