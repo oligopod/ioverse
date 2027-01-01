@@ -1,0 +1,121 @@
+# Cross-package integration for retained market history, branching and trade
+# accounting promotion. Run after installing the history API cohort.
+required <- c(antitrust = "1.0.1.9039", coordination = "0.1.1.9012",
+              trade = "0.9.1.9024")
+for (pkg in names(required)) {
+  actual <- as.character(utils::packageVersion(pkg))
+  if (utils::compareVersion(actual, required[[pkg]]) < 0L)
+    stop(pkg, " ", required[[pkg]], " or newer is required; found ", actual,
+         " at ", find.package(pkg), call. = FALSE)
+}
+for (symbol in c("branch_path", "market_at", "checkTransition"))
+  stopifnot(symbol %in% getNamespaceExports("antitrust"))
+
+close_to <- function(x, y, tol = 1e-7) {
+  stopifnot(isTRUE(all.equal(unname(x), unname(y), tolerance = tol)))
+}
+assert_path <- function(path) {
+  audit <- antitrust::checkTransition(path)
+  stopifnot(is.data.frame(audit), all(audit$status == "pass"),
+            identical(sort(unique(audit$stage)), seq_along(path@steps)))
+  invisible(audit)
+}
+
+# Bertrand savings are applied after the ownership change. Each branch reuses
+# the same retained prefix, then tests full named duties and product exit.
+p <- c(A = 10, B = 11, C = 12, D = 13)
+s <- c(A = .18, B = .16, C = .14, D = .12)
+m <- c(A = .40, B = .38, C = .35, D = .32)
+fit <- antitrust::calibrate("logit", "bertrand", prices = p, shares = s,
+  margins = m, ownerPre = c(A = "X", B = "Y", C = "Z", D = "W"),
+  labels = names(p), insideSize = 1000)
+ownership <- antitrust::counterfactual(ownership = c(B = "X"))
+savings <- antitrust::counterfactual(costs = c(A = -.02, B = -.01, C = 0, D = 0))
+duty <- trade::counterfactual(duty = c(A = .03, B = .07, C = .11, D = .05))
+root <- antitrust::simulate(fit, ownership, return_path = TRUE)
+stopifnot(inherits(root, "CounterfactualPath"), identical(seq_along(root@steps), 1L))
+branch <- antitrust::branch_path(root, from = 1L)
+saved <- antitrust::simulate(branch, savings)
+standalone <- antitrust::market_at(saved, 2L)
+close_to(antitrust::calcPrices(standalone@model, pre = FALSE),
+         antitrust::calcPrices(antitrust::final_result(saved), pre = FALSE))
+stopifnot(identical(standalone@model@ownerPost,
+                    antitrust::final_result(saved)@ownerPost))
+assert_path(saved)
+
+# Promotion before and after savings must give the same final equilibrium.
+early_proposal <- antitrust::add_step(savings, step = duty)
+early <- antitrust::simulate(trade::as_trade_fit(root, route = "accounting"),
+  early_proposal, return_path = TRUE)
+late_prefix <- antitrust::simulate(root, savings)
+late <- antitrust::simulate(trade::as_trade_fit(late_prefix, route = "accounting"),
+  duty, return_path = TRUE)
+stopifnot(identical(seq_along(late@steps), 1:3), identical(seq_along(early@steps), 1:3))
+close_to(antitrust::calcPrices(antitrust::final_result(late), pre = FALSE),
+         antitrust::calcPrices(antitrust::final_result(early), pre = FALSE))
+stopifnot(identical(antitrust::final_result(late)@model@ownerPost,
+                    antitrust::final_result(early)@model@ownerPost))
+assert_path(late)
+assert_path(early)
+# A branch before the policy boundary is an ordinary merger again.
+ordinary <- antitrust::branch_path(late, 1L)
+close_to(antitrust::calcPrices(antitrust::simulate(ordinary, savings)),
+         antitrust::calcPrices(saved))
+# Subsequent acquisitions must use the firms on the realized market.
+another <- antitrust::counterfactual(ownership = c(C = "X"))
+again <- antitrust::simulate(late, another)
+stopifnot(identical(antitrust::final_result(again)@tariff_state$ownerPost, c("X", "X", "X", "W")))
+assert_path(again)
+
+# Persist and restore the complete history, including promoted trade state.
+roundtrip_file <- tempfile(fileext = ".rds")
+saveRDS(late, roundtrip_file)
+restored <- readRDS(roundtrip_file)
+stopifnot(identical(seq_along(restored@steps), seq_along(late@steps)))
+assert_path(restored)
+# In a clean process the saved provenance must load the right S4 methods.
+command <- paste0("z <- readRDS(", deparse(roundtrip_file), "); ",
+  "next_path <- antitrust::simulate(z, antitrust::counterfactual(ownership = c(C = 'X'))); ",
+  "stopifnot(all(antitrust::checkTransition(next_path)$status == 'pass')); ",
+  "saveRDS(antitrust::calcPrices(next_path), ", deparse(roundtrip_file), ")")
+stopifnot(system2(file.path(R.home("bin"), "Rscript"),
+                  c("--vanilla", "-e", shQuote(command))) == 0L)
+close_to(readRDS(roundtrip_file), antitrust::calcPrices(again))
+unlink(roundtrip_file)
+
+# Base-R branches over named alternative savings remain independent.
+alternatives <- list(small = c(A = -.01, B = -.01, C = 0, D = 0),
+                     large = c(A = -.03, B = -.02, C = 0, D = 0))
+branches <- lapply(alternatives, function(change)
+  antitrust::simulate(antitrust::branch_path(root, from = 1L),
+    antitrust::counterfactual(costs = change)))
+levels <- antitrust::compare(branches, reference = "final", outcomes = "price", market = FALSE)
+stopifnot(identical(unique(levels$object), names(branches)), all(levels$step == 2L))
+stopifnot(length(branches) == 2L,
+  !isTRUE(all.equal(antitrust::calcPrices(antitrust::final_result(branches$small), pre = FALSE),
+                    antitrust::calcPrices(antitrust::final_result(branches$large), pre = FALSE))))
+# Native CoreFringe role changes and duty accounting survive promotion, and
+# exited products remain in the full product roster with zero activity.
+core_fit <- coordination::core_fringe(p, s, m, ownerPre = c("X", "Y", "Z", "W"),
+  corePre = "X", labels = names(p), insideSize = 1000)
+core_path <- antitrust::simulate(core_fit, antitrust::counterfactual(core = c("X", "Y")),
+  return_path = TRUE)
+core_trade <- trade::as_trade_fit(core_path, route = "accounting")
+core_changed <- antitrust::simulate(core_trade,
+  trade::counterfactual(core = c("Y", "Z"), duty = c(A = .02, B = .04, C = .06, D = .08)),
+  return_path = TRUE)
+core_exit <- antitrust::simulate(core_trade,
+  trade::counterfactual(exit = "D", duty = c(A = .02, B = .04, C = .06, D = .08)),
+  return_path = TRUE)
+stopifnot(identical(seq_along(core_changed@steps), c(1L, 2L)),
+  identical(seq_along(core_exit@steps), c(1L, 2L)),
+  is.na(antitrust::calcPrices(antitrust::final_result(core_exit), pre = FALSE)["D"]))
+assert_path(core_changed)
+assert_path(core_exit)
+# A product exiting before promotion stays out under subsequent duties.
+exited <- antitrust::simulate(core_path, antitrust::counterfactual(exit = "D"))
+after_exit <- antitrust::simulate(trade::as_trade_fit(exited),
+  antitrust::counterfactual(duty = c(A = .02, B = .04, C = .06, D = .08)))
+stopifnot(is.na(antitrust::calcPrices(after_exit)["D", 4]))
+assert_path(after_exit)
+cat("PASS: retained history, branching, standalone markets, trade promotion, and core role changes\n")
