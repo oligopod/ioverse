@@ -1,29 +1,28 @@
 # Cross-package integration for retained market history, branching and trade
 # accounting promotion. Run after installing the history API cohort.
-required <- c(antitrust = "1.0.1.9040", coordination = "0.1.1.9012",
-              trade = "0.9.1.9024", financial = "0.2.0.9023")
+required <- c(antitrust = "1.0.1.9041", coordination = "0.1.1.9012",
+              trade = "0.9.1.9024", financial = "0.2.0.9024")
 for (pkg in names(required)) {
   actual <- as.character(utils::packageVersion(pkg))
   if (utils::compareVersion(actual, required[[pkg]]) < 0L)
     stop(pkg, " ", required[[pkg]], " or newer is required; found ", actual,
          " at ", find.package(pkg), call. = FALSE)
 }
-for (symbol in c("branch_path", "market_at", "checkEquilibrium"))
+for (symbol in c("branch_path", "market_at", "checkEquilibrium", "transition_ok"))
   stopifnot(symbol %in% getNamespaceExports("antitrust"))
 
-# The accounting checks are regression tools, outside the user API.
+# The full internal report stays private. Exercise the public summary here.
 for (pkg in c("antitrust", "financial"))
   stopifnot(!any(c("checkTransition", "audit_transition") %in% getNamespaceExports(pkg)))
-check_transition <- getFromNamespace("checkTransition", "antitrust")
 
 close_to <- function(x, y, tol = 1e-7) {
   stopifnot(isTRUE(all.equal(unname(x), unname(y), tolerance = tol)))
 }
 assert_path <- function(path) {
-  audit <- check_transition(path)
-  stopifnot(is.data.frame(audit), all(audit$status == "pass"),
-            identical(sort(unique(audit$stage)), seq_along(path@steps)))
-  invisible(audit)
+  stopifnot(isTRUE(antitrust::transition_ok(path)),
+            nrow(antitrust::transition_ok(path, details = TRUE)) == 0L)
+  for (i in seq_along(path@steps))
+    stopifnot(isTRUE(antitrust::transition_ok(path, i)))
 }
 
 # Bertrand savings are applied after the ownership change. Each branch reuses
@@ -47,6 +46,14 @@ close_to(antitrust::calcPrices(standalone@model, pre = FALSE),
 stopifnot(identical(standalone@model@ownerPost,
                     antitrust::final_result(saved)@ownerPost))
 assert_path(saved)
+
+# Uniform tariffs and costs apply to every product in a trade game.
+for (change in list(antitrust::counterfactual(duty = .05),
+                    antitrust::counterfactual(tariff = .05),
+                    antitrust::counterfactual(costs = -.01))) {
+  uniform <- antitrust::simulate(trade::as_trade_fit(fit), change, return_path = TRUE)
+  assert_path(uniform)
+}
 
 # Promotion before and after savings must give the same final equilibrium.
 early_proposal <- antitrust::add_step(savings, step = duty)
@@ -81,7 +88,7 @@ assert_path(restored)
 # In a clean process the saved provenance must load the right S4 methods.
 command <- paste0("z <- readRDS(", deparse(roundtrip_file), "); ",
   "next_path <- antitrust::simulate(z, antitrust::counterfactual(ownership = c(C = 'X'))); ",
-  "stopifnot(all(getFromNamespace('checkTransition', 'antitrust')(next_path)$status == 'pass')); ",
+  "stopifnot(isTRUE(antitrust::transition_ok(next_path))); ",
   "saveRDS(antitrust::calcPrices(next_path), ", deparse(roundtrip_file), ")")
 stopifnot(system2(file.path(R.home("bin"), "Rscript"),
                   c("--vanilla", "-e", shQuote(command))) == 0L)
@@ -137,7 +144,15 @@ alt <- antitrust::simulate(antitrust::branch_path(debt_path, "refinance"),
 # prices, even if the cost change leads to different equilibrium prices.
 slopes <- debt_fit@model@slopes
 outside <- log(sum(slopes$meanval * slopes$referencePrices^(1 - slopes$gamma)))
+# Loading just antitrust must discover the debt method from the saved history.
+saveRDS(debt_path, roundtrip_file)
+command <- paste0("p <- readRDS(", deparse(roundtrip_file), "); ",
+    "stopifnot(isTRUE(antitrust::transition_ok(p, 'saving')))")
+stopifnot(system2(file.path(R.home("bin"), "Rscript"),
+                  c("--vanilla", "-e", shQuote(command))) == 0L)
+unlink(roundtrip_file)
 for (scenario in list(debt_path, alt)) {
+  assert_path(scenario)
   for (i in 1:2) {
     state <- antitrust::market_at(scenario, i)@model
     close_to(state@debtPre[2], .012)
@@ -158,7 +173,9 @@ assert_path(late)
 misrecorded <- saved
 misrecorded@steps[[2]]@changes$costs["B"] <- -.05
 equilibrium <- antitrust::checkEquilibrium(misrecorded, level = "full")
-audit <- check_transition(misrecorded, 2)
+stopifnot(isTRUE(antitrust::transition_ok(misrecorded, 1)),
+          identical(antitrust::transition_ok(misrecorded), FALSE))
+audit <- antitrust::transition_ok(misrecorded, 2, details = TRUE)
 stopifnot(nrow(equilibrium) > 0L, all(equilibrium$status == "pass"),
           any(audit$check == "physical_cost" & audit$entity == "B" & audit$status == "fail"))
 cat("PASS: retained histories, branching, trade promotion, core roles and debt accounting\n")
