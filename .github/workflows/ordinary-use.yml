@@ -39,7 +39,7 @@ jobs:
           Rscript --vanilla tests/test-install-ioverse.R
           Rscript --vanilla tests/test-install-local.R
   ordinary-use:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/transition-audits') || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: oligopod/antitrust
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/transition-audits') && 'b5bbe22f9073fcb54c5b52ffad05053503a97b76' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
           persist-credentials: false
           path: antitrust
       - uses: actions/checkout@v4
@@ -84,7 +84,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: oligopod/financial
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/transition-audits') && '43efc7bf01c346233dc95f25554fa29e62e825b9' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
+          ref: ${{ inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
           persist-credentials: false
           path: financial
       - uses: actions/checkout@v4
