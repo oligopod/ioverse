@@ -6,6 +6,59 @@ Does the model return to the original prices when the merging firms cut costs by
 
 Run `Rscript --vanilla ci/check-fitted-operations.R` to check named exits across models and the costs of entrants on resumed paths. Inspect a fitted market with `antitrust::model_capabilities(fit)`, then check a complete scenario with `antitrust::validate_counterfactual(fit, proposal)` before solving. A named logical exit mask identifies the products to keep with TRUE. Unnamed masks follow fitted order.
 
+## Checking a merger and cost savings
+
+Suppose A acquires B. B's marginal cost falls by 10% in a second step.
+The three products initially cost 8 to produce and sell for 10 each.
+
+```r
+library(antitrust)
+ids <- c("A", "B", "C")
+fit <- calibrate("logit", "bertrand", prices = rep(10, 3),
+                 shares = rep(.2, 3), margins = rep(.2, 3),
+                 labels = ids, ownerPre = ids, insideSize = 600)
+proposal <- counterfactual(ownership = c(B = "A"), label = "merger")
+proposal <- add_step(proposal, costs = c(B = -.10), label = "savings")
+model_capabilities(fit)
+validate_counterfactual(fit, proposal)
+path <- simulate(fit, proposal)
+calcPrices(path)
+calcMC(market_at(path, "savings"))["B"]
+checkEquilibrium(path, level = "full")
+```
+
+| Question | How to read the result |
+| --- | --- |
+| Which changes does the fitted model allow? | `model_capabilities()` lists operations and explains conditions. Here a combination requires common ownership. |
+| Can these steps be applied in order? | `validate_counterfactual()` checks the proposal against the evolving market before solving. A valid proposal can still fail to converge. |
+| What is B's marginal cost after the saving? | `market_at()` extracts the realized state. Here `calcMC()` gives 7.20 for B. |
+| Are the stored prices consistent with equilibrium? | `checkEquilibrium()` checks the model conditions. For this fit, `"full"` also checks local profit gradients and curvature for each owner's portfolio. These tests cannot establish uniqueness. |
+
+Read the status on each equilibrium row. Only `pass` confirms a check.
+An unavailable check supplies no evidence. A solution can satisfy the
+equilibrium conditions under either cost assumption. Use the case
+evidence to decide which change to model.
+
+Reuse the merger to ask how much the cost assumption matters.
+
+```r
+alternative <- simulate(branch_path(path, "merger"),
+                        counterfactual(costs = c(B = -.05)))
+calcPrices(alternative)
+```
+
+| Product | Initial price | Merger alone | Merger and 5% saving on B | Merger and 10% saving on B |
+| --- | ---: | ---: | ---: | ---: |
+| A | 10.00 | 10.42 | 10.50 | 10.58 |
+| B | 10.00 | 10.42 | 10.10 | 9.78 |
+| C | 10.00 | 10.04 | 10.03 | 10.01 |
+
+B's predicted price crosses its original level between the two scenarios.
+Evidence about achievable savings determines which scenario is credible.
+Use `market_at(path, "merger")` for a standalone baseline. A branch keeps
+the earlier steps for inspection. To retain a single intervention, use
+`simulate(fit, counterfactual(ownership = c(B = "A")), return_path = TRUE)`.
+
 ## Worked checks for economic assumptions
 
 Run these from the repository root with the installed packages. Each reports
@@ -106,13 +159,15 @@ Rscript --vanilla tests/test-boundaries.R ..
 Run `Rscript --vanilla ci/economics.R` and
 `Rscript --vanilla ci/attachments.R` for the core integration checks.
 
-Run `Rscript --vanilla ci/check-market-history.R` with antitrust 1.0.1.9039,
-coordination 0.1.1.9012 and trade 0.9.1.9024 or newer to check retained market
+Run `Rscript --vanilla ci/check-market-history.R` with antitrust 1.0.1.9040,
+coordination 0.1.1.9012, financial 0.2.0.9023 and trade 0.9.1.9024 or newer to check retained market
 history across packages. The worked script starts with an output Logit
 Bertrand fit, merges two owners, applies named savings, branches the retained
 prefix, and compares trade accounting promotion before and after a later
 step. It also exercises standalone market extraction, transition audits,
 RDS persistence and independent alternative savings via base `lapply()`.
+It checks CES Cournot debt branches and verifies that a misrecorded saving
+can fail the transition check while the solved equilibrium still passes.
 
 To compare two cohorts, run `Rscript --vanilla ci/economics.R baseline.rds`
 against the original library with an unused output filename. Repeat with the
@@ -200,7 +255,7 @@ compare(alternatives, reference = "final", outcomes = "price", market = FALSE)
 policy <- trade::as_trade_fit(alternatives$medium)
 played <- simulate(policy, counterfactual(duty = c(a = 0, b = .25, c = 0)))
 calcPrices(played)
-subset(checkTransition(played), status != "pass")
+subset(checkEquilibrium(played, level = "full"), status != "pass")
 another <- simulate(branch_path(played, "Merger"), counterfactual(exit = "c"))
 standalone <- market_at(played, "Savings")
 ```
