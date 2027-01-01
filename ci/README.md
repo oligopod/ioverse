@@ -24,7 +24,6 @@ validate_counterfactual(fit, proposal)
 path <- simulate(fit, proposal)
 calcPrices(path)
 calcMC(market_at(path, "savings"))["B"]
-checkTransition(path, "savings")
 checkEquilibrium(path, level = "full")
 ```
 
@@ -32,15 +31,13 @@ checkEquilibrium(path, level = "full")
 | --- | --- |
 | Which changes does the fitted model allow? | `model_capabilities()` lists operations and explains conditions. Here a combination requires common ownership. |
 | Can these steps be applied in order? | `validate_counterfactual()` checks the proposal against the evolving market before solving. A valid proposal can still fail to converge. |
-| Did B receive the specified saving? | `checkTransition()` compares the recorded changes with the realized market. B's cost should be 7.20. Omit the step label to inspect the whole path. |
+| What is B's marginal cost after the saving? | `market_at()` extracts the realized state. Here `calcMC()` gives 7.20 for B. |
 | Are the stored prices consistent with equilibrium? | `checkEquilibrium()` checks the model conditions. For this fit, `"full"` also checks local profit gradients and curvature for each owner's portfolio. These tests cannot establish uniqueness. |
 
-Read the status on each row. Only `pass` confirms a check. An unavailable
-check supplies no evidence. For instance, if the recorded saving were 5%
-but the solution used 10%, the transition check would flag the 0.40 gap
-between 7.60 and 7.20. The solution could still satisfy every equilibrium
-condition. If both use the wrong product identifier, compare the proposal
-with the source data to catch the mistake.
+Read the status on each equilibrium row. Only `pass` confirms a check.
+An unavailable check supplies no evidence. A solution can satisfy the
+equilibrium conditions under either cost assumption. Use the case
+evidence to decide which change to model.
 
 Reuse the merger to ask how much the cost assumption matters.
 
@@ -258,7 +255,7 @@ compare(alternatives, reference = "final", outcomes = "price", market = FALSE)
 policy <- trade::as_trade_fit(alternatives$medium)
 played <- simulate(policy, counterfactual(duty = c(a = 0, b = .25, c = 0)))
 calcPrices(played)
-subset(checkTransition(played), status != "pass")
+subset(checkEquilibrium(played, level = "full"), status != "pass")
 another <- simulate(branch_path(played, "Merger"), counterfactual(exit = "c"))
 standalone <- market_at(played, "Savings")
 ```
