@@ -39,7 +39,7 @@ jobs:
           Rscript --vanilla tests/test-install-ioverse.R
           Rscript --vanilla tests/test-install-local.R
   ordinary-use:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
+    if: (github.event_name == 'pull_request' && github.event.pull_request.number == 40) || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.tools_sha != ''
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -54,43 +54,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: oligopod/competitiontoolbox
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && 'ae2d2eaf00d748d642a8ba70cf6acdf57c246a65' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/competitiontoolbox' && github.sha || 'master' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && 'ae2d2eaf00d748d642a8ba70cf6acdf57c246a65' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/competitiontoolbox' && github.sha || 'master' }}
           persist-credentials: false
           path: competitiontoolbox
       - uses: actions/checkout@v4
         with:
           repository: oligopod/antitrust
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && 'a15b3bae352ddf60e825860dcde61bd3efb47a49' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && '5f580bb6c9ce0e4f517884302d6ae4b3188c4787' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrust' && github.sha || 'master' }}
           persist-credentials: false
           path: antitrust
       - uses: actions/checkout@v4
         with:
           repository: oligopod/coordination
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && 'ade69b40a2a4f54ade6d075d8521c5b4a4600b7b' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/coordination' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && 'b3d750f251638212801a062e1c2d82a621843fa4' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/coordination' && github.sha || 'main' }}
           persist-credentials: false
           path: coordination
       - uses: actions/checkout@v4
         with:
           repository: oligopod/trade
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '30477f5a51acaeffab511e9107abd726064593e6' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/trade' && github.sha || 'master' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && '2f84566b238bc974093d32059d047d1988910923' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/trade' && github.sha || 'master' }}
           persist-credentials: false
           path: trade
       - uses: actions/checkout@v4
         with:
           repository: oligopod/vertical
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '0afcde7b7108ef68a35a03ed7d1189bbfd9d5b13' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/vertical' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && '3b7ccb0ad6fe1c3c02dc88c6b48ff8cdfbc839f2' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/vertical' && github.sha || 'main' }}
           persist-credentials: false
           path: vertical
       - uses: actions/checkout@v4
         with:
           repository: oligopod/financial
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '5af6ca8f2a96ae0a91aa126c4865c8b9f515585b' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && 'b6e849523a170c29239edfaa7942ccd99def0a34' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/financial' && github.sha || 'main' }}
           persist-credentials: false
           path: financial
       - uses: actions/checkout@v4
         with:
           repository: oligopod/antitrustBayes
-          ref: ${{ (github.event_name == 'pull_request' && github.head_ref == 'feature/fitted-counterfactuals') && '36269024c7627c1cdfc397d37ebb9e356cbde89e' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrustBayes' && github.sha || 'main' }}
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 40) && 'b5853914699a9b520ea89255073076ca2e9a24f3' || inputs.release_id && format('refs/heads/release/{0}', inputs.release_id) || github.repository == 'oligopod/antitrustBayes' && github.sha || 'main' }}
           persist-credentials: false
           path: antitrustBayes
       - name: Verify the triggering package revision
@@ -155,7 +155,7 @@ jobs:
         shell: bash
         run: |
           set -eu
-          for check in comparison bank bayes stackelberg demand-math coordination-math finance-math debt-games bayes-math extra-math network-math market-proofs horizontal-examples network-examples inference-examples section232; do
+          for check in market-history comparison bank bayes stackelberg demand-math coordination-math finance-math debt-games bayes-math extra-math network-math market-proofs horizontal-examples network-examples inference-examples section232; do
             echo "Running ci/check-$check.R"
             Rscript --vanilla "ci/check-$check.R"
           done

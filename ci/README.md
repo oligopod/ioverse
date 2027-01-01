@@ -58,6 +58,7 @@ script in this table after installing the full cohort.
 | [check-share-volume.R](check-share-volume.R) | Helmert coordinate volumes in share cells |
 | [check-stackelberg.R](check-stackelberg.R) | Price response with one, two, four and seven followers and a binding plant |
 | [check-vertical-control.R](check-vertical-control.R) | Linked control, bargaining disagreement terms and pass-through |
+| [check-market-history.R](check-market-history.R) | Retained counterfactual paths, branch independence, trade promotion timing, global step numbering and transition audits |
 
 The [Lean guide](../lean/README.md) groups results by package. Its
 [verification guide](../lean/Evidence.md) links checks to the relevant
@@ -104,6 +105,14 @@ Rscript --vanilla tests/test-boundaries.R ..
 
 Run `Rscript --vanilla ci/economics.R` and
 `Rscript --vanilla ci/attachments.R` for the core integration checks.
+
+Run `Rscript --vanilla ci/check-market-history.R` with antitrust 1.0.1.9039,
+coordination 0.1.1.9012 and trade 0.9.1.9024 or newer to check retained market
+history across packages. The worked script starts with an output Logit
+Bertrand fit, merges two owners, applies named savings, branches the retained
+prefix, and compares trade accounting promotion before and after a later
+step. It also exercises standalone market extraction, transition audits,
+RDS persistence and independent alternative savings via base `lapply()`.
 
 To compare two cohorts, run `Rscript --vanilla ci/economics.R baseline.rds`
 against the original library with an unused output filename. Repeat with the
@@ -172,3 +181,37 @@ For each release candidate, choose a release version, remove `Remotes` from
 the submission source, and check that required package versions are available
 through CRAN. Submit dependencies first. Build and check the source tarball
 with `R CMD check --as-cran` in a clean library before submission.
+
+### Exploring alternative histories
+
+Start an output Logit Bertrand market with a merger. A named list keeps
+each alternative available as an independent analysis.
+
+```r
+library(antitrust)
+fit <- antitrust::specify("logit", "bertrand", prices = c(2, 2.3, 2.6),
+  ownerPre = LETTERS[1:3], labels = letters[1:3], insideSize = 100,
+  parameters = list(alpha = -1.5, meanval = c(2.5, 2.3, 2.1)))
+deal <- counterfactual(ownership = c(b = "A"), label = "Merger")
+history <- simulate(fit, deal, return_path = TRUE)
+alternatives <- lapply(c(low = .02, medium = .05, high = .1), function(s)
+  simulate(history, counterfactual(costs = c(a = -s, b = -s), label = "Savings")))
+compare(alternatives, reference = "final", outcomes = "price", market = FALSE)
+policy <- trade::as_trade_fit(alternatives$medium)
+played <- simulate(policy, counterfactual(duty = c(a = 0, b = .25, c = 0)))
+calcPrices(played)
+subset(checkTransition(played), status != "pass")
+another <- simulate(branch_path(played, "Merger"), counterfactual(exit = "c"))
+standalone <- market_at(played, "Savings")
+```
+
+A branch retains the original baseline. A standalone market starts a new
+analysis at the selected equilibrium. The two approaches can give identical
+final prices and different percentage changes. Use `checkEquilibrium()`
+to assess optimality separately from the interventions. Save a path or named
+list with `saveRDS()` and restore with `readRDS()` on compatible builds.
+Serialized alternatives can contain duplicate copies of their common past.
+
+Run `Rscript --vanilla ci/benchmark-market-history.R` manually on each
+cohort for median timings, R object sizes and uncompressed serialization
+sizes at 2, 20 and 100 steps. Each batch contains ten alternatives.
