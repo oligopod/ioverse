@@ -6,7 +6,7 @@ This branch is a feasibility study. The existing packages remain the reference i
 
 ## Current result — three demands, three conduct models and two debt regimes
 
-[The engine](s4-engine.R) composes an ADDemand with an ADSupply. The latter owns the conduct rule, financing and portfolio assignments. ADGame holds the two objects and shared market information. All 18 combinations ran before and after a merger. The prototype assumes one market, interior solutions, limited liability and one Beta(2,3) outside share at the benchmark. Zero debt retains limited liability. No production package has changed.
+[The engine](s4-engine.R) composes an ADDemand with an ADSupply. The latter owns the conduct rule, financing and portfolio assignments. ADGame holds the two objects and shared market information. All 18 combinations ran before and after a merger. The 18 reference games use one market, interior solutions, limited liability and one Beta(2,3) outside share at the benchmark. Zero debt retains limited liability. No production package has changed.
 
 Run from this directory with financial, antitrust, numDeriv, nleqslv and RTMB installed.
 
@@ -14,9 +14,51 @@ Run from this directory with financial, antitrust, numDeriv, nleqslv and RTMB in
 Rscript --vanilla debt-pilot.R
 Rscript --vanilla test-nested.R
 Rscript --vanilla test-bargaining.R
+Rscript --vanilla test-hardening.R
 ```
 
-### How the components work together
+## Independent review and regression checks
+
+The [hardening tests](test-hardening.R) cover four failures or limitations found in review. Both the main run and a separate reviewer exercised the 18 configurations and the asymmetric bargaining case. The checks establish local numerical agreement on these examples. They cannot rule out multiple equilibria.
+
+| Case | Original result | Verified result |
+|---|---|---|
+| Two-product Logit, benchmark (4, 3), inside shares (0.1, 0.9) | Price 32.956 passed on a vanishing gradient. Moving to 4 gained 2.255. | Prices (2.340045, 2.908289) match separate numerical best responses within 1.5e−8. |
+| Benchmark price 3, observed price about 2.5763 | Costs 1.164 and slope −1.123 | Costs 1 and slope −1 recovered. |
+| CES with elasticity 20, budget 10 | Expenditure 42.915 | Absolute clearing error 1.8e−15. |
+| Four products in two nearly symmetric nests | Full rank despite extreme sensitivity | Condition number about 20,802 triggers a warning. Exact symmetry has rank 5 of 6 and the fit is rejected. |
+
+### Equilibrium acceptance
+
+For owner price decisions the solver divides each gradient by its expected sales and differentiates the normalization. Quantity decisions and bilateral log Nash objectives retain their own units. The solver tries the original start, then 85% and 115% if needed. It stops at the first verified solution. The returned `verification` reports the solver residual, the largest own curvature eigenvalue, the largest tested profit gain and the change in objective on doubling quadrature nodes.
+
+The solver checks raw gradients, own curvature and feasible local deviations before returning, including the correct bilateral decision unit in bargaining. For portfolios of up to three products it tries combinations of ±1%, ±5% and zero. For larger portfolios it checks individual changes and common proportional moves. Tests that cannot be evaluated can fail the solve. CES inverse demand uses a power-based upper bound and checks numerical expenditure against budget. A feasible initial state is still required. Retry does not implement a general constrained optimizer.
+
+### Calibration and sensitivity
+
+The benchmark `g@base` normalizes demand. Supply observed price decisions as `action` in pricing games. For Cournot, pass observed quantities as `action` and also supply `observed_prices` for measured margins. Only the named free parameters change. For example, in a two-product Logit price game with one margin:
+
+```r
+cal <- calibration(g, action = p, initial = theta, free = names(theta),
+                   margins = c(m1, NA))
+estimate <- cal$fit()
+cal$diagnostics(estimate)
+```
+
+The diagnostic reports numerical rank, the raw Jacobian condition number, maximum absolute residual and the first-order change in free parameters for a one-basis-point increase in each measured margin. The 10,000 warning threshold is an experimental screening convention. Units matter. The local derivative does not bound the effect of a finite change. In the near-symmetric fixture the fitted first product's merger price increase is 4.50%, 8.59% or 15.21% when the first margin moves by −1, 0 or +1 basis point. All three fits have full rank. Use re-estimation to evaluate consequential perturbations.
+
+### Independent financing and uncertainty
+
+[Primitives](primitives.R) separates the debt amount from the objective and the outside-share distribution. The default claim maximizes expected positive equity. Full recourse maximizes expected operating profits less the entire payment, even in insolvent states. Risk remains the probability of insufficient operating profit. The same claim values agreement and disagreement. For example, after constructing the game below:
+
+```r
+g@shock <- new("ADBeta", shape = c(3, 4))
+g@supply@claim <- new("ADFullRecourse")
+```
+
+The shock law supplies integration weights, log-odds expectation and tail probability. The current Beta implementation supports shapes at least two. An independent test under Beta(3,4) verified that fixed payments of 0, 0.2 and 100 leave full-recourse choices unchanged for Logit and CES under each conduct rule. This prototype still assumes one common scalar shock and monotone state profits.
+
+## How the components work together
 
 ```r
 source("s4-engine.R")
@@ -71,7 +113,7 @@ The fixture follows the financial three-product example. A acquires B, debt is z
 
 Logit matches financial within 4.1e−13 on prices, quantities and default probabilities. Nested demand collapses to the Logit reference at lambda = 1. The [financial CES convention](https://github.com/oligopod/financial/blob/9d4a32f10a9dce07383aa7b768eb897ca5cfd035/man/debt-games.Rd) scales the solvent Bertrand margin by the seller's bargaining share. Its predicted increases for products 1 and 2 are 3.98% and 4.02% without debt, 4.10% and 3.98% with debt. These are different economic specifications. Any migration must preserve the scaled rule as a distinct option.
 
-A separate check reconstructs utilities and cash flows, finds default boundaries numerically, integrates over log outside odds and finite-differences each negotiation. Maximum absolute own derivative was below 2.1e−11, including an additional nested merger across groups with unequal power. Each bilateral objective had negative local curvature, and tested price deviations raised no objective. The calibration check recovers the three costs at fixed demand parameters and bargaining powers. Joint identification of bargaining powers and demand parameters remains open. These are local checks for positive gains, with no global uniqueness claim. The pilot stops if a Newton trial leaves the positive-gain region. I observed this with the earlier nested fixture benchmark (5, 5.3, 5.5), shares (.24, .43, .33) and the example costs above. A production solver needs a feasible line search.
+A separate check reconstructs utilities and cash flows, finds default boundaries numerically, integrates over log outside odds and finite-differences each negotiation. Maximum absolute own derivative was below 2.1e−11, including an additional nested merger across groups with unequal power. Each bilateral objective had negative local curvature, and tested price deviations raised no objective. The calibration check recovers the three costs at fixed demand parameters and bargaining powers. Joint identification of bargaining powers and demand parameters remains open. These are local checks for positive gains, with no global uniqueness claim. The earlier failed start with benchmark (5, 5.3, 5.5) and shares (.24, .43, .33) now passes with retries.
 
 ## Earlier experiments
 
@@ -161,7 +203,7 @@ Against the [original pilot](https://github.com/oligopod/ioverse/blob/2a3b8e1ffb
 
 Each stage checks owner Hessians and a grid of unilateral deviations of ±1% and ±5%, including joint moves of the merged firm's products. No tested move increased equity. For Cournot the largest own Hessian eigenvalue was −0.568 and the largest change in equity on doubling the integration nodes from 48 to 96 was 2.78e−12 or less. The grid and curvature checks use the same objective. The separate comparison with financial checks that objective against the package's analytical equations.
 
-The experiment covers a single common shock, monotone operating profit, interior choices and three products. A single scalar break-even point may fail with multiple markets, heterogeneous shocks or nonmonotone payoffs. The CES clearing routine uses twelve Newton iterations on this fixture. A production version needs explicit convergence checks and handling of infeasible solver trials. A demand system with only forward demand still needs an inverse or an implicit clearing rule to support Cournot.
+The experiment covers a single common shock, monotone operating profit, interior choices and three products. A single scalar break-even point may fail with multiple markets, heterogeneous shocks or nonmonotone payoffs. The CES routine checks clearing after twelve Newton iterations. A demand system with only forward demand still needs an inverse or an implicit clearing rule to support Cournot.
 
 ## Calibration is a separate question
 
