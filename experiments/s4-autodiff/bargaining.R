@@ -14,6 +14,8 @@ setMethod("objectiveRule", "ADNash", function(object) {
         ix <- seq_len(n)
         stopifnot(length(object@buyer) %in% c(1L, n))
         beta <- rep_len(object@buyer, n)
+        claim <- claimValue(g@supply@claim)
+        law <- shockLaw(g@shock)
         model <- demandKernel(g@demand)
         surplus <- buyerSurplus(g@demand)
         gains <- function(x, rule) {
@@ -22,38 +24,25 @@ setMethod("objectiveRule", "ADNash", function(object) {
             state <- state_at(x)
             w <- function(keep) model$weights(g@shares, p, g@base, a, keep)
             total <- sum(w(rep(1, n)))
-            u <- rule$t^2
-            z <- u / (1 - u)
-            mass <- 24 * rule$w * rule$t * u * (1 - u)^2
             lapply(ix, function(i) {
                 j <- owners == owners[i]
                 D <- sum(debt[j])
                 alt <- w(as.numeric(ix != i))
-                buyer <- sum(mass * (surplus(total + z, a, g@budget) -
-                                     surplus(sum(alt) + z, a, g@budget)))
-                seller <- expectedEquity(state, j, D, rule)
-                if (sum(j) > 1) {
-                    # Reallocate demand while retaining the entire debt obligation.
-                    sibling <- j & ix != i
-                    A <- g@budget * sum((alt * model$margin(p, x[n + ix]))[sibling])
-                    A <- (A + abs(A)) / 2
-                    gap <- A - D * sum(alt)
-                    positive <- (gap + abs(gap)) / 2
-                    upper <- if (D == 0) 1 else positive / (D + positive)
-                    v <- upper * u
-                    seller <- seller - sum(24 * rule$w * rule$t * upper * v * (1 - v)^2 *
-                        (A / (sum(alt) + v / (1 - v)) - D))
-                }
+                buyer <- integrateShock(law, rule, function(z)
+                    surplus(total + z, a, g@budget) - surplus(sum(alt) + z, a, g@budget))
+                seller <- claim(state, j, D, law, rule)
+                # With no products left, the firm still owes D under full recourse.
+                absent <- priceState(alt, p, x[n + ix], a, g@budget, model)
+                seller <- seller - claim(absent, j, D, law, rule)
                 list(buyer = buyer, seller = seller)
             })
         }
-        standard <- list(t = nodes, w = weights)
         value <- function(x, rule = standard) {
             b <- gains(x, rule)
             do.call(c, lapply(ix, function(i)
                 beta[i] * log(b[[i]]$buyer) + (1 - beta[i]) * log(b[[i]]$seller)))
         }
         check <- function(x) stopifnot(all(unlist(gains(x, standard)) > 0))
-        list(rows = ix, value = value, check = check)
+        list(bilateral = TRUE, rows = ix, value = value, check = check)
     }
 })
