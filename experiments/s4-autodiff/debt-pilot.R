@@ -40,7 +40,7 @@ pilot <- function(demand, debt, conduct) {
     }
     action <- if (conduct == "cournot") data$quantities$pre else base
     initial <- setNames(c(base * .65, if (demand == "ces") 3 else -.8), schema(g))
-    cal <- calibration(g, action, initial, schema(g), c(calcMargins(truth)[1], NA, NA))
+    cal <- calibration(g, action, initial, schema(g), c(calcMargins(truth)[1], NA, NA), observed_prices = base)
     theta <- cal$fit()
     stopifnot(max(abs(theta - known)) < 1e-6,
               max(abs(play(post, theta)$prices - data$prices$post)) < 1e-6,
