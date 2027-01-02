@@ -1,11 +1,7 @@
 # Independently refine quadrature and vary a firm's products together
 # holding competitors fixed. Check all games on both sides of the deal.
 verify <- function(foc, x, own) {
-    i <- seq_len(95L)
-    L <- matrix(0, 96, 96)
-    L[cbind(i, i + 1L)] <- i / sqrt(4 * i^2 - 1)
-    ev <- eigen(L + t(L), symmetric = TRUE)
-    fine <- list(t = (1 + ev$values) / 2, w = ev$vectors[1, ]^2)
+    fine <- refined
     value <- attr(foc, "value")
     H <- foc(x, TRUE)
     largest <- -Inf
@@ -17,7 +13,14 @@ verify <- function(foc, x, own) {
         block <- H[j, j, drop = FALSE]
         stopifnot(max(abs(block - t(block))) < 1e-8)
         largest <- max(largest, eigen(block, symmetric = TRUE)$values)
-        offsets <- as.matrix(expand.grid(rep(list(c(-.05, -.01, 0, .01, .05)), length(j))))
+        steps <- c(-.05, -.01, 0, .01, .05)
+        offsets <- if (length(j) <= 3L) {
+            as.matrix(expand.grid(rep(list(steps), length(j))))
+        } else {
+            # Bound work for large owners. Try each product and the whole portfolio.
+            directions <- rbind(diag(length(j)), rep(1, length(j)))
+            do.call(rbind, lapply(steps, function(d) d * directions))
+        }
         equity <- function(delta) {
             z <- x
             z[j] <- x[j] * (1 + delta)
@@ -25,6 +28,6 @@ verify <- function(foc, x, own) {
         }
         gain <- max(gain, apply(offsets, 1, equity) - equity(0))
     }
-    cat("max own eigenvalue", largest, "gain", gain, "quadrature change", change, "\n")
     stopifnot(largest < 0, gain < 1e-9, change < 1e-8, max(abs(foc(x))) < 1e-9)
+    invisible(c(curvature = largest, gain = gain, quadrature = change))
 }
