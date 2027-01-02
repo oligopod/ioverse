@@ -13,8 +13,8 @@ oracle <- function(g, theta, fit) {
     for (j in groups)
         delta[j] <- log(sum(s[j])) + l * log(s[j] / sum(s[j])) - a * g@base[j]
     M <- g@budget
-    cour <- is(g@conduct, "ADCournot")
-    debt <- if (is(g@finance, "ADDebt")) g@finance@amount else numeric(length(s))
+    cour <- is(g@supply@conduct, "ADCournot")
+    debt <- if (is(g@supply@finance, "ADDebt")) g@supply@finance@amount else numeric(length(s))
     outside <- function(x, j) {
         if (cour) {
             p <- numeric(length(x))
@@ -34,8 +34,8 @@ oracle <- function(g, theta, fit) {
         function(y) M * revenue / (sum(iv) + exp(y))
     }
     errors <- numeric()
-    for (f in unique(g@owners)) {
-        j <- which(g@owners == f)
+    for (f in unique(g@supply@owners)) {
+        j <- which(g@supply@owners == f)
         equity <- function(x) {
             profit <- outside(x, j)
             net <- function(y) profit(y) - sum(debt[j])
@@ -52,11 +52,11 @@ oracle <- function(g, theta, fit) {
 d <- new("ADNestedLogit", nest = c("x", "x", "y"))
 run <- function(conduct, debt) {
     cat(conduct, debt, "\n")
-    g <- new("ADGame", demand = d, conduct = new(conduct),
+    g <- new("ADGame", demand = d, supply = new("ADSupply", conduct = new(conduct),
         finance = if (debt) new("ADDebt", amount = c(.1, .2, .1)) else new("ADNoDebt"),
-        owners = LETTERS[1:3], shares = c(.24, .43, .33),
+        owners = LETTERS[1:3]), shares = c(.24, .43, .33),
         base = c(5, 5.3, 5.5), budget = 10)
-    cour <- is(g@conduct, "ADCournot")
+    cour <- is(g@supply@conduct, "ADCournot")
     # Normalize the inside index at the baseline expected prices.
     action <- if (cour) g@shares * g@budget * plogis(digamma(3) - digamma(2)) else g@base
     init <- c(cost1 = 3.5, cost2 = 3.6, cost3 = 3.7, alpha = -1, lambda = .65)
@@ -64,10 +64,10 @@ run <- function(conduct, debt) {
     missing <- rep(NA_real_, 3)
     truth <- calibration(g, action, init, costs, missing)$fit()
     post <- g
-    post@owners <- c("A", "A", "C")
+    post@supply@owners <- c("A", "A", "C")
     for (market in list(g, post)) {
         fit <- play(market, truth)
-        verify(fit$foc, fit$x, market@owners)
+        verify(fit$foc, fit$x, market@supply@owners)
         if (identical(market, g)) stopifnot(max(abs(fit$action - action)) < 1e-8)
         oracle(market, truth, fit)
         # At lambda = 1 nested demand must collapse to ordinary Logit.
