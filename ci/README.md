@@ -281,3 +281,7 @@ Serialized alternatives can contain duplicate copies of their common past.
 Run `Rscript --vanilla ci/benchmark-market-history.R` manually on each
 cohort for median timings, R object sizes and uncompressed serialization
 sizes at 2, 20 and 100 steps. Each batch contains ten alternatives.
+
+## Optional derivative verification
+
+See [the RTMB checks](rtmb/README.md) for independent economic derivatives and the separate open counterexamples.
