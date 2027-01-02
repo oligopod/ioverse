@@ -11,6 +11,7 @@ suppressPackageStartupMessages({
     prices = c(5, 5.3, 5.5), mcPre = c(3, 3.2, 3.3), ownerPre = LETTERS[1:3],
     productID = letters[1:3], debtPre = c(.1, .2, .1), mktSize = 10, ...)
 }
+options(warn = 2)
 o <- .debt_game("logit", "bertrand")
 print(class(o@model))
 print(o@model@slopes)
@@ -30,6 +31,8 @@ debt <- c(0.1, 0.2, 0.1)
 B <- sum(exp(u - calcPrices(o)))
 for (pre in c(TRUE, FALSE)) {
   p <- unname(calcPrices(deal, pre, isMax = TRUE))
+  model <- financial:::.debt_endpoint(deal, pre)
+  firms <- if (pre) model@ownerPre else model@ownerPost
   own <- if (pre)
     1:3 else c(1, 1, 3)
   for (f in unique(own)) {
@@ -45,6 +48,8 @@ for (pre in c(TRUE, FALSE)) {
     }
     T <- MakeTape(objective, p)
     H <- T$jacfun()$jacobian(p)[ix, ix, drop = FALSE]
+    calculated <- financial:::.debt_equity_hessian(model, pre, p, as.character(firms[ix[1]]))
+    stopifnot(max(abs(calculated - H)) < 1e-6)
     grad <- T$jacobian(p)[ix]
     err <- max(abs(H - numDeriv::hessian(objective, p)[ix, ix, drop = FALSE]))
     cat(pre, f, "gradient", grad, "eigenvalues", eigen(H, symmetric = TRUE)$values, "FD error",

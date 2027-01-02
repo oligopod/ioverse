@@ -28,10 +28,13 @@ print(Q(p))
 print(g)
 print(g[2] - lambda * D[1, 2])
 print(checkEquilibrium(o))
+stopifnot(abs(Q(p)[1] - 15) < 1e-6, lambda > 0, abs(g[2] - lambda * D[1, 2]) < 1e-6,
+          max(abs(g[3:4])) < 1e-6, !any(checkEquilibrium(o)$status == "fail"))
 # Set the first seller price to fill capacity exactly given sibling price.
-for (h in c(0, -0.01, -0.05)) {
+for (h in c(0, -0.01, -0.05, 0.01, 0.05)) {
   z <- p
   z[2] <- z[2] + h
   z[1] <- u[1] - log(15/85 * (1 + sum(exp(u[-1] - z[-1]))))
+  stopifnot(abs(Q(z)[1] - 15) < 1e-8, profits(z)[1] <= profits(p)[1] + 1e-6)
   print(c(h = h, q = Q(z), profit = profits(z)[1], gain = profits(z)[1] - profits(p)[1]))
 }

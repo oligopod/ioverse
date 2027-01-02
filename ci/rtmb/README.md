@@ -4,7 +4,7 @@ These developer checks use RTMB to differentiate demand, profits and other econo
 
 ## Run
 
-Check out antitrust, coordination, vertical, financial and ioverse under one parent directory. Install the packages from those revisions in a clean library. Use antitrust 1.0.1.9042 or later. Install RTMB and numDeriv in the same library. The production network check uses R's C build tools to compile a temporary copy of the vertical network kernel. Run from the ioverse root.
+Check out antitrust, coordination, vertical, financial and ioverse under one parent directory. Install the packages from those revisions in a clean library. Use antitrust 1.0.1.9043 and financial 0.2.0.9025 or later. Install RTMB and numDeriv in the same library. The production network check uses R's C build tools to compile a temporary copy of the vertical network kernel. Run from the ioverse root.
 
 ```sh
 Rscript --vanilla ci/rtmb/run.R
@@ -22,16 +22,4 @@ The runner prints package versions and locations. Each script runs in a fresh pr
 
 The debt checks integrate solvent states independently. For first derivatives the boundary contribution vanishes because equity equals zero at default. Curvature requires accounting for the moving boundary. The first-order checks establish stationarity on the tested cases only. The auction check compares RTMB derivatives with numerical changes in the package's risk calculations. Solver and quadrature tolerances are distinct from algebraic derivative tolerances.
 
-## Open discrepancies
-
-Run these diagnostics from the shared parent directory. They print counterexamples separately from the passing suite. Inspect the economic results even if the process exits successfully.
-
-```sh
-Rscript --vanilla ioverse/ci/rtmb/reproduce-capacity.R
-Rscript --vanilla ioverse/ci/rtmb/reproduce-curvature.R
-```
-
-- A multiproduct Logit owner can raise profit by changing two prices together while maintaining one binding capacity. Check the gradient along the feasible boundary and the reported profit gain.
-- The optional LogitDebt maximum check warns at a local maximum. Compare the actual solvent-equity Hessian, including the moving boundary, with the warning based on the price residual.
-
-When each defect is corrected, add a regression in the owning package and move the corresponding economic test into the passing suite.
+The two reproduce scripts enforce the regressions for [portfolio capacity](https://github.com/oligopod/ioverse/issues/47) and [equity curvature](https://github.com/oligopod/ioverse/issues/46). They check feasible changes in sibling prices and compare the numerical owner Hessian with direct differentiation of solvent equity.
