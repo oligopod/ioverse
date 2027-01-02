@@ -18,16 +18,16 @@ pilot <- function(demand, debt, conduct) {
         prices = c(5, 5.3, 5.5), mcPre = c(3, 3.2, 3.3), ownerPre = owner,
         productID = letters[1:3], debtPre = debt, mktSize = budget)
     base <- unname(calcPrices(truth))
-    shares <- unname(calcShares(truth, revenue = demandKernel(model$demand)$revenue, insideOnly = TRUE))
-    g <- new("ADGame", demand = model$demand, conduct = new(if (conduct == "cournot")
+    shares <- unname(calcShares(truth, revenue = usesRevenue(model$demand), insideOnly = TRUE))
+    g <- new("ADGame", demand = model$demand, supply = new("ADSupply", conduct = new(if (conduct == "cournot")
         "ADCournot" else "ADBertrand"), finance = if (any(debt > 0)) new("ADDebt", amount = debt)
-        else new("ADNoDebt"), base = base, shares = shares, owners = owner, budget = budget)
+        else new("ADNoDebt"), owners = owner), base = base, shares = shares, budget = budget)
     reference <- antitrust::simulate(truth, ownerPost = merged)
     data <- financial_results(reference)
     known <- setNames(c(3, 3.2, 3.3, model$parameters[[1]]), schema(g))
     cat(demand, conduct, sum(debt), "\n")
     post <- g
-    post@owners <- merged
+    post@supply@owners <- merged
     for (stage in c("pre", "post")) {
         fit <- play(if (stage == "pre") g else post, known)
         verify(fit$foc, fit$x, if (stage == "pre") owner else merged)
