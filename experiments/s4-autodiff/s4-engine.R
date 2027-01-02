@@ -9,18 +9,30 @@ setClass("ADCournot", contains = "ADConduct")
 setClass("ADFinance", contains = "VIRTUAL")
 setClass("ADNoDebt", contains = "ADFinance")
 setClass("ADDebt", contains = "ADFinance", slots = c(amount = "numeric"))
-setClass("ADGame", slots = c(demand = "ADDemand", conduct = "ADConduct",
-    finance = "ADFinance", owners = "character", base = "numeric",
+setClass("ADSupply", slots = c(conduct = "ADConduct", finance = "ADFinance",
+    owners = "character"))
+setClass("ADGame", slots = c(demand = "ADDemand", supply = "ADSupply", base = "numeric",
     shares = "numeric", budget = "numeric"), validity = function(object) {
     n <- length(object@base)
-    if (!n || length(object@owners) != n || length(object@shares) != n ||
-        length(object@budget) != 1L || anyNA(object@owners) || any(!nzchar(object@owners)) ||
+    if (!n || length(object@supply@owners) != n || length(object@shares) != n ||
+        length(object@budget) != 1L || anyNA(object@supply@owners) || any(!nzchar(object@supply@owners)) ||
         any(!is.finite(c(object@base, object@shares, object@budget))) ||
         min(object@base, object@shares, object@budget) <= 0 ||
         abs(sum(object@shares) - 1) > 1e-8) return("Invalid market or product alignment")
     TRUE
 })
-setGeneric("demandKernel", function(object) standardGeneric("demandKernel"))
+# Each method returns a primitive or a function of plain numerical inputs.
+setGeneric("parameterNamesAD", function(object) standardGeneric("parameterNamesAD"))
+setGeneric("parameterDomain", function(object) standardGeneric("parameterDomain"))
+setGeneric("usesRevenue", function(object) standardGeneric("usesRevenue"))
+setGeneric("demandWeights", function(object) standardGeneric("demandWeights"))
+setGeneric("unitMargin", function(object) standardGeneric("unitMargin"))
+setGeneric("inverseDemand", function(object) standardGeneric("inverseDemand"))
+setGeneric("objectiveRule", function(object) standardGeneric("objectiveRule"))
+setGeneric("buyerSurplus", function(object) standardGeneric("buyerSurplus"))
+setGeneric("demandSize", function(object) standardGeneric("demandSize"))
+setMethod("demandSize", "ADDemand", function(object) NULL)
+setMethod("inverseDemand", "ADDemand", function(object) NULL)
 setGeneric("decisionKernel", function(object) standardGeneric("decisionKernel"))
 setGeneric("debtAmounts", function(object, n) standardGeneric("debtAmounts"))
 setMethod("debtAmounts", "ADNoDebt", function(object, n) numeric(n))
@@ -105,20 +117,60 @@ portfolio <- function(state, j, D) {
 }
 
 
-setMethod("demandKernel", "ADLogit", function(object)
-    list(parameters = "alpha", valid = function(a) a < 0, revenue = FALSE,
-         weights = function(s, p, base, a) s * exp(a * (p - base)),
-         margin = function(p, cost) p - cost, inverse = logit_inverse))
-setMethod("demandKernel", "ADCES", function(object)
-    list(parameters = "gamma", valid = function(a) a > 1, revenue = TRUE,
-         weights = function(s, p, base, a) s * (p / base)^(1 - a),
-         margin = function(p, cost) 1 - cost / p, inverse = ces_inverse))
+setMethod("parameterNamesAD", "ADLogit", function(object) "alpha")
+setMethod("parameterDomain", "ADLogit", function(object) function(a) a < 0)
+setMethod("usesRevenue", "ADLogit", function(object) FALSE)
+setMethod("demandWeights", "ADLogit", function(object)
+    function(s, p, base, a, available = 1) available * s * exp(a * (p - base)))
+setMethod("unitMargin", "ADLogit", function(object) function(p, cost) p - cost)
+setMethod("inverseDemand", "ADLogit", function(object) logit_inverse)
+setMethod("parameterNamesAD", "ADCES", function(object) "gamma")
+setMethod("parameterDomain", "ADCES", function(object) function(a) a > 1)
+setMethod("usesRevenue", "ADCES", function(object) TRUE)
+setMethod("demandWeights", "ADCES", function(object)
+    function(s, p, base, a, available = 1) available * s * (p / base)^(1 - a))
+setMethod("unitMargin", "ADCES", function(object) function(p, cost) 1 - cost / p)
+setMethod("inverseDemand", "ADCES", function(object) ces_inverse)
+
+# Indirect utility differences use the same outside draw in both choice sets.
+setMethod("buyerSurplus", "ADLogit", function(object)
+    function(index, a, M) -M * log(index) / a[1])
+setMethod("buyerSurplus", "ADCES", function(object)
+    function(index, a, M) M * log(index) / (a[1] - 1))
+
+# Resolve methods once. Only plain functions run on the AD tape.
+demandKernel <- function(d) list(parameters = parameterNamesAD(d),
+    valid = parameterDomain(d), revenue = usesRevenue(d), size = demandSize(d),
+    weights = demandWeights(d), margin = unitMargin(d), inverse = inverseDemand(d))
+
+# Share state integration across objectives. Debt remains due in disagreement.
+expectedEquity <- function(state, j, D, rule) {
+    b <- portfolio(state, j, D)
+    u <- b$upper * rule$t^2
+    mass <- rule$w * 2 * b$upper * rule$t * 12 * u * (1 - u)^2
+    sum(mass * (b$fixed + b$exposure * state$factor(u / (1 - u))))
+}
+
+setMethod("objectiveRule", "ADConduct", function(object) {
+    function(g, state_at, debt, par_ix) {
+        owners <- g@supply@owners
+        firms <- unique(owners)
+        value <- function(x, rule = list(t = nodes, w = weights)) {
+            state <- state_at(x)
+            do.call(c, lapply(firms, function(f) {
+                j <- owners == f
+                expectedEquity(state, j, sum(debt[j]), rule)
+            }))
+        }
+        list(rows = match(owners, firms), value = value)
+    }
+})
 
 # The single source of truth for tape columns and calibration names.
 schema <- function(g) {
     validObject(g)
     m <- demandKernel(g@demand)
-    n <- length(g@owners)
+    n <- length(g@supply@owners)
     if (!is.null(m$size)) stopifnot(m$size == n)
     keys <- c(paste0("cost", seq_len(n)), m$parameters)
     stopifnot(!anyDuplicated(keys))
@@ -128,33 +180,23 @@ schema <- function(g) {
 compile_game <- function(g, start) {
     keys <- schema(g)
     model <- demandKernel(g@demand)
-    market <- decisionKernel(g@conduct)$market
-    owners <- g@owners
+    market <- decisionKernel(g@supply@conduct)$market
+    owners <- g@supply@owners
     n <- length(owners)
-    debt <- debtAmounts(g@finance, n)
+    debt <- debtAmounts(g@supply@finance, n)
     ix <- seq_len(n)
     par_ix <- 2*n + seq_along(model$parameters)
     state_at <- function(x) market(model, x[ix], x[n + ix], x[par_ix],
                                    g@base, g@shares, g@budget)
     firms <- unique(owners)
-    rows <- match(owners, firms)
-    value <- function(x, rule = list(t = nodes, w = weights)) {
-        state <- state_at(x)
-        equity <- lapply(firms, function(f) {
-            j <- owners == f
-            b <- portfolio(state, j, sum(debt[j]))
-            # Square the nodes to resolve the Logit logarithm at zero.
-            u <- b$upper * rule$t^2
-            mass <- rule$w * 2 * b$upper * rule$t * 12 * u * (1 - u)^2
-            sum(mass * (b$fixed + b$exposure * state$factor(u / (1 - u))))
-        })
-        do.call(c, equity)
-    }
+    objective <- objectiveRule(g@supply@conduct)(g, state_at, debt, par_ix)
+    value <- objective$value
     payoff <- function(x) value(x)
     check <- function(x) {
         stopifnot(length(x) == n + length(keys), all(is.finite(x)),
                   all(x[seq_len(2*n)] > 0), model$valid(x[par_ix]))
         state <- state_at(x)
+        if (!is.null(objective$check)) objective$check(x)
         for (f in firms) {
             j <- owners == f
             b <- portfolio(state, j, sum(debt[j]))
@@ -163,7 +205,7 @@ compile_game <- function(g, start) {
     }
     check(start)
     gradient <- MakeTape(payoff, start)$jacfun()
-    pick <- rows + length(firms) * (ix - 1L)
+    pick <- objective$rows + max(objective$rows) * (ix - 1L)
     foc <- function(x, derivative = FALSE) {
         check(x)
         if (derivative) gradient$jacobian(x)[pick, , drop = FALSE]
@@ -190,7 +232,7 @@ ordered_parameters <- function(g, theta) {
 
 play <- function(g, theta) {
     model <- demandKernel(g@demand)
-    quantity <- decisionKernel(g@conduct)$quantity
+    quantity <- decisionKernel(g@supply@conduct)$quantity
     theta <- ordered_parameters(g, theta)
     start <- if (quantity) .6 * g@budget * g@shares /
         (if (model$revenue) g@base else 1) else g@base
@@ -206,9 +248,9 @@ play <- function(g, theta) {
         g@budget * w * sum(weights * 12 * nodes * (1 - nodes)^2 *
             state$factor(nodes / (1 - nodes))) / (if (model$revenue) p else 1)
     }
-    debt <- debtAmounts(g@finance, length(ix))
-    risk <- vapply(unique(g@owners), function(f) {
-        j <- g@owners == f
+    debt <- debtAmounts(g@supply@finance, length(ix))
+    risk <- vapply(unique(g@supply@owners), function(f) {
+        j <- g@supply@owners == f
         u <- portfolio(state, j, sum(debt[j]))$upper
         pbeta(u, 2, 3, lower.tail = FALSE)
     }, numeric(1))
@@ -219,7 +261,7 @@ play <- function(g, theta) {
 # Only columns named in free are estimated. Other entries stay fixed.
 calibration <- function(g, action, initial, free, margins) {
     keys <- schema(g)
-    n <- length(g@owners)
+    n <- length(g@supply@owners)
     stopifnot(length(action) == n, length(margins) == n, all(free %in% keys),
               !anyDuplicated(free), length(free) > 0)
     theta <- ordered_parameters(g, initial)
