@@ -1,5 +1,7 @@
 # Experimental single-market games. S4 dispatch finishes before tracing.
 suppressPackageStartupMessages(library(RTMB))
+source("primitives.R")
+source("verify.R")
 setClass("ADDemand", contains = "VIRTUAL")
 setClass("ADLogit", contains = "ADDemand")
 setClass("ADCES", contains = "ADDemand")
@@ -10,9 +12,10 @@ setClass("ADFinance", contains = "VIRTUAL")
 setClass("ADNoDebt", contains = "ADFinance")
 setClass("ADDebt", contains = "ADFinance", slots = c(amount = "numeric"))
 setClass("ADSupply", slots = c(conduct = "ADConduct", finance = "ADFinance",
-    owners = "character"))
+    owners = "character", claim = "ADClaim"), prototype = list(claim = new("ADLimited")))
 setClass("ADGame", slots = c(demand = "ADDemand", supply = "ADSupply", base = "numeric",
-    shares = "numeric", budget = "numeric"), validity = function(object) {
+    shares = "numeric", budget = "numeric", shock = "ADShock"),
+    prototype = list(shock = new("ADBeta")), validity = function(object) {
     n <- length(object@base)
     if (!n || length(object@supply@owners) != n || length(object@shares) != n ||
         length(object@budget) != 1L || anyNA(object@supply@owners) || any(!nzchar(object@supply@owners)) ||
@@ -46,24 +49,18 @@ setMethod("decisionKernel", "ADBertrand", function(object)
 setMethod("decisionKernel", "ADCournot", function(object)
     list(market = cournot, quantity = TRUE))
 
-# Gauss-Legendre quadrature on [0,1].
-N <- 48L
-i <- seq_len(N - 1L)
-L <- matrix(0, N, N)
-L[cbind(i, i + 1L)] <- i / sqrt(4 * i^2 - 1)
-rule <- eigen(L + t(L), symmetric = TRUE)
-nodes <- (1 + rule$values) / 2
-weights <- rule$vectors[1, ]^2
-
 # Outside odds z = U/(1-U) at the fixed baseline inside index of one.
 # Each market returns profit = intercept + loading * factor(z) by product.
 # odds(t) inverts the decreasing factor at the firm's break-even value.
 bertrand <- function(model, p, cost, a, base, shares, budget) {
     w <- model$weights(shares, p, base, a)
+    priceState(w, p, cost, a, budget, model)
+}
+priceState <- function(w, p, cost, a, budget, model) {
     total <- sum(w)
     list(intercept = 0 * p, loading = budget * w * model$margin(p, cost),
          factor = function(z) 1 / (total + z),
-         odds = function(t) 1 / t - total, prices = function() p,
+         odds = function(t) 1 / t - total, prices = function(law, rule) p,
          all_solvent = TRUE)
 }
 
@@ -78,25 +75,26 @@ shifted_prices <- function(q, cost, p0, a) {
     list(intercept = q * (p0 - cost), loading = q,
          factor = function(z) log(z) / a,
          odds = function(t) exp(a * t),
-         prices = function() p0 + (digamma(2) - digamma(3)) / a,
+         prices = function(law, rule) p0 + law$meanLogOdds / a,
          all_solvent = FALSE)
 }
 
 ces_inverse <- function(q, cost, a, base, s, M) {
     unit <- (s * base^(a - 1) / q)^(1 / a)
     h <- sum(q * unit)
-    # Clear the expenditure constraint z*t^a + h*t = M. Twice the
-    # harmonic combination of the two upper bounds starts above the root.
+    # Power mean upper bound avoids starting twice as high as a steep root.
     factor <- function(z) {
-        t <- 2 / (h / M + (z / M)^(1 / a))
+        t <- (2 / ((h / M)^a + z / M))^(1 / a)
         for (k in 1:12)
             t <- t - (z * t^a + h * t - M) / (a * z * t^(a - 1) + h)
+        if (!inherits(t, "advector") &&
+            !isTRUE(all(is.finite(t) & t > 0 & abs((z * t^a + h * t) / M - 1) < 1e-10)))
+            stop("CES budget did not clear")
         t
     }
     list(intercept = -q * cost, loading = q * unit, factor = factor,
          odds = function(t) (M - h * t) / t^a,
-         prices = function() unit * sum(weights * 12 * nodes * (1 - nodes)^2 *
-                                            factor(nodes / (1 - nodes))),
+         prices = function(law, rule) unit * integrateShock(law, rule, factor),
          all_solvent = FALSE)
 }
 
@@ -109,8 +107,17 @@ cournot <- function(model, q, cost, a, base, shares, budget) {
 portfolio <- function(state, j, D) {
     fixed <- sum(state$intercept[j]) - D
     exposure <- sum(state$loading[j])
-    upper <- if (state$all_solvent && D == 0) 1 else {
+    upper <- if (state$all_solvent) {
+        # In disagreement there may be no solvent states.
+        exposure <- (exposure + abs(exposure)) / 2
+        if (D == 0) 1 else {
+            gap <- exposure - D / state$factor(0)
+            surplus <- (gap + abs(gap)) / 2
+            surplus / (D + surplus)
+        }
+    } else {
         z <- state$odds(-fixed / exposure)
+        z <- (z + abs(z)) / 2
         z / (1 + z)
     }
     list(upper = upper, fixed = fixed, exposure = exposure)
@@ -143,23 +150,17 @@ demandKernel <- function(d) list(parameters = parameterNamesAD(d),
     valid = parameterDomain(d), revenue = usesRevenue(d), size = demandSize(d),
     weights = demandWeights(d), margin = unitMargin(d), inverse = inverseDemand(d))
 
-# Share state integration across objectives. Debt remains due in disagreement.
-expectedEquity <- function(state, j, D, rule) {
-    b <- portfolio(state, j, D)
-    u <- b$upper * rule$t^2
-    mass <- rule$w * 2 * b$upper * rule$t * 12 * u * (1 - u)^2
-    sum(mass * (b$fixed + b$exposure * state$factor(u / (1 - u))))
-}
-
 setMethod("objectiveRule", "ADConduct", function(object) {
     function(g, state_at, debt, par_ix) {
         owners <- g@supply@owners
+        law <- shockLaw(g@shock)
+        claim <- claimValue(g@supply@claim)
         firms <- unique(owners)
-        value <- function(x, rule = list(t = nodes, w = weights)) {
+        value <- function(x, rule = standard) {
             state <- state_at(x)
             do.call(c, lapply(firms, function(f) {
                 j <- owners == f
-                expectedEquity(state, j, sum(debt[j]), rule)
+                claim(state, j, sum(debt[j]), law, rule)
             }))
         }
         list(rows = match(owners, firms), value = value)
@@ -192,6 +193,7 @@ compile_game <- function(g, start) {
     objective <- objectiveRule(g@supply@conduct)(g, state_at, debt, par_ix)
     value <- objective$value
     payoff <- function(x) value(x)
+    validate_claim <- claimCheck(g@supply@claim)
     check <- function(x) {
         stopifnot(length(x) == n + length(keys), all(is.finite(x)),
                   all(x[seq_len(2*n)] > 0), model$valid(x[par_ix]))
@@ -200,7 +202,7 @@ compile_game <- function(g, start) {
         for (f in firms) {
             j <- owners == f
             b <- portfolio(state, j, sum(debt[j]))
-            stopifnot(b$exposure > 0, b$upper > 0, b$upper <= 1)
+            validate_claim(b)
         }
     }
     check(start)
@@ -211,6 +213,8 @@ compile_game <- function(g, start) {
         if (derivative) gradient$jacobian(x)[pick, , drop = FALSE]
         else as.vector(gradient(x))[pick]
     }
+    attr(foc, "bilateral") <- objective$bilateral
+    attr(foc, "rows") <- objective$rows
     attr(foc, "value") <- value
     attr(foc, "state") <- state_at
     foc
@@ -238,28 +242,55 @@ play <- function(g, theta) {
         (if (model$revenue) g@base else 1) else g@base
     ix <- seq_along(start)
     foc <- compile_game(g, c(start, theta))
-    action <- solve_system(start, function(y) foc(c(y, theta)),
-                           function(y) foc(c(y, theta), TRUE)[, ix, drop = FALSE])
+    law <- shockLaw(g@shock)
+    # Normalize price residuals by physical volume. Differentiate the
+    # normalization too, but retain raw objective curvature for verification.
+    volume <- function(y) {
+        w <- model$weights(g@shares, y, g@base, theta[-ix])
+        g@budget * w * integrateShock(law, standard, function(z) 1 / (sum(w) + z)) /
+            (if (model$revenue) y else 1)
+    }
+    scale <- if (quantity || !is.null(attr(foc, "bilateral"))) NULL else MakeTape(volume, start)
+    fn <- function(y) {
+        r <- foc(c(y, theta))
+        if (is.null(scale)) r else r / scale(y)
+    }
+    J <- function(y) {
+        H <- foc(c(y, theta), TRUE)[, ix, drop = FALSE]
+        if (is.null(scale)) H else (H - fn(y) * scale$jacobian(y)) / as.vector(scale(y))
+    }
+    attempts <- list(start, start * .85, start * 1.15)
+    errors <- character()
+    for (guess in attempts) {
+        candidate <- tryCatch({
+            y <- solve_system(guess, fn, J)
+            report <- verify(foc, c(y, theta), attr(foc, "rows"))
+            list(action = y, report = report)
+        }, error = function(e) conditionMessage(e))
+        if (is.list(candidate)) break
+        errors <- c(errors, candidate)
+    }
+    if (!is.list(candidate)) stop("No verified solution: ", paste(unique(errors), collapse = " / "))
+    action <- candidate$action
     x <- c(action, theta)
     state <- attr(foc, "state")(x)
-    p <- state$prices()
-    q <- if (quantity) action else {
-        w <- model$weights(g@shares, p, g@base, theta[-ix])
-        g@budget * w * sum(weights * 12 * nodes * (1 - nodes)^2 *
-            state$factor(nodes / (1 - nodes))) / (if (model$revenue) p else 1)
-    }
+    p <- state$prices(law, standard)
+    q <- if (quantity) action else volume(p)
+    stopifnot(all(is.finite(p)), all(is.finite(q)), all(q > 0),
+              max(abs(p - state$prices(law, refined))) < 1e-7)
     debt <- debtAmounts(g@supply@finance, length(ix))
     risk <- vapply(unique(g@supply@owners), function(f) {
         j <- g@supply@owners == f
         u <- portfolio(state, j, sum(debt[j]))$upper
-        pbeta(u, 2, 3, lower.tail = FALSE)
+        law$tail(u)
     }, numeric(1))
-    list(action = action, prices = p, quantities = q, risk = risk, x = x, foc = foc)
+    list(action = action, prices = p, quantities = q, risk = risk, x = x, foc = foc,
+         verification = c(candidate$report, scaled = max(abs(fn(action)))))
 }
 
 # Condition on observed decisions, baseline inside shares and outside law.
 # Only columns named in free are estimated. Other entries stay fixed.
-calibration <- function(g, action, initial, free, margins) {
+calibration <- function(g, action, initial, free, margins, observed_prices = NULL) {
     keys <- schema(g)
     n <- length(g@supply@owners)
     stopifnot(length(action) == n, length(margins) == n, all(free %in% keys),
@@ -267,21 +298,53 @@ calibration <- function(g, action, initial, free, margins) {
     theta <- ordered_parameters(g, initial)
     cols <- match(free, keys)
     obs <- which(!is.na(margins))
+    if (!decisionKernel(g@supply@conduct)$quantity) {
+        if (!is.null(observed_prices) && !isTRUE(all.equal(as.numeric(action), as.numeric(observed_prices))))
+            stop("Observed prices must equal the price decisions")
+        observed_prices <- action
+    }
+    if (length(obs) && (length(observed_prices) != n ||
+        any(!is.finite(observed_prices[obs]) | observed_prices[obs] <= 0)))
+        stop("Supply observed prices for each measured margin")
+    denom <- rep(1, n)
+    denom[obs] <- observed_prices[obs]
     foc <- compile_game(g, c(action, theta))
-    unpack <- function(z) replace(theta, cols, z)
+    unpack <- function(z) {
+        if (!is.null(names(z))) {
+            stopifnot(!anyDuplicated(names(z)), all(free %in% names(z)))
+            z <- z[free]
+        }
+        stopifnot(length(z) == length(cols))
+        replace(theta, cols, unname(z))
+    }
     fn <- function(z) {
         t <- unpack(z)
-        c(foc(c(action, t)), 1 - t[obs] / g@base[obs] - margins[obs])
+        c(foc(c(action, t)), 1 - t[obs] / denom[obs] - margins[obs])
     }
-    extra <- diag(-1 / g@base, n, length(keys))[obs, , drop = FALSE]
+    extra <- diag(-1 / denom, n, length(keys))[obs, , drop = FALSE]
     jac <- function(z) rbind(foc(c(action, unpack(z)), TRUE)[, n + seq_along(keys),
         drop = FALSE], extra)[, cols, drop = FALSE]
     rank_at <- function(z) qr(jac(z), tol = 1e-8)$rank
+    diagnostics <- function(z) {
+        A <- jac(z)
+        rank <- rank_at(z)
+        full <- rank == length(cols)
+        cond <- if (full) kappa(A, exact = TRUE) else Inf
+        sensitivity <- NULL
+        if (full && nrow(A) == length(cols) && length(obs)) {
+            sensitivity <- solve(A, diag(nrow(A))[, n + seq_along(obs), drop = FALSE]) * 1e-4
+            dimnames(sensitivity) <- list(free, paste0("margin", obs))
+        }
+        list(rank = rank, condition = cond, weak = cond > 1e4,
+             change_per_bp = sensitivity, residual = max(abs(fn(z))))
+    }
     fit <- function() {
         if (n + length(obs) != length(cols)) stop("Require square moment system")
         z <- solve_system(theta[cols], fn, jac)
         if (rank_at(z) != length(cols)) stop("Singular calibration")
+        if (diagnostics(z)$weak) warning("Ill-conditioned calibration. Inspect diagnostics and perturb observations.")
+        verify(foc, c(action, unpack(z)), attr(foc, "rows"))
         setNames(unpack(z), keys)
     }
-    list(fit = fit, jacobian = jac, rank = rank_at, residual = fn)
+    list(fit = fit, diagnostics = diagnostics, jacobian = jac, rank = rank_at, residual = fn)
 }
