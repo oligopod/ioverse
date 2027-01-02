@@ -4,18 +4,78 @@ Start with simulation. A contributor should be able to define a new demand syste
 
 This branch is a feasibility study. The existing packages remain the reference implementations. The first experiment uses plain R functions to isolate the economics before deciding how many S4 classes we need.
 
-## Current result — three demand systems and twelve games
+## Current result — three demands, three conduct models and two debt regimes
 
-The [S4 engine](s4-engine.R) runs Logit, CES and nested Logit under Bertrand and Cournot, each with zero or positive debt. All games use limited liability and random participation. Zero debt still permits a loss on committed quantities. This is a single-market research prototype with a Beta(2,3) baseline outside share. No production API has changed.
+[The engine](s4-engine.R) composes an ADDemand with an ADSupply. The latter owns the conduct rule, financing and portfolio assignments. ADGame holds the two objects and shared market information. All 18 combinations ran before and after a merger. The prototype assumes one market, interior solutions, limited liability and one Beta(2,3) outside share at the benchmark. Zero debt retains limited liability. No production package has changed.
 
-Run both checks from this directory in separate R processes.
+Run from this directory with financial, antitrust, numDeriv, nleqslv and RTMB installed.
 
 ```sh
 Rscript --vanilla debt-pilot.R
 Rscript --vanilla test-nested.R
+Rscript --vanilla test-bargaining.R
 ```
 
-The second command needs RTMB, nleqslv and numDeriv. It does not load financial. The first also requires financial and antitrust. The earlier experiments below describe the development history.
+### How the components work together
+
+```r
+source("s4-engine.R")
+source("nested-logit.R")
+source("bargaining.R")
+
+d <- new("ADNestedLogit", nest = c("x", "x", "y"))
+s <- new("ADSupply", owners = c("A", "A", "C"),
+         conduct = new("ADNash", buyer = .5),
+         finance = new("ADDebt", amount = c(.1, .2, .1)))
+p0 <- c(3.626556, 3.851863, 3.936138)
+w <- exp(c(0, .2, .4) - p0)
+g <- new("ADGame", demand = d, supply = s, budget = 10,
+         base = p0, shares = w / sum(w))
+theta <- c(cost1 = 3, cost2 = 3.2, cost3 = 3.3, alpha = -1, lambda = .65)
+play(g, theta)$prices
+g@supply@conduct <- new("ADCournot")
+play(g, theta)$prices
+```
+
+Demand dispatches parameterNamesAD, parameterDomain, demandSize, usesRevenue, demandWeights, inverseDemand, unitMargin and buyerSurplus separately. Nested Logit inherits Logit's surplus and units. It adds group structure and overrides the two demand directions. The ordinary R helper demandKernel collects the resolved methods before tracing.
+
+Supply dispatches decisionKernel, objectiveRule and debtAmounts. ADNash inherits Bertrand's price decision and changes the objective. Each price belongs to its bilateral negotiation, even when the same seller negotiates several products. The rule supplies one objective row per price. The other games use one per owner. RTMB differentiates the selected objectives, and the common solver takes the appropriate rows of their derivatives. Specifying the strategic variable, surplus definition, disagreement outcome and decision maker remains essential.
+
+### How much code did bargaining require?
+
+Count nonblank, noncomment R lines. Tests and documentation are separate.
+
+| Step | Additional lines |
+|---|---:|
+| Split S4 generics and supply object, extract objective dispatch, support buyer utility and product removal | 41 net |
+| [Nash method and class](bargaining.R) after that refactor | 56 |
+| Total implementation growth from the 12-game version | 97 net |
+| [Additional validation](test-bargaining.R) | 112 |
+
+The engine and nested demand grew from 215 + 25 lines at [the original S4 commit](https://github.com/oligopod/ioverse/commit/c988cfa981afb6bd6d339bf694fcd9b5f3643fe0) to 250 + 31 at [the separate-generics commit](https://github.com/oligopod/ioverse/commit/4c8a240a2cadb2da2e882db80272d093b0e54300). The six bargaining cells then used one new file with no changes to the demand definitions, calibration or solver. The 41 lines are net growth in shared code. Several earlier lines were rewritten.
+
+### Nash-in-Nash experiment
+
+Each negotiation maximizes the weighted log of the seller's expected equity gain and the buyer's expected surplus gain. The disagreement removes only the negotiated product. Rivals' prices and the seller's entire debt stay fixed, and surviving products recapture demand. Nested demand recomputes the affected inclusive value. Each outcome integrates equity over its own solvent region. Buyer surplus covers all states. CES uses the expected gain in log indirect utility scaled by expenditure. This choice matters.
+
+The fixture follows the financial three-product example. A acquires B, debt is zero or (0.1, 0.2, 0.1), costs are (3, 3.2, 3.3), and buyer power is one half. Nested Logit uses the Logit reference benchmark and shares, with the first two products in one nest and lambda = 0.65. Each percentage compares the model's own equilibrium before and after the merger. The benchmark fixes the outside law, so it need not equal that model's equilibrium.
+
+| Demand | Debt | Product 1 | Product 2 | Rival |
+|---|---:|---:|---:|---:|
+| Logit | 0 | 5.08% | 4.82% | 0.29% |
+| Logit | 0.4 | 4.44% | 3.52% | 0.21% |
+| Nested Logit | 0 | 10.35% | 9.78% | 0.57% |
+| Nested Logit | 0.4 | 9.67% | 8.45% | 0.45% |
+| CES | 0 | 5.46% | 5.51% | 0.26% |
+| CES | 0.4 | 3.32% | 0.58% | 0.04% |
+
+Logit matches financial within 4.1e−13 on prices, quantities and default probabilities. Nested demand collapses to the Logit reference at lambda = 1. The [financial CES convention](https://github.com/oligopod/financial/blob/9d4a32f10a9dce07383aa7b768eb897ca5cfd035/man/debt-games.Rd) scales the solvent Bertrand margin by the seller's bargaining share. Its predicted increases for products 1 and 2 are 3.98% and 4.02% without debt, 4.10% and 3.98% with debt. These are different economic specifications. Any migration must preserve the scaled rule as a distinct option.
+
+A separate check reconstructs utilities and cash flows, finds default boundaries numerically, integrates over log outside odds and finite-differences each negotiation. Maximum absolute own derivative was below 2.1e−11, including an additional nested merger across groups with unequal power. Each bilateral objective had negative local curvature, and tested price deviations raised no objective. The calibration check recovers the three costs at fixed demand parameters and bargaining powers. Joint identification of bargaining powers and demand parameters remains open. These are local checks for positive gains, with no global uniqueness claim. The pilot stops if a Newton trial leaves the positive-gain region. I observed this with the earlier nested fixture benchmark (5, 5.3, 5.5), shares (.24, .43, .33) and the example costs above. A production solver needs a feasible line search.
+
+## Earlier experiments
+
+The following sections describe the previous iterations. The scripts now use the separate generics and supply object.
 
 ### Cost of the third demand system
 
