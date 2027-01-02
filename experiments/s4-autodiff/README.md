@@ -4,6 +4,62 @@ Start with simulation. A contributor should be able to define a new demand syste
 
 This branch is a feasibility study. The existing packages remain the reference implementations. The first experiment uses plain R functions to isolate the economics before deciding how many S4 classes we need.
 
+## Current result — three demand systems and twelve games
+
+The [S4 engine](s4-engine.R) runs Logit, CES and nested Logit under Bertrand and Cournot, each with zero or positive debt. All games use limited liability and random participation. Zero debt still permits a loss on committed quantities. This is a single-market research prototype with a Beta(2,3) baseline outside share. No production API has changed.
+
+Run both checks from this directory in separate R processes.
+
+```sh
+Rscript --vanilla debt-pilot.R
+Rscript --vanilla test-nested.R
+```
+
+The second command needs RTMB, nleqslv and numDeriv. It does not load financial. The first also requires financial and antitrust. The earlier experiments below describe the development history.
+
+### Cost of the third demand system
+
+The [eight-case S4 baseline](https://github.com/oligopod/ioverse/commit/c50e2d6a2bcadcc1e3962abf7212a4bc505e92dd) was committed before adding nested demand. Counting nonblank, noncomment R lines gives the following breakdown.
+
+| Change | Lines |
+|---|---:|
+| Shared S4 engine including Logit and CES | 215 |
+| Original comparison fixtures and common numerical checks | 78 |
+| [Nested Logit](nested-logit.R) alone | 25 |
+| Changes to existing files to enable the four new games | 0 |
+| [Nested fixtures and independent checks](test-nested.R) | 94 |
+
+The new class inherits the Logit margin convention and reuses the shock translation of inverse prices. Its single method declares alpha and lambda, validates them and supplies forward weights and inverse prices. Nest membership is fixed. All nests share one dissimilarity parameter. This is a favorable test of inheritance. A demand model with a different shock structure may require substantially more work.
+
+### What RTMB knows
+
+The S4 game composes demand, conduct, financing, ownership and benchmark data. Dispatch occurs before recording derivatives. The demand method declares parameter names. The engine prepends a cost per product and places the actions before these parameters on the tape. RTMB differentiates firm equity with respect to those inputs. Ownership selects the relevant action derivatives. The solver can then use action columns for simulation or named parameter columns for calibration.
+
+In the nested fixture, the schema is `cost1, cost2, cost3, alpha, lambda`. A supplied value is fixed unless its name is in `free`. For example, with an initialized game g, observed action vector a and named starting values theta, these two calls estimate different models from the same objective.
+
+```r
+costs <- c("cost1", "cost2", "cost3")
+calibration(g, a, theta, c(costs, "alpha"), c(m1, NA, NA))$fit()
+calibration(g, a, theta, schema(g), c(m1, NA, m3))$fit()
+```
+
+The first call holds lambda fixed. The second estimates it too. The prototype solves square systems only. Conditional shares normalize the intercepts, the outside distribution and debt are supplied, and Cournot calibration observes quantities as well as benchmark prices. Margins are proportions of benchmark prices.
+
+### Nested validation
+
+Products 1 and 2 share a nest and merge. Product 3 is a singleton. The premerger prices are (5, 5.3, 5.5), conditional shares (0.24, 0.43, 0.33), market size 10, alpha −1 and lambda 0.65. Debt is either zero or (0.1, 0.2, 0.1). For each game solve for baseline costs conditional on the specified slopes, then hold those costs fixed through the merger. The costs can differ across games, so differences between rows do not isolate a causal debt effect.
+
+| Game | Total debt | Postmerger expected prices | Change in fitted lambda after adding 0.1 percentage point to margin 1 |
+|---|---:|---|---:|
+| Bertrand | 0 | 5.68782, 5.72780, 5.57596 | +0.004632 |
+| Bertrand | 0.4 | 5.68783, 5.72781, 5.57596 | +0.004632 |
+| Cournot | 0 | 5.83605, 5.51703, 5.50000 | +0.004373 |
+| Cournot | 0.4 | 5.86763, 5.51602, 5.50135 | +0.004036 |
+
+In every game, the local ranks with zero, one and two observed margins were 3, 4 and 5 for five unknowns. The margins on products 1 and 3 recovered all five values within 1e−7 from three starting pairs. With lambda fixed, one margin sufficed. The singleton margin anchors alpha in this fixture. Rank and recovery here do not establish global identification or robustness to alternative data designs.
+
+Financial lacks a direct nested comparator. The tests independently reconstruct utilities, integrate solvent profits using adaptive quadrature over log outside odds and differentiate numerically. The largest absolute own gradient across eight pre/post states was 3.0e−10. At lambda = 1 the prices, quantities and default probabilities agreed with ordinary Logit within 1e−8. Own Hessians were negative definite. No tested deviation improved equity. These checks are local.
+
 ## First experiment — one market, three products, two firms after merger
 
 Run [debt-pilot.R](debt-pilot.R) from this directory with Rscript. The reference run used financial 0.2.0.9025, antitrust 1.0.1.9043, RTMB 3.0 and nleqslv. See the [financial reference fixture](https://github.com/oligopod/financial/blob/9d4a32f10a9dce07383aa7b768eb897ca5cfd035/tests/testthat/test-debt-games.R).
@@ -61,7 +117,7 @@ Keep three separate operations in the design.
 
 A simulation combination can ship with supplied parameters even when no calibration is identified. Track these capabilities separately.
 
-## Proposed S4 design
+## Target S4 design
 
 Keep the public lifecycle and fitted objects readable. Experiment with a small internal S4 game containing independent components. Dispatch once to construct each component's numerical functions. Keep candidate vectors outside numeric S4 slots because RTMB's advector fails their validity checks.
 
@@ -79,7 +135,7 @@ Start with internal constructors and a compatibility check. Avoid one subclass p
 ## Implementation sequence and decision points
 
 1. **Change conduct (completed for the pilot).** The eight cells share a solver and equity calculation. The experiment required two inverse-demand adapters and a more general state-dependent profit interface.
-2. **Add the S4 boundary.** In a short-lived antitrust branch, prototype component dispatch and a solver for supplied parameters. Put financial adapters in financial. Verify that adding a third demand or a second financing rule only changes its own component, registration and tests. Compare the number of handwritten derivatives, methods, files touched and independent economic assumptions with the current implementation.
+2. **Promote the experimental S4 boundary if warranted.** In a short-lived antitrust branch, prototype component dispatch and a solver for supplied parameters. Put financial adapters in financial. Verify that adding a third demand or a second financing rule only changes its own component, registration and tests. Compare the number of handwritten derivatives, methods, files touched and independent economic assumptions with the current implementation.
 3. **Stress calibration.** Add missing, noisy and redundant margins, unknown outside share, a second market sharing debt and an intentionally unidentified example. Compare recovered parameters and predictions separately. Test a fixed outside-utility benchmark and a change in units. Distinguish an unsupported estimator from a failed equilibrium.
 4. **Reconstruct the current catalog in parallel.** Inventory supportedModels(), legacy classes and conversions in both directions. Maintain one row per current model and columns for specification, calibration, simulation, welfare, diagnostics, comparison, sequential changes, saved fits and conversions. Mark each as reproduced, intentionally unsupported with reason, or unresolved. Require a fixture and independent economic check for each claim.
 5. **Test hard cases before replacement.** Cover input rates, nests and fixed BLP draws in antitrust, quotas and tariffs in trade, follower responses and deviations in coordination, clearing and bargaining in vertical, and auctions, shared default and bank liquidity in financial. Verify the existing antitrustBayes and competitiontoolbox consumers. Preserve the independent [RTMB checks](../../ci/rtmb/README.md), including feasible portfolio deviations and moving default boundaries.
@@ -93,4 +149,4 @@ For the next pilot require maximum absolute price and quantity error below 1e−
 
 ### Scope of the decision
 
-The two experiments support trying the S4 boundary next. Test whether a third demand system can reuse both forms of conduct without adding model-specific logic to the equity calculation. Keep the original packages as the reference until the broader checks pass.
+The S4 experiment establishes reuse for a demand system that shares Logit's shock structure. The next test should change that structure or introduce a constraint before moving code into production packages.
