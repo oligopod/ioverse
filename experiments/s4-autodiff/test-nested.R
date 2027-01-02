@@ -82,7 +82,7 @@ run <- function(conduct, debt) {
     observed <- 1 - truth[1:3] / g@base
     observed[2] <- NA
     cal <- function(start, margins = observed, free = schema(g))
-        calibration(g, action, start, free, margins)
+        calibration(g, action, start, free, margins, observed_prices = g@base)
     one <- replace(observed, 3, NA)
     stopifnot(cal(init, missing)$rank(truth) == 3,
               cal(init, one)$rank(truth) == 4, cal(init)$rank(truth) == 5)
